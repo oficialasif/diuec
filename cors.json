@@ -1,6 +1,7 @@
 [
     {
         "origin": [
+            "https://diuec.vercel.app",
             "https://diuec-1.web.app",
             "https://diuec-1.firebaseapp.com",
             "http://localhost:3000"

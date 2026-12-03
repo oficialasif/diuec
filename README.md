@@ -11,8 +11,8 @@
 
 ## 🚀 Live Demo
 
-**Production:** [Coming Soon]  
-**Development:** `
+**Production:** [https://diuec.vercel.app/](https://diuec.vercel.app/)  
+**Development:** `http://localhost:3000`
 
 ---
 
@@ -661,7 +661,7 @@ This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) 
 
 ## 🔗 Links
 
-- **Live Site:** [Coming Soon]
+- **Live Site:** [https://diuec.vercel.app/](https://diuec.vercel.app/)
 - **Documentation:** [Wiki](https://github.com/yourusername/diuec/wiki)
 - **Changelog:** [CHANGELOG.md](CHANGELOG.md)
 - **Roadmap:** [Project Board](https://github.com/yourusername/diuec/projects)

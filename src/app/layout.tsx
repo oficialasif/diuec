@@ -36,7 +36,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://diuec.com'), // Replace with actual domain when live
+  metadataBase: new URL('https://diuec.vercel.app'),
   title: "DIU Esports Community",
   icons: {
     icon: '/game-console.png',
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://diuec.com",
+    url: "https://diuec.vercel.app",
     title: "DIU Esports Community",
     description: "Join the ultimate university esports experience. Compete, win, and rise to the top.",
     siteName: "DIU Esports Community",
@@ -94,18 +94,18 @@ const jsonLd = {
     {
       "@type": "WebSite",
       "name": "DIU Esports Community",
-      "url": "https://diuec.com",
+      "url": "https://diuec.vercel.app",
       "potentialAction": {
         "@type": "SearchAction",
-        "target": "https://diuec.com/search?q={search_term_string}",
+        "target": "https://diuec.vercel.app/search?q={search_term_string}",
         "query-input": "required name=search_term_string"
       }
     },
     {
       "@type": "Organization",
       "name": "DIU Esports Community",
-      "url": "https://diuec.com",
-      "logo": "https://diuec.com/logo.png",
+      "url": "https://diuec.vercel.app",
+      "logo": "https://diuec.vercel.app/logo.png",
       "sameAs": [
         "https://www.facebook.com/diuesports",
         "https://twitter.com/diuesports"
