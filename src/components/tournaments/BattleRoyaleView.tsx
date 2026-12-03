@@ -167,37 +167,37 @@ export function BattleRoyaleView({ tournament, matches, activeTab }: BattleRoyal
             <div className="min-h-[400px]">
                 {/* ... schedule ... */}
                 {activeTab === 'schedule' && (
-                    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="overflow-hidden rounded-xl border border-zinc-800">
-                        <div className="flex items-center justify-between p-4 bg-zinc-900 border-b border-zinc-800">
-                            <span className="text-gray-400 font-mono text-sm">Current time zone: UTC+6</span>
+                    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="overflow-hidden rounded-xl border border-[#181826]/10">
+                        <div className="flex items-center justify-between p-4 clay-card border-b border-[#181826]/10">
+                            <span className="text-[#5E5E76] font-mono text-sm">Current time zone: UTC+6</span>
                             {/* Schedule Group Filter Optional? Maybe later. */}
                         </div>
                         <Table>
                             {/* ... table ... */}
-                            <TableHeader className="bg-zinc-900">
-                                <TableRow className="border-zinc-800 hover:bg-zinc-900">
-                                    <TableHead className="text-center text-gray-400 font-bold uppercase w-20">Match</TableHead>
-                                    <TableHead className="text-center text-gray-400 font-bold uppercase">Start Time</TableHead>
-                                    <TableHead className="text-center text-gray-400 font-bold uppercase">Date</TableHead>
-                                    <TableHead className="text-center text-gray-400 font-bold uppercase">Map</TableHead>
+                            <TableHeader className="clay-card">
+                                <TableRow className="border-[#181826]/10 hover:clay-card">
+                                    <TableHead className="text-center text-[#5E5E76] font-bold uppercase w-20">Match</TableHead>
+                                    <TableHead className="text-center text-[#5E5E76] font-bold uppercase">Start Time</TableHead>
+                                    <TableHead className="text-center text-[#5E5E76] font-bold uppercase">Date</TableHead>
+                                    <TableHead className="text-center text-[#5E5E76] font-bold uppercase">Map</TableHead>
                                 </TableRow>
                             </TableHeader>
-                            <TableBody className="bg-zinc-900/50">
+                            <TableBody className="clay-card">
                                 {matches.length === 0 ? (
                                     <TableRow>
-                                        <TableCell colSpan={4} className="text-center py-8 text-gray-500">No matches scheduled yet.</TableCell>
+                                        <TableCell colSpan={4} className="text-center py-8 text-[#8C8CA1]">No matches scheduled yet.</TableCell>
                                     </TableRow>
                                 ) : (
                                     matches.map((match) => (
-                                        <TableRow key={match.id} className="border-zinc-800 hover:bg-zinc-800/50 transition-colors">
-                                            <TableCell className="text-center font-bold text-white text-lg">{match.matchNumber}</TableCell>
-                                            <TableCell className="text-center font-mono text-gray-300 text-lg">
+                                        <TableRow key={match.id} className="border-[#181826]/10 hover:bg-[#ECEAF4] transition-colors">
+                                            <TableCell className="text-center font-bold text-[#181826] text-lg">{match.matchNumber}</TableCell>
+                                            <TableCell className="text-center font-mono text-[#2D2D42] text-lg">
                                                 {formatTime(match.scheduledAt) || '--:--'}
                                             </TableCell>
-                                            <TableCell className="text-center font-mono text-gray-300 text-lg">
+                                            <TableCell className="text-center font-mono text-[#2D2D42] text-lg">
                                                 {formatDate(match.scheduledAt)}
                                             </TableCell>
-                                            <TableCell className="text-center font-bold text-white">
+                                            <TableCell className="text-center font-bold text-[#181826]">
                                                 {/* Check if map exists in match, otherwise use group or placeholder */}
                                                 {(match as any).map || 'TBA'}
                                             </TableCell>
@@ -210,9 +210,9 @@ export function BattleRoyaleView({ tournament, matches, activeTab }: BattleRoyal
                 )}
 
                 {activeTab === 'rules' && (
-                    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-6 bg-zinc-900/50 p-6 rounded-xl border border-zinc-800">
+                    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-6 clay-card p-6 rounded-xl border border-[#181826]/10">
                         <div>
-                            <h3 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
+                            <h3 className="text-xl font-bold text-[#181826] mb-4 flex items-center gap-2">
                                 <FileText className="text-yellow-500" />
                                 Tournament Rules
                             </h3>
@@ -220,14 +220,14 @@ export function BattleRoyaleView({ tournament, matches, activeTab }: BattleRoyal
                                 {tournament.rules && tournament.rules.length > 0 ? (
                                     <ul className="space-y-3">
                                         {tournament.rules.map((rule, idx) => (
-                                            <li key={idx} className="flex gap-3 text-gray-300 leading-relaxed bg-zinc-900 p-3 rounded-lg border border-zinc-800/50">
+                                            <li key={idx} className="flex gap-3 text-[#2D2D42] leading-relaxed clay-card p-3 rounded-lg border border-[#181826]/10">
                                                 <span className="font-mono text-yellow-500/50 font-bold shrink-0">{String(idx + 1).padStart(2, '0')}</span>
                                                 {rule}
                                             </li>
                                         ))}
                                     </ul>
                                 ) : (
-                                    <p className="text-gray-500 italic">No rules specified for this tournament.</p>
+                                    <p className="text-[#8C8CA1] italic">No rules specified for this tournament.</p>
                                 )}
                             </div>
                         </div>
@@ -245,10 +245,10 @@ export function BattleRoyaleView({ tournament, matches, activeTab }: BattleRoyal
 
                             {/* Group Filter */}
                             {groups.length > 0 && (
-                                <div className="flex bg-zinc-900 p-1 rounded-lg border border-zinc-800">
+                                <div className="flex clay-card p-1 rounded-lg border border-[#181826]/10">
                                     <button
                                         onClick={() => setSelectedGroup('ALL')}
-                                        className={`px-3 py-1 text-sm font-medium rounded transition-all ${selectedGroup === 'ALL' ? 'bg-violet-600 text-white' : 'text-gray-400 hover:text-white'}`}
+                                        className={`px-3 py-1 text-sm font-medium rounded transition-all ${selectedGroup === 'ALL' ? 'bg-violet-600 text-white' : 'text-[#5E5E76] hover:text-white'}`}
                                     >
                                         All
                                     </button>
@@ -256,7 +256,7 @@ export function BattleRoyaleView({ tournament, matches, activeTab }: BattleRoyal
                                         <button
                                             key={g}
                                             onClick={() => setSelectedGroup(g)}
-                                            className={`px-3 py-1 text-sm font-medium rounded transition-all ${selectedGroup === g ? 'bg-violet-600 text-white' : 'text-gray-400 hover:text-white'}`}
+                                            className={`px-3 py-1 text-sm font-medium rounded transition-all ${selectedGroup === g ? 'bg-violet-600 text-white' : 'text-[#5E5E76] hover:text-white'}`}
                                         >
                                             Group {g}
                                         </button>
@@ -265,27 +265,27 @@ export function BattleRoyaleView({ tournament, matches, activeTab }: BattleRoyal
                             )}
                         </div>
 
-                        <div className="text-xs text-gray-500 font-mono mb-2 text-right">
+                        <div className="text-xs text-[#8C8CA1] font-mono mb-2 text-right">
                             Updated after Match {matches.filter(m => (m.status === 'completed' || m.status === 'approved') && (selectedGroup === 'ALL' || m.group === selectedGroup)).length}
                         </div>
 
-                        <div className="overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900">
+                        <div className="overflow-hidden rounded-xl border border-[#181826]/10 clay-card">
                             <Table>
-                                <TableHeader className="bg-zinc-950">
-                                    <TableRow className="border-zinc-800 hover:bg-zinc-950">
-                                        <TableHead className="text-center text-gray-400 font-bold uppercase w-16">Rank</TableHead>
-                                        <TableHead className="text-left text-gray-400 font-bold uppercase">Team Name</TableHead>
-                                        <TableHead className="text-center text-gray-400 font-bold uppercase w-24">Matches</TableHead>
-                                        <TableHead className="text-center text-gray-400 font-bold uppercase w-24">WWCD</TableHead>
-                                        <TableHead className="text-center text-gray-400 font-bold uppercase w-24">Elims</TableHead>
-                                        <TableHead className="text-center text-gray-400 font-bold uppercase w-24">Placement</TableHead>
+                                <TableHeader className="bg-[#F4F3F8]">
+                                    <TableRow className="border-[#181826]/10 hover:bg-[#F4F3F8]">
+                                        <TableHead className="text-center text-[#5E5E76] font-bold uppercase w-16">Rank</TableHead>
+                                        <TableHead className="text-left text-[#5E5E76] font-bold uppercase">Team Name</TableHead>
+                                        <TableHead className="text-center text-[#5E5E76] font-bold uppercase w-24">Matches</TableHead>
+                                        <TableHead className="text-center text-[#5E5E76] font-bold uppercase w-24">WWCD</TableHead>
+                                        <TableHead className="text-center text-[#5E5E76] font-bold uppercase w-24">Elims</TableHead>
+                                        <TableHead className="text-center text-[#5E5E76] font-bold uppercase w-24">Placement</TableHead>
                                         <TableHead className="text-center text-yellow-500 font-bold uppercase w-24">Total</TableHead>
                                     </TableRow>
                                 </TableHeader>
                                 <TableBody>
                                     {loadingStats ? (
                                         <TableRow>
-                                            <TableCell colSpan={7} className="h-32 text-center text-gray-500">
+                                            <TableCell colSpan={7} className="h-32 text-center text-[#8C8CA1]">
                                                 <div className="flex flex-col items-center justify-center gap-2">
                                                     <div className="w-6 h-6 border-2 border-yellow-500 border-t-transparent rounded-full animate-spin"></div>
                                                     Calculating Points...
@@ -294,28 +294,28 @@ export function BattleRoyaleView({ tournament, matches, activeTab }: BattleRoyal
                                         </TableRow>
                                     ) : stats.length === 0 ? (
                                         <TableRow>
-                                            <TableCell colSpan={7} className="h-32 text-center text-gray-500 italic">
+                                            <TableCell colSpan={7} className="h-32 text-center text-[#8C8CA1] italic">
                                                 No matches played yet.
                                             </TableCell>
                                         </TableRow>
                                     ) : (
                                         stats.map((team, index) => (
-                                            <TableRow key={team.id} className="border-zinc-800 hover:bg-zinc-800/50 transition-colors">
-                                                <TableCell className="text-center font-mono font-bold text-white text-lg">
+                                            <TableRow key={team.id} className="border-[#181826]/10 hover:bg-[#ECEAF4] transition-colors">
+                                                <TableCell className="text-center font-mono font-bold text-[#181826] text-lg">
                                                     {index + 1}
                                                 </TableCell>
                                                 <TableCell>
                                                     <div className="flex items-center gap-3">
-                                                        <div className="relative w-10 h-10 bg-zinc-800 rounded-lg overflow-hidden border border-zinc-700">
+                                                        <div className="relative w-10 h-10 bg-[#ECEAF4] rounded-lg overflow-hidden border border-[#181826]/10">
                                                             {team.logo && <Image src={getValidImageUrl(team.logo)} alt={team.name} fill className="object-cover" />}
                                                         </div>
-                                                        <span className="font-bold text-white text-lg">{team.name}</span>
+                                                        <span className="font-bold text-[#181826] text-lg">{team.name}</span>
                                                     </div>
                                                 </TableCell>
-                                                <TableCell className="text-center font-medium text-gray-300">{team.matches}</TableCell>
-                                                <TableCell className="text-center font-medium text-gray-300">{team.wwcd}</TableCell>
-                                                <TableCell className="text-center font-medium text-gray-300">{team.elims}</TableCell>
-                                                <TableCell className="text-center font-medium text-gray-300">{Math.round(team.placementPts)}</TableCell>
+                                                <TableCell className="text-center font-medium text-[#2D2D42]">{team.matches}</TableCell>
+                                                <TableCell className="text-center font-medium text-[#2D2D42]">{team.wwcd}</TableCell>
+                                                <TableCell className="text-center font-medium text-[#2D2D42]">{team.elims}</TableCell>
+                                                <TableCell className="text-center font-medium text-[#2D2D42]">{Math.round(team.placementPts)}</TableCell>
                                                 <TableCell className="text-center font-black text-yellow-500 text-xl">{team.totalPts}</TableCell>
                                             </TableRow>
                                         ))

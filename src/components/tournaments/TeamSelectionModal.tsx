@@ -27,23 +27,23 @@ export function TeamSelectionModal({
     const eligibleTeams = userTeams.filter(t => t.game === tournament.game)
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-white/95 backdrop-blur-sm">
             <motion.div
                 initial={{ scale: 0.95, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
-                className="bg-zinc-900 border border-violet-500/20 rounded-2xl w-full max-w-md overflow-hidden relative"
+                className="clay-card border border-violet-500/20 rounded-2xl w-full max-w-md overflow-hidden relative"
             >
                 <button
                     onClick={onClose}
-                    className="absolute top-4 right-4 text-gray-400 hover:text-white"
+                    className="absolute top-4 right-4 text-[#5E5E76] hover:text-[#181826]"
                 >
                     <X className="w-5 h-5" />
                 </button>
 
                 <div className="p-6">
                     <h2 className="text-xl font-bold mb-1">Select Team</h2>
-                    <p className="text-gray-400 text-sm mb-4">
-                        Register for <span className="text-violet-400">{tournament.title}</span>
+                    <p className="text-[#5E5E76] text-sm mb-4">
+                        Register for <span className="text-[#6D4AFF]">{tournament.title}</span>
                     </p>
 
                     <div className="mb-4 bg-yellow-500/10 border border-yellow-500/20 p-3 rounded-lg flex gap-3">
@@ -60,10 +60,10 @@ export function TeamSelectionModal({
 
                     <div className="space-y-3 max-h-[300px] overflow-y-auto pr-2 custom-scrollbar">
                         {eligibleTeams.length === 0 ? (
-                            <div className="text-center py-8 text-gray-500">
+                            <div className="text-center py-8 text-[#8C8CA1]">
                                 <Shield className="w-10 h-10 mx-auto mb-2 opacity-20" />
                                 <p>You don't have any teams for {tournament.game}.</p>
-                                <Button variant="ghost" className="text-violet-400 mt-2 hover:bg-violet-500/10" onClick={() => window.location.href = '/teams/create'}>Create a Team</Button>
+                                <Button variant="ghost" className="text-[#6D4AFF] mt-2 hover:bg-violet-500/10" onClick={() => window.location.href = '/teams/create'}>Create a Team</Button>
                             </div>
                         ) : (
                             eligibleTeams.map(team => {
@@ -73,19 +73,19 @@ export function TeamSelectionModal({
                                         key={team.id}
                                         onClick={() => isValidSize && onSelect(team)}
                                         className={`p-3 rounded-xl border flex items-center gap-3 transition-all ${isValidSize
-                                            ? 'bg-zinc-800/50 border-zinc-700 hover:border-violet-500 cursor-pointer hover:bg-zinc-800'
+                                            ? 'bg-[#ECEAF4] border-[#181826]/10 hover:border-violet-500 cursor-pointer hover:bg-[#ECEAF4]'
                                             : 'bg-red-900/10 border-red-900/30 opacity-60 cursor-not-allowed'
                                             }`}
                                     >
-                                        <div className="w-10 h-10 rounded-lg bg-zinc-900 relative overflow-hidden">
+                                        <div className="w-10 h-10 rounded-lg clay-card relative overflow-hidden">
                                             <Image src={getValidImageUrl(team.logo)} alt={team.name} fill className="object-cover" />
                                         </div>
                                         <div className="flex-1">
                                             <div className="flex justify-between items-center">
-                                                <h4 className="font-semibold text-white">{team.name}</h4>
-                                                <span className="text-xs font-mono text-gray-500">[{team.tag}]</span>
+                                                <h4 className="font-semibold text-[#181826]">{team.name}</h4>
+                                                <span className="text-xs font-mono text-[#8C8CA1]">[{team.tag}]</span>
                                             </div>
-                                            <div className="flex gap-2 text-xs text-gray-400 mt-0.5">
+                                            <div className="flex gap-2 text-xs text-[#5E5E76] mt-0.5">
                                                 <span>{team.members.length} Members</span>
                                                 {!isValidSize && <span className="text-red-400 font-medium">Need {tournament.teamSize}+</span>}
                                             </div>

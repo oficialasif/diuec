@@ -98,10 +98,10 @@ export default function MatchesPage() {
         }
     }
 
-    if (loading) return <div className="min-h-screen bg-black pt-24 text-center">Loading...</div>
+    if (loading) return <div className="min-h-screen bg-[#F4F3F8] pt-24 text-center">Loading...</div>
 
     return (
-        <div className="min-h-screen bg-black text-white pt-24 px-4 pb-12">
+        <div className="min-h-screen bg-[#F4F3F8] text-[#181826] pt-24 px-4 pb-12">
             <div className="max-w-4xl mx-auto space-y-6">
                 <h1 className="text-3xl font-bold flex items-center gap-3">
                     <Swords className="text-violet-500" />
@@ -110,19 +110,19 @@ export default function MatchesPage() {
 
                 <div className="grid gap-4">
                     {matches.map(match => (
-                        <div key={match.id} className="bg-zinc-900/50 border border-zinc-800 rounded-xl p-6 flex flex-col md:flex-row items-center justify-between gap-6">
+                        <div key={match.id} className="clay-card border border-[#181826]/10 rounded-xl p-6 flex flex-col md:flex-row items-center justify-between gap-6">
 
                             <div className="flex-1 flex items-center justify-between w-full md:w-auto gap-8">
                                 {/* Team A */}
-                                <div className={`text-center flex-1 ${match.winnerId === match.teamAId ? 'text-yellow-400' : 'text-white'}`}>
+                                <div className={`text-center flex-1 ${match.winnerId === match.teamAId ? 'text-yellow-400' : 'text-[#181826]'}`}>
                                     <div className="font-bold text-lg mb-1">{match.teamAId === user?.uid ? 'You' : 'Team A'}</div>
                                     {match.scoreA !== undefined && <div className="text-2xl font-mono">{match.scoreA}</div>}
                                 </div>
 
-                                <div className="text-gray-500 font-bold">VS</div>
+                                <div className="text-[#8C8CA1] font-bold">VS</div>
 
                                 {/* Team B */}
-                                <div className={`text-center flex-1 ${match.winnerId === match.teamBId ? 'text-yellow-400' : 'text-white'}`}>
+                                <div className={`text-center flex-1 ${match.winnerId === match.teamBId ? 'text-yellow-400' : 'text-[#181826]'}`}>
                                     <div className="font-bold text-lg mb-1">{match.teamBId === user?.uid ? 'You' : 'Team B'}</div>
                                     {match.scoreB !== undefined && <div className="text-2xl font-mono">{match.scoreB}</div>}
                                 </div>
@@ -130,7 +130,7 @@ export default function MatchesPage() {
 
                             <div className="flex items-center gap-4 flex-col md:flex-row w-full md:w-auto">
                                 <div className="text-center md:text-right">
-                                    <div className="text-sm text-gray-400 mb-1">
+                                    <div className="text-sm text-[#5E5E76] mb-1">
                                         Round {match.round} • Match #{match.matchNumber}
                                     </div>
                                     <div className={`text-xs px-2 py-1 rounded inline-block font-medium ${match.status === 'COMPLETED' ? 'bg-green-500/20 text-green-400' :
@@ -154,41 +154,41 @@ export default function MatchesPage() {
                                                 Submit Result
                                             </Button>
                                         </DialogTrigger>
-                                        <DialogContent className="bg-zinc-900 border-zinc-800 text-white">
+                                        <DialogContent className="clay-card border-[#181826]/10 text-[#181826]">
                                             <DialogHeader>
                                                 <DialogTitle>Submit Match Result</DialogTitle>
                                             </DialogHeader>
                                             <div className="space-y-4 pt-4">
                                                 <div className="grid grid-cols-2 gap-4">
                                                     <div>
-                                                        <label className="text-sm text-gray-400 block mb-1">Team A Score</label>
+                                                        <label className="text-sm text-[#5E5E76] block mb-1">Team A Score</label>
                                                         <Input
                                                             type="number"
                                                             value={resultData.scoreA}
                                                             onChange={e => setResultData({ ...resultData, scoreA: e.target.value })}
-                                                            className="bg-black border-zinc-700"
+                                                            className="bg-[#F4F3F8] border-[#181826]/10"
                                                         />
                                                     </div>
                                                     <div>
-                                                        <label className="text-sm text-gray-400 block mb-1">Team B Score</label>
+                                                        <label className="text-sm text-[#5E5E76] block mb-1">Team B Score</label>
                                                         <Input
                                                             type="number"
                                                             value={resultData.scoreB}
                                                             onChange={e => setResultData({ ...resultData, scoreB: e.target.value })}
-                                                            className="bg-black border-zinc-700"
+                                                            className="bg-[#F4F3F8] border-[#181826]/10"
                                                         />
                                                     </div>
                                                 </div>
 
                                                 <div>
-                                                    <label className="text-sm text-gray-400 block mb-1">Proof Image URL</label>
+                                                    <label className="text-sm text-[#5E5E76] block mb-1">Proof Image URL</label>
                                                     <Input
                                                         placeholder="https://..."
                                                         value={resultData.proofImage}
                                                         onChange={e => setResultData({ ...resultData, proofImage: e.target.value })}
-                                                        className="bg-black border-zinc-700"
+                                                        className="bg-[#F4F3F8] border-[#181826]/10"
                                                     />
-                                                    <p className="text-xs text-gray-500 mt-1">Upload screenshot to Imgur/Discord and paste link</p>
+                                                    <p className="text-xs text-[#8C8CA1] mt-1">Upload screenshot to Imgur/Discord and paste link</p>
                                                 </div>
 
                                                 <Button onClick={handleSubmitResult} className="w-full bg-violet-600 hover:bg-violet-700 mt-2">
@@ -203,7 +203,7 @@ export default function MatchesPage() {
                     ))}
 
                     {matches.length === 0 && (
-                        <div className="text-center py-12 text-gray-500 bg-zinc-900/30 rounded-xl border border-dashed border-zinc-800">
+                        <div className="text-center py-12 text-[#8C8CA1] clay-card rounded-xl border border-dashed border-[#181826]/10">
                             <Trophy className="w-12 h-12 mx-auto mb-3 opacity-20" />
                             No matches found. Join a tournament to get started!
                         </div>

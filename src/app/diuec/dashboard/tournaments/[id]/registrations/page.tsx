@@ -188,8 +188,8 @@ export default function TournamentRegistrationsPage({ params }: { params: Promis
                         </Button>
                     </Link>
                     <div>
-                        <h1 className="text-3xl font-bold text-white mb-1">Tournament Registrations</h1>
-                        <p className="text-gray-400">{tournament?.name || 'Loading...'}</p>
+                        <h1 className="text-3xl font-bold text-[#181826] mb-1">Tournament Registrations</h1>
+                        <p className="text-[#5E5E76]">{tournament?.name || 'Loading...'}</p>
                     </div>
                 </div>
                 <Button
@@ -204,38 +204,38 @@ export default function TournamentRegistrationsPage({ params }: { params: Promis
 
             {/* Stats */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div className="bg-zinc-900/50 border border-zinc-800 rounded-xl p-4">
+                <div className="clay-card border border-[#181826]/10 rounded-xl p-4">
                     <div className="flex items-center gap-3">
                         <div className="w-10 h-10 bg-violet-600/20 rounded-lg flex items-center justify-center">
-                            <Users className="w-5 h-5 text-violet-400" />
+                            <Users className="w-5 h-5 text-[#6D4AFF]" />
                         </div>
                         <div>
-                            <p className="text-sm text-gray-400">Total Registrations</p>
-                            <p className="text-2xl font-bold text-white">{registrations.length}</p>
+                            <p className="text-sm text-[#5E5E76]">Total Registrations</p>
+                            <p className="text-2xl font-bold text-[#181826]">{registrations.length}</p>
                         </div>
                     </div>
                 </div>
-                <div className="bg-zinc-900/50 border border-zinc-800 rounded-xl p-4">
+                <div className="clay-card border border-[#181826]/10 rounded-xl p-4">
                     <div className="flex items-center gap-3">
                         <div className="w-10 h-10 bg-green-600/20 rounded-lg flex items-center justify-center">
                             <Users className="w-5 h-5 text-green-400" />
                         </div>
                         <div>
-                            <p className="text-sm text-gray-400">Approved</p>
-                            <p className="text-2xl font-bold text-white">
+                            <p className="text-sm text-[#5E5E76]">Approved</p>
+                            <p className="text-2xl font-bold text-[#181826]">
                                 {registrations.filter(r => r.status === 'approved').length}
                             </p>
                         </div>
                     </div>
                 </div>
-                <div className="bg-zinc-900/50 border border-zinc-800 rounded-xl p-4">
+                <div className="clay-card border border-[#181826]/10 rounded-xl p-4">
                     <div className="flex items-center gap-3">
                         <div className="w-10 h-10 bg-yellow-600/20 rounded-lg flex items-center justify-center">
                             <Users className="w-5 h-5 text-yellow-400" />
                         </div>
                         <div>
-                            <p className="text-sm text-gray-400">Pending</p>
-                            <p className="text-2xl font-bold text-white">
+                            <p className="text-sm text-[#5E5E76]">Pending</p>
+                            <p className="text-2xl font-bold text-[#181826]">
                                 {registrations.filter(r => r.status === 'pending').length}
                             </p>
                         </div>
@@ -246,9 +246,9 @@ export default function TournamentRegistrationsPage({ params }: { params: Promis
             {/* Registrations List */}
             <div className="space-y-3">
                 {registrations.length === 0 ? (
-                    <div className="text-center py-12 bg-zinc-900/50 border border-zinc-800 rounded-xl">
+                    <div className="text-center py-12 clay-card border border-[#181826]/10 rounded-xl">
                         <Users className="w-12 h-12 text-gray-600 mx-auto mb-3" />
-                        <p className="text-gray-500">No registrations yet</p>
+                        <p className="text-[#8C8CA1]">No registrations yet</p>
                     </div>
                 ) : (
                     registrations.map((registration, index) => {
@@ -259,7 +259,7 @@ export default function TournamentRegistrationsPage({ params }: { params: Promis
                         return (
                             <div
                                 key={registration.id}
-                                className="bg-zinc-900/50 border border-zinc-800 rounded-xl overflow-hidden hover:border-zinc-700 transition-colors"
+                                className="clay-card border border-[#181826]/10 rounded-xl overflow-hidden hover:border-[#181826]/10 transition-colors"
                             >
                                 {/* Team Header */}
                                 <div
@@ -270,13 +270,13 @@ export default function TournamentRegistrationsPage({ params }: { params: Promis
                                         <div className="flex items-center gap-4 flex-1">
                                             {/* Serial Number */}
                                             <div className="w-12 h-12 bg-violet-600/20 rounded-lg flex items-center justify-center">
-                                                <span className="text-xl font-bold text-violet-400">#{index + 1}</span>
+                                                <span className="text-xl font-bold text-[#6D4AFF]">#{index + 1}</span>
                                             </div>
 
                                             {/* Team Info */}
                                             <div className="flex-1">
                                                 <div className="flex items-center gap-3 mb-1">
-                                                    <h3 className="text-lg font-bold text-white">{teamName}</h3>
+                                                    <h3 className="text-lg font-bold text-[#181826]">{teamName}</h3>
                                                     <span className={`px-2 py-1 rounded-full text-xs font-medium ${registration.status === 'approved'
                                                         ? 'bg-green-600/20 text-green-300'
                                                         : registration.status === 'rejected'
@@ -286,7 +286,7 @@ export default function TournamentRegistrationsPage({ params }: { params: Promis
                                                         {registration.status}
                                                     </span>
                                                 </div>
-                                                <div className="flex items-center gap-4 text-sm text-gray-400">
+                                                <div className="flex items-center gap-4 text-sm text-[#5E5E76]">
                                                     <div className="flex items-center gap-1">
                                                         <Calendar className="w-4 h-4" />
                                                         <span>
@@ -310,7 +310,7 @@ export default function TournamentRegistrationsPage({ params }: { params: Promis
 
                                         {/* Expand Icon */}
                                         {registration.teamDetails && (
-                                            <div className="text-gray-400">
+                                            <div className="text-[#5E5E76]">
                                                 {isExpanded ? (
                                                     <ChevronUp className="w-5 h-5" />
                                                 ) : (
@@ -323,13 +323,13 @@ export default function TournamentRegistrationsPage({ params }: { params: Promis
 
                                 {/* Expanded Team Members */}
                                 {isExpanded && registration.teamDetails && (
-                                    <div className="border-t border-zinc-800 bg-black/20 p-4">
-                                        <h4 className="text-sm font-semibold text-gray-400 mb-3">Team Members</h4>
+                                    <div className="border-t border-[#181826]/10 bg-[#F4F3F8]/20 p-4">
+                                        <h4 className="text-sm font-semibold text-[#5E5E76] mb-3">Team Members</h4>
                                         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                                             {registration.teamDetails.members.map((member, idx) => (
                                                 <div
                                                     key={idx}
-                                                    className="flex items-center gap-3 bg-zinc-900/50 border border-zinc-800 rounded-lg p-3"
+                                                    className="flex items-center gap-3 clay-card border border-[#181826]/10 rounded-lg p-3"
                                                 >
                                                     <img
                                                         src={member.photoURL || 'https://api.dicebear.com/7.x/avataaars/svg'}
@@ -337,11 +337,11 @@ export default function TournamentRegistrationsPage({ params }: { params: Promis
                                                         className="w-10 h-10 rounded-full"
                                                     />
                                                     <div className="flex-1">
-                                                        <p className="font-medium text-white">{member.displayName}</p>
-                                                        <p className="text-xs text-gray-400 capitalize">{member.role}</p>
+                                                        <p className="font-medium text-[#181826]">{member.displayName}</p>
+                                                        <p className="text-xs text-[#5E5E76] capitalize">{member.role}</p>
                                                     </div>
                                                     {member.role === 'captain' && (
-                                                        <span className="px-2 py-1 bg-violet-600/20 text-violet-300 text-xs rounded-full font-medium">
+                                                        <span className="px-2 py-1 bg-violet-600/20 text-[#6D4AFF] text-xs rounded-full font-medium">
                                                             Captain
                                                         </span>
                                                     )}

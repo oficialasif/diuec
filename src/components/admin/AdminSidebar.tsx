@@ -7,10 +7,8 @@ import {
     LayoutDashboard,
     Users,
     Trophy,
-    Shield,
     FileText,
     Bell,
-    Settings,
     ChevronLeft,
     ChevronRight,
     Menu,
@@ -22,11 +20,11 @@ import {
 import { cn } from '@/lib/utils'
 
 const navItems = [
-    { href: '/diuec/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-    { href: '/diuec/dashboard/users', label: 'User Management', icon: Users },
+    { href: '/diuec/dashboard', label: 'Overview', icon: LayoutDashboard },
+    { href: '/diuec/dashboard/users', label: 'Users', icon: Users },
     { href: '/diuec/dashboard/tournaments', label: 'Tournaments', icon: Trophy },
     { href: '/diuec/dashboard/teams', label: 'Teams', icon: Users },
-    { href: '/diuec/dashboard/payments', label: 'Payment Clearance', icon: DollarSign },
+    { href: '/diuec/dashboard/payments', label: 'Payments', icon: DollarSign },
     { href: '/diuec/dashboard/games', label: 'Games', icon: Gamepad2 },
     { href: '/diuec/dashboard/support', label: 'Support', icon: Headphones },
     { href: '/diuec/dashboard/content', label: 'Content', icon: FileText },
@@ -50,15 +48,16 @@ export default function AdminSidebar() {
             {/* Mobile Menu Button */}
             <button
                 onClick={() => setIsMobileOpen(!isMobileOpen)}
-                className="lg:hidden fixed top-4 left-4 z-50 p-2 bg-zinc-900 border border-zinc-800 rounded-lg text-white"
+                className="lg:hidden fixed top-3.5 left-4 z-50 p-2 clay-btn-secondary text-[#181826]"
+                aria-label="Toggle admin sidebar"
             >
-                {isMobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+                {isMobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
 
             {/* Mobile Overlay */}
             {isMobileOpen && (
                 <div
-                    className="lg:hidden fixed inset-0 bg-black/80 z-40"
+                    className="lg:hidden fixed inset-0 bg-[#181826]/25 backdrop-blur-xs z-40"
                     onClick={() => setIsMobileOpen(false)}
                 />
             )}
@@ -66,40 +65,41 @@ export default function AdminSidebar() {
             {/* Sidebar */}
             <aside
                 className={cn(
-                    "fixed lg:relative inset-y-0 left-0 z-40 flex flex-col bg-zinc-900/95 backdrop-blur-xl border-r border-zinc-800 transition-all duration-300",
-                    isCollapsed ? "w-20" : "w-72",
+                    "fixed lg:relative inset-y-0 left-0 z-40 flex flex-col bg-[#FAF9FD] border-r border-[#181826]/10 transition-[width,transform] duration-200",
+                    isCollapsed ? "w-20" : "w-68",
                     isMobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
                 )}
             >
                 {/* Logo */}
-                <div className="h-16 flex items-center justify-between px-4 border-b border-zinc-800">
+                <div className="h-16 flex items-center justify-between px-4 border-b border-[#181826]/10">
                     {!isCollapsed && (
-                        <Link href="/diuec/dashboard" className="flex items-center gap-2">
-                            <div className="w-8 h-8 bg-violet-600 rounded-lg flex items-center justify-center">
-                                <LayoutDashboard className="w-5 h-5" />
+                        <Link href="/diuec/dashboard" className="flex items-center gap-2.5">
+                            <div className="w-9 h-9 clay-btn-primary flex items-center justify-center shrink-0">
+                                <LayoutDashboard className="w-4 h-4 text-white" strokeWidth={1.75} />
                             </div>
                             <div>
-                                <h1 className="text-lg font-bold bg-gradient-to-r from-violet-500 to-violet-200 bg-clip-text text-transparent">
-                                    Admin Panel
+                                <h1 className="text-base font-semibold text-[#181826] leading-tight">
+                                    DIUEC Admin
                                 </h1>
-                                <p className="text-[10px] text-gray-500">DIUEC Management</p>
+                                <p className="text-[11px] text-[#8C8CA1]">Platform management</p>
                             </div>
                         </Link>
                     )}
                     <button
                         onClick={() => setIsCollapsed(!isCollapsed)}
-                        className="hidden lg:flex p-1.5 hover:bg-zinc-800 rounded-lg transition-colors"
+                        className="hidden lg:flex p-1.5 hover:bg-[#ECEAF4] rounded-[10px] transition-colors text-[#5E5E76]"
+                        aria-label="Collapse sidebar"
                     >
                         {isCollapsed ? (
-                            <ChevronRight className="w-4 h-4 text-gray-400" />
+                            <ChevronRight className="w-4 h-4" />
                         ) : (
-                            <ChevronLeft className="w-4 h-4 text-gray-400" />
+                            <ChevronLeft className="w-4 h-4" />
                         )}
                     </button>
                 </div>
 
                 {/* Navigation */}
-                <nav className="flex-1 overflow-y-auto py-4 px-2">
+                <nav className="flex-1 overflow-y-auto py-4 px-3" aria-label="Admin navigation">
                     <div className="space-y-1">
                         {navItems.map((item) => {
                             const Icon = item.icon
@@ -111,18 +111,15 @@ export default function AdminSidebar() {
                                     href={item.href}
                                     onClick={() => setIsMobileOpen(false)}
                                     className={cn(
-                                        "flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all group",
+                                        "flex items-center gap-3 px-3.5 py-2.5 rounded-[14px] transition-[background-color,color,box-shadow] duration-150",
                                         active
-                                            ? "bg-violet-600 text-white shadow-lg shadow-violet-600/20"
-                                            : "text-gray-400 hover:bg-violet-600/20 hover:text-white"
+                                            ? "bg-[#EFEBFD] text-[#6D4AFF] shadow-[inset_0_1px_2px_rgba(255,255,255,0.9),0_4px_12px_-4px_rgba(109,74,255,0.2)]"
+                                            : "text-[#5E5E76] hover:bg-[#ECEAF4]/70 hover:text-[#181826]"
                                     )}
                                 >
-                                    <Icon className={cn("w-5 h-5 flex-shrink-0", active && "animate-pulse")} />
+                                    <Icon className="w-4 h-4 shrink-0" strokeWidth={1.75} />
                                     {!isCollapsed && (
                                         <span className="font-medium text-sm">{item.label}</span>
-                                    )}
-                                    {active && !isCollapsed && (
-                                        <div className="ml-auto w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
                                     )}
                                 </Link>
                             )
@@ -131,11 +128,14 @@ export default function AdminSidebar() {
                 </nav>
 
                 {/* Footer */}
-                <div className="p-4 border-t border-zinc-800">
+                <div className="p-4 border-t border-[#181826]/10">
                     {!isCollapsed && (
-                        <div className="bg-violet-600/10 border border-violet-600/20 rounded-lg p-3">
-                            <p className="text-xs font-medium text-violet-300">System Status</p>
-                            <p className="text-[10px] text-gray-400 mt-1">All systems operational</p>
+                        <div className="clay-card-subtle p-3.5">
+                            <div className="flex items-center gap-2">
+                                <span className="w-2 h-2 rounded-full bg-[#16A34A]" />
+                                <p className="text-xs font-medium text-[#181826]">System operational</p>
+                            </div>
+                            <p className="text-[11px] text-[#8C8CA1] mt-1">Firebase &amp; storage active</p>
                         </div>
                     )}
                 </div>

@@ -140,7 +140,7 @@ export function BattleRoyaleResultEditor({ isOpen, onClose, match, onSuccess }: 
 
     return (
         <Dialog open={isOpen} onOpenChange={onClose}>
-            <DialogContent className="bg-zinc-900 border-zinc-800 text-white max-w-4xl h-[80vh] flex flex-col p-0">
+            <DialogContent className="clay-card border-[#181826]/10 text-[#181826] max-w-4xl h-[80vh] flex flex-col p-0">
                 <DialogHeader className="p-6 pb-2">
                     <DialogTitle>Finalize Results - Group {match.group}</DialogTitle>
                 </DialogHeader>
@@ -155,9 +155,9 @@ export function BattleRoyaleResultEditor({ isOpen, onClose, match, onSuccess }: 
                     {loading ? (
                         <div className="flex justify-center py-10"><Loader2 className="animate-spin" /></div>
                     ) : (
-                        <div className="border border-zinc-800 rounded-lg overflow-hidden">
+                        <div className="border border-[#181826]/10 rounded-lg overflow-hidden">
                             <Table>
-                                <TableHeader className="bg-zinc-950">
+                                <TableHeader className="bg-[#F4F3F8]">
                                     <TableRow>
                                         <TableHead>Team</TableHead>
                                         <TableHead className="w-32">Rank #</TableHead>
@@ -167,7 +167,7 @@ export function BattleRoyaleResultEditor({ isOpen, onClose, match, onSuccess }: 
                                 </TableHeader>
                                 <TableBody>
                                     {rows.map((row, idx) => (
-                                        <TableRow key={row.teamId} className="border-zinc-800">
+                                        <TableRow key={row.teamId} className="border-[#181826]/10">
                                             <TableCell>
                                                 <div className="font-medium">{row.teamName}</div>
                                                 {row.submission && (
@@ -181,7 +181,7 @@ export function BattleRoyaleResultEditor({ isOpen, onClose, match, onSuccess }: 
                                                     type="number"
                                                     value={row.rank}
                                                     onChange={e => updateRow(idx, 'rank', e.target.value)}
-                                                    className="w-20 bg-zinc-800 border-zinc-700 text-center"
+                                                    className="w-20 bg-[#ECEAF4] border-[#181826]/10 text-center"
                                                 />
                                             </TableCell>
                                             <TableCell>
@@ -189,7 +189,7 @@ export function BattleRoyaleResultEditor({ isOpen, onClose, match, onSuccess }: 
                                                     type="number"
                                                     value={row.kills}
                                                     onChange={e => updateRow(idx, 'kills', e.target.value)}
-                                                    className="w-20 bg-zinc-800 border-zinc-700 text-center"
+                                                    className="w-20 bg-[#ECEAF4] border-[#181826]/10 text-center"
                                                 />
                                             </TableCell>
                                             <TableCell>
@@ -205,7 +205,7 @@ export function BattleRoyaleResultEditor({ isOpen, onClose, match, onSuccess }: 
                     )}
                 </div>
 
-                <DialogFooter className="p-6 border-t border-zinc-800 bg-zinc-900/50">
+                <DialogFooter className="p-6 border-t border-[#181826]/10 clay-card">
                     <Button variant="ghost" onClick={onClose}>Cancel</Button>
                     <Button onClick={handleSave} disabled={saving || loading} className="bg-violet-600 hover:bg-violet-700">
                         {saving ? 'Saving...' : 'Finalize & Publish'}

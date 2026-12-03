@@ -32,19 +32,19 @@ export function SoloRegistrationModal({
     }
 
     return (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-white/95 backdrop-blur-sm">
             <motion.div
                 initial={{ scale: 0.95, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
-                className="bg-zinc-900 border border-zinc-800 rounded-xl w-full max-w-sm overflow-hidden relative"
+                className="clay-card border border-[#181826]/10 rounded-xl w-full max-w-sm overflow-hidden relative"
             >
                 <div className="p-6">
                     <div className="flex justify-between items-start mb-6">
                         <div>
-                            <h2 className="text-xl font-bold text-white">Solo Registration</h2>
-                            <p className="text-sm text-gray-400 mt-1">Found {tournament.game}</p>
+                            <h2 className="text-xl font-bold text-[#181826]">Solo Registration</h2>
+                            <p className="text-sm text-[#5E5E76] mt-1">Found {tournament.game}</p>
                         </div>
-                        <button onClick={onClose} className="text-gray-500 hover:text-white">
+                        <button onClick={onClose} className="text-[#8C8CA1] hover:text-[#181826]">
                             <X className="w-5 h-5" />
                         </button>
                     </div>
@@ -52,27 +52,27 @@ export function SoloRegistrationModal({
                     <form onSubmit={handleSubmit}>
                         <div className="space-y-4 mb-6">
                             <div>
-                                <label className="block text-sm font-medium text-gray-300 mb-2">
+                                <label className="block text-sm font-medium text-[#2D2D42] mb-2">
                                     Enter Game Username <span className="text-red-500">*</span>
                                 </label>
                                 <div className="relativePath">
-                                    <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
+                                    <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8C8CA1]" />
                                     <Input
                                         placeholder="e.g. PlayerOne"
                                         value={ingameName}
                                         onChange={(e) => setIngameName(e.target.value)}
-                                        className="pl-9 bg-black border-zinc-800 focus:border-violet-500 text-white"
+                                        className="pl-9 bg-[#F4F3F8] border-[#181826]/10 focus:border-violet-500 text-[#181826]"
                                         autoFocus
                                     />
                                 </div>
-                                <p className="text-xs text-gray-500 mt-2">
+                                <p className="text-xs text-[#8C8CA1] mt-2">
                                     This name will be displayed in the tournament brackets.
                                 </p>
                             </div>
                         </div>
 
                         <div className="flex gap-3">
-                            <Button variant="outline" type="button" onClick={onClose} className="flex-1 border-zinc-700 text-gray-300">
+                            <Button variant="outline" type="button" onClick={onClose} className="flex-1 border-[#181826]/10 text-[#2D2D42]">
                                 Cancel
                             </Button>
                             <Button

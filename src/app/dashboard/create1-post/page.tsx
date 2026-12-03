@@ -35,15 +35,15 @@ export default function CreatePost() {
   }
 
   return (
-    <div className="min-h-screen bg-black py-24">
+    <div className="min-h-screen bg-[#F4F3F8] py-24">
       <div className="mx-auto max-w-2xl px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
-          <h1 className="text-3xl font-bold text-white">Create Post</h1>
-          <p className="mt-2 text-gray-400">
+          <h1 className="text-3xl font-bold text-[#181826]">Create Post</h1>
+          <p className="mt-2 text-[#5E5E76]">
             Share your gaming moments with the community
           </p>
         </motion.div>
@@ -58,7 +58,7 @@ export default function CreatePost() {
             <div>
               <label
                 htmlFor="imageUrl"
-                className="block text-sm font-medium text-white"
+                className="block text-sm font-medium text-[#181826]"
               >
                 Image URL
               </label>
@@ -69,7 +69,7 @@ export default function CreatePost() {
                   required
                   value={imageUrl}
                   onChange={(e) => setImageUrl(e.target.value)}
-                  className="block w-full rounded-md border-0 bg-white/5 py-1.5 text-white shadow-sm ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-inset focus:ring-violet-500 sm:text-sm sm:leading-6"
+                  className="block w-full rounded-md border-0 bg-white/5 py-1.5 text-[#181826] shadow-sm ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-inset focus:ring-violet-500 sm:text-sm sm:leading-6"
                   placeholder="https://example.com/image.jpg"
                 />
               </div>
@@ -78,7 +78,7 @@ export default function CreatePost() {
             <div>
               <label
                 htmlFor="caption"
-                className="block text-sm font-medium text-white"
+                className="block text-sm font-medium text-[#181826]"
               >
                 Caption
               </label>
@@ -89,7 +89,7 @@ export default function CreatePost() {
                   value={caption}
                   onChange={(e) => setCaption(e.target.value)}
                   rows={4}
-                  className="block w-full rounded-md border-0 bg-white/5 py-1.5 text-white shadow-sm ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-inset focus:ring-violet-500 sm:text-sm sm:leading-6"
+                  className="block w-full rounded-md border-0 bg-white/5 py-1.5 text-[#181826] shadow-sm ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-inset focus:ring-violet-500 sm:text-sm sm:leading-6"
                   placeholder="Write a caption for your post..."
                 />
               </div>
@@ -97,7 +97,7 @@ export default function CreatePost() {
 
             {imageUrl && (
               <div className="rounded-lg bg-white/5 p-4 ring-1 ring-white/10">
-                <p className="mb-2 text-sm text-white">Preview:</p>
+                <p className="mb-2 text-sm text-[#181826]">Preview:</p>
                 <div className="relative aspect-video w-full">
                   <Image
                     src={imageUrl}

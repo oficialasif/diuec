@@ -79,24 +79,24 @@ export default function CreateTeamPage() {
                         <Shield className="text-violet-500" />
                         Create Your Team
                     </h1>
-                    <p className="text-gray-400">
+                    <p className="text-[#5E5E76]">
                         Form a squad, recruit members, and compete in tournaments.
                     </p>
                 </div>
 
-                <div className="bg-zinc-900/50 border border-zinc-800 rounded-xl p-6 md:p-8 backdrop-blur-sm">
+                <div className="clay-card border border-[#181826]/10 rounded-xl p-6 md:p-8 backdrop-blur-sm">
                     <form onSubmit={handleSubmit} className="space-y-6">
                         <div className="space-y-4">
                             {/* Team Name */}
                             <div>
-                                <label className="text-sm font-medium text-gray-300 mb-1.5 block">
+                                <label className="text-sm font-medium text-[#2D2D42] mb-1.5 block">
                                     Team Name
                                 </label>
                                 <div className="relative">
-                                    <Users className="absolute left-3 top-2.5 h-5 w-5 text-gray-500" />
+                                    <Users className="absolute left-3 top-2.5 h-5 w-5 text-[#8C8CA1]" />
                                     <Input
                                         placeholder="e.g. Sentinels"
-                                        className="pl-10 bg-black border-zinc-700 focus:border-violet-500"
+                                        className="pl-10 bg-[#F4F3F8] border-[#181826]/10 focus:border-violet-500"
                                         value={formData.name}
                                         onChange={e => setFormData({ ...formData, name: e.target.value })}
                                         required
@@ -108,12 +108,12 @@ export default function CreateTeamPage() {
                             {/* Tag & Game */}
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
-                                    <label className="text-sm font-medium text-gray-300 mb-1.5 block">
+                                    <label className="text-sm font-medium text-[#2D2D42] mb-1.5 block">
                                         Team Tag (Short)
                                     </label>
                                     <Input
                                         placeholder="e.g. SEN"
-                                        className="bg-black border-zinc-700 focus:border-violet-500 uppercase"
+                                        className="bg-[#F4F3F8] border-[#181826]/10 focus:border-violet-500 uppercase"
                                         value={formData.tag}
                                         onChange={e => setFormData({ ...formData, tag: e.target.value.toUpperCase() })}
                                         required
@@ -121,13 +121,13 @@ export default function CreateTeamPage() {
                                     />
                                 </div>
                                 <div>
-                                    <label className="text-sm font-medium text-gray-300 mb-1.5 block">
+                                    <label className="text-sm font-medium text-[#2D2D42] mb-1.5 block">
                                         Main Game
                                     </label>
                                     <div className="relative">
-                                        <Gamepad2 className="absolute left-3 top-2.5 h-5 w-5 text-gray-500" />
+                                        <Gamepad2 className="absolute left-3 top-2.5 h-5 w-5 text-[#8C8CA1]" />
                                         <select
-                                            className="w-full h-10 pl-10 rounded-lg bg-black border border-zinc-700 text-white focus:border-violet-500 focus:ring-violet-500 sm:text-sm"
+                                            className="w-full h-10 pl-10 rounded-lg bg-[#F4F3F8] border border-[#181826]/10 text-[#181826] focus:border-violet-500 focus:ring-violet-500 sm:text-sm"
                                             value={formData.game}
                                             onChange={e => setFormData({ ...formData, game: e.target.value })}
                                             disabled={loadingGames}
@@ -155,19 +155,19 @@ export default function CreateTeamPage() {
                                     value={formData.logo}
                                     onChange={(url) => setFormData({ ...formData, logo: url })}
                                 />
-                                <p className="text-xs text-gray-500 mt-1">
+                                <p className="text-xs text-[#8C8CA1] mt-1">
                                     Recommended size: 500x500px.
                                 </p>
                             </div>
 
                             {/* Description */}
                             <div>
-                                <label className="text-sm font-medium text-gray-300 mb-1.5 block">
+                                <label className="text-sm font-medium text-[#2D2D42] mb-1.5 block">
                                     Description
                                 </label>
                                 <Textarea
                                     placeholder="Tell us about your team..."
-                                    className="bg-black border-zinc-700 focus:border-violet-500 min-h-[100px]"
+                                    className="bg-[#F4F3F8] border-[#181826]/10 focus:border-violet-500 min-h-[100px]"
                                     value={formData.description}
                                     onChange={e => setFormData({ ...formData, description: e.target.value })}
                                     maxLength={200}

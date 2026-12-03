@@ -45,22 +45,22 @@ export default function JoinRequestList({ teamId }: JoinRequestListProps) {
     if (requests.length === 0) return null
 
     return (
-        <div className="mt-6 border-t border-zinc-800 pt-6">
-            <h3 className="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-4 flex items-center gap-2">
+        <div className="mt-6 border-t border-[#181826]/10 pt-6">
+            <h3 className="text-sm font-semibold text-[#5E5E76] uppercase tracking-wider mb-4 flex items-center gap-2">
                 <UserPlus className="w-4 h-4" />
                 Pending Join Requests ({requests.length})
             </h3>
             <div className="space-y-3">
                 {requests.map(req => (
-                    <div key={req.id} className="flex items-center justify-between bg-zinc-900/50 p-3 rounded-lg border border-zinc-800">
+                    <div key={req.id} className="flex items-center justify-between clay-card p-3 rounded-lg border border-[#181826]/10">
                         <div className="flex items-center gap-3">
                             <Avatar className="h-10 w-10">
                                 <AvatarImage src={req.userPhotoURL} />
                                 <AvatarFallback>{req.userDisplayName?.[0]}</AvatarFallback>
                             </Avatar>
                             <div>
-                                <p className="font-medium text-white">{req.userDisplayName}</p>
-                                <p className="text-xs text-gray-500">Requested to join</p>
+                                <p className="font-medium text-[#181826]">{req.userDisplayName}</p>
+                                <p className="text-xs text-[#8C8CA1]">Requested to join</p>
                             </div>
                         </div>
                         <div className="flex gap-2">

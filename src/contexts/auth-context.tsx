@@ -7,7 +7,6 @@ import { auth, db } from '@/lib/firebase'
 import type { User } from 'firebase/auth'
 import { useRouter, usePathname } from 'next/navigation'
 import { toast } from 'react-hot-toast'
-import Cookies from 'js-cookie'
 
 const DEFAULT_AVATAR = 'https://api.dicebear.com/7.x/avataaars/svg'
 
@@ -51,6 +50,7 @@ const AuthContext = createContext<AuthContextType>({
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(null)
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null)
+  const [hasAdminClaim, setHasAdminClaim] = useState(false)
   const [loading, setLoading] = useState(true)
   const router = useRouter()
   const pathname = usePathname()
@@ -65,9 +65,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const signOut = async () => {
     try {
+      await fetch('/api/auth', { method: 'DELETE' }).catch(() => {})
       await firebaseSignOut(auth)
       setUser(null)
       setUserProfile(null)
+      setHasAdminClaim(false)
       router.push('/')
       toast.success('Signed out successfully')
     } catch (error) {
@@ -90,55 +92,64 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, async (user) => {
-      if (user) {
+    const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
+      if (firebaseUser) {
+        // Check custom claims or verified primary admin email
+        const tokenResult = await firebaseUser.getIdTokenResult().catch(() => null)
+        const isPrimaryAdmin =
+          firebaseUser.email === 'asifmahmud053@gmail.com' && firebaseUser.emailVerified
+        setHasAdminClaim(
+          isPrimaryAdmin ||
+          tokenResult?.claims?.admin === true ||
+          tokenResult?.claims?.role === 'admin'
+        )
+
         // Get user profile from Firestore
-        const userRef = doc(db, 'users', user.uid)
+        const userRef = doc(db, 'users', firebaseUser.uid)
         const userSnap = await getDoc(userRef)
 
         if (userSnap.exists()) {
           const profile = userSnap.data() as UserProfile
           setUserProfile(profile)
-
-          // Set session cookie
-          Cookies.set('session', 'true', { expires: 7 })
         }
-        setUser(user as AuthUser)
+
+        // Sync HttpOnly session cookie with server
+        if (tokenResult?.token) {
+          fetch('/api/auth', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: `Bearer ${tokenResult.token}`,
+            },
+            body: JSON.stringify({}),
+          }).catch(() => {})
+        }
+
+        setUser(firebaseUser as AuthUser)
 
         // Handle login page redirect
-        if (pathname === '/login') {
+        if (pathname === '/auth/login') {
           router.push('/dashboard')
         }
       } else {
         setUser(null)
         setUserProfile(null)
-        Cookies.remove('session')
+        setHasAdminClaim(false)
 
         // Redirect to login if trying to access protected routes
         if (pathname.startsWith('/dashboard')) {
-          router.push('/login')
+          router.push('/auth/login')
         }
       }
       setLoading(false)
     })
 
-    // Add beforeunload event listener for cleanup
-    const handleBeforeUnload = () => {
-      // Perform any necessary cleanup
-      if (user) {
-        Cookies.remove('session')
-      }
-    }
-    window.addEventListener('beforeunload', handleBeforeUnload)
-
     return () => {
       unsubscribe()
-      // Remove beforeunload event listener
-      window.removeEventListener('beforeunload', handleBeforeUnload)
     }
-  }, [router, pathname, user])
+  }, [router, pathname])
 
-  const isAdmin = userProfile?.role === 'admin'
+  const isAdmin = hasAdminClaim || userProfile?.role === 'admin'
 
   const value = {
     user,

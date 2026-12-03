@@ -59,7 +59,7 @@ export default function MyTeamsPage() {
             <div className="flex justify-between items-center mb-8">
                 <div>
                     <h1 className="text-3xl font-bold">My Teams</h1>
-                    <p className="text-gray-400 mt-1">Manage your squads and memberships</p>
+                    <p className="text-[#5E5E76] mt-1">Manage your squads and memberships</p>
                 </div>
                 <Link href="/teams/create">
                     <Button className="bg-violet-600 hover:bg-violet-700">
@@ -70,14 +70,14 @@ export default function MyTeamsPage() {
             </div>
 
             {teams.length === 0 ? (
-                <div className="text-center py-16 bg-zinc-900/30 rounded-xl border border-dashed border-zinc-800">
+                <div className="text-center py-16 clay-card rounded-xl border border-dashed border-[#181826]/10">
                     <Users className="w-12 h-12 text-zinc-600 mx-auto mb-4" />
-                    <h3 className="text-xl font-medium text-white mb-2">No Teams Yet</h3>
-                    <p className="text-gray-500 mb-6 max-w-sm mx-auto">
+                    <h3 className="text-xl font-medium text-[#181826] mb-2">No Teams Yet</h3>
+                    <p className="text-[#8C8CA1] mb-6 max-w-sm mx-auto">
                         You haven't joined or created any teams yet. Create a squad to start competing!
                     </p>
                     <Link href="/teams/create">
-                        <Button variant="outline" className="border-violet-500 text-violet-400 hover:bg-violet-500/10">
+                        <Button variant="outline" className="border-violet-500 text-[#6D4AFF] hover:bg-violet-500/10">
                             Create Your First Team
                         </Button>
                     </Link>
@@ -87,11 +87,11 @@ export default function MyTeamsPage() {
                     {teams.map(team => {
                         const isCaptain = team.captainId === user?.uid
                         return (
-                            <div key={team.id} className="bg-zinc-900/50 border border-zinc-800 rounded-xl overflow-hidden hover:border-violet-500/50 transition-all">
+                            <div key={team.id} className="clay-card border border-[#181826]/10 rounded-xl overflow-hidden hover:border-violet-500/50 transition-all">
                                 <div className="flex flex-col md:flex-row">
                                     {/* Team Header */}
-                                    <div className="w-full md:w-1/3 h-48 md:h-auto bg-gradient-to-br from-violet-900/20 to-black relative p-6 flex flex-col items-center justify-center text-center border-b md:border-b-0 md:border-r border-zinc-800">
-                                        <div className="h-24 w-24 rounded-2xl border-2 border-violet-500/30 bg-black relative overflow-hidden mb-4">
+                                    <div className="w-full md:w-1/3 h-48 md:h-auto bg-gradient-to-br from-violet-900/20 to-black relative p-6 flex flex-col items-center justify-center text-center border-b md:border-b-0 md:border-r border-[#181826]/10">
+                                        <div className="h-24 w-24 rounded-2xl border-2 border-violet-500/30 bg-[#F4F3F8] relative overflow-hidden mb-4">
                                             <Image
                                                 src={team.logo}
                                                 alt={team.name}
@@ -100,8 +100,8 @@ export default function MyTeamsPage() {
                                             />
                                         </div>
                                         <h3 className="text-xl font-bold">{team.name}</h3>
-                                        <span className="bg-zinc-800/80 px-2 py-0.5 rounded text-xs font-mono text-gray-400 mt-1">[{team.tag}]</span>
-                                        <span className="text-violet-400 text-sm mt-1 flex items-center gap-1">
+                                        <span className="bg-[#ECEAF4] px-2 py-0.5 rounded text-xs font-mono text-[#5E5E76] mt-1">[{team.tag}]</span>
+                                        <span className="text-[#6D4AFF] text-sm mt-1 flex items-center gap-1">
                                             <Trophy className="w-3 h-3" /> {team.game}
                                         </span>
                                     </div>
@@ -110,7 +110,7 @@ export default function MyTeamsPage() {
                                     <div className="flex-1 p-6">
                                         <div className="flex justify-between items-start mb-6">
                                             <div>
-                                                <h4 className="text-sm text-gray-400 uppercase tracking-wider mb-1">Role</h4>
+                                                <h4 className="text-sm text-[#5E5E76] uppercase tracking-wider mb-1">Role</h4>
                                                 <span className={`px-2 py-1 rounded text-xs font-semibold ${isCaptain ? 'bg-yellow-500/20 text-yellow-500' : 'bg-blue-500/20 text-blue-400'}`}>
                                                     {isCaptain ? 'CAPTAIN' : 'MEMBER'}
                                                 </span>
@@ -149,13 +149,13 @@ export default function MyTeamsPage() {
                                         </div>
 
                                         <div className="grid grid-cols-2 gap-4 mb-4">
-                                            <div className="bg-black/30 p-3 rounded-lg border border-zinc-800/50">
-                                                <div className="text-xs text-gray-500">Members</div>
+                                            <div className="bg-[#FAF9FD] p-3 rounded-lg border border-[#181826]/10">
+                                                <div className="text-xs text-[#8C8CA1]">Members</div>
                                                 <div className="text-xl font-bold">{team.members.length}</div>
                                             </div>
-                                            <div className="bg-black/30 p-3 rounded-lg border border-zinc-800/50">
-                                                <div className="text-xs text-gray-500">Record</div>
-                                                <div className="text-xl font-bold text-gray-300">{team.stats.wins}W - {team.stats.losses}L</div>
+                                            <div className="bg-[#FAF9FD] p-3 rounded-lg border border-[#181826]/10">
+                                                <div className="text-xs text-[#8C8CA1]">Record</div>
+                                                <div className="text-xl font-bold text-[#2D2D42]">{team.stats.wins}W - {team.stats.losses}L</div>
                                             </div>
                                         </div>
 

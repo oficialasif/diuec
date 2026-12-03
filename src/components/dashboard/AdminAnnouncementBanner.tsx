@@ -155,8 +155,8 @@ export function AdminAnnouncementBanner() {
   return (
     <div className="bg-violet-950/50 rounded-lg p-4 md:p-6 mb-8">
       <div className="flex items-center gap-3 mb-6">
-        <Megaphone className="w-6 h-6 text-violet-400" />
-        <h2 className="text-xl font-semibold text-white">Create Banner Announcement</h2>
+        <Megaphone className="w-6 h-6 text-[#6D4AFF]" />
+        <h2 className="text-xl font-semibold text-[#181826]">Create Banner Announcement</h2>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-4">
@@ -200,9 +200,9 @@ export function AdminAnnouncementBanner() {
             onChange={(e) => setAnnouncement(e.target.value)}
             onSelect={handleSelectionChange}
             placeholder="Enter your announcement message"
-            className="w-full min-h-[100px] rounded-md bg-black/50 border-violet-500/20 p-3 text-white placeholder:text-gray-400"
+            className="w-full min-h-[100px] rounded-md bg-[#FAF9FD] border-violet-500/20 p-3 text-[#181826] placeholder:text-[#5E5E76]"
           />
-          <p className="text-xs text-gray-400 mt-1">
+          <p className="text-xs text-[#5E5E76] mt-1">
             Use ** for bold (e.g., **bold text**) and _ for italic (e.g., _italic text_)
           </p>
         </div>
@@ -210,7 +210,7 @@ export function AdminAnnouncementBanner() {
         {/* Link Addition Form */}
         <div className="space-y-2">
           {showLinkForm && (
-            <div className="space-y-2 p-4 bg-black/20 rounded-lg">
+            <div className="space-y-2 p-4 bg-[#F4F3F8]/20 rounded-lg">
               <div className="space-y-2">
                 <Label htmlFor="link">Link URL</Label>
                 <Input
@@ -219,7 +219,7 @@ export function AdminAnnouncementBanner() {
                   value={link}
                   onChange={(e) => setLink(e.target.value)}
                   placeholder="https://example.com"
-                  className="bg-black/50 border-violet-500/20"
+                  className="bg-[#FAF9FD] border-violet-500/20"
                 />
               </div>
               <div className="space-y-2">
@@ -229,7 +229,7 @@ export function AdminAnnouncementBanner() {
                   value={linkText}
                   onChange={(e) => setLinkText(e.target.value)}
                   placeholder="Click here"
-                  className="bg-black/50 border-violet-500/20"
+                  className="bg-[#FAF9FD] border-violet-500/20"
                 />
               </div>
               <Button
@@ -288,7 +288,7 @@ export function AdminAnnouncementBanner() {
             value={validUntil}
             min={getMinDateTime()}
             onChange={(e) => setValidUntil(e.target.value)}
-            className="bg-black/50 border-violet-500/20"
+            className="bg-[#FAF9FD] border-violet-500/20"
             required
           />
         </div>
@@ -314,7 +314,7 @@ export function AdminAnnouncementBanner() {
         </div>
 
         {/* Preview Section */}
-        <div className="space-y-2 p-4 bg-black/20 rounded-lg">
+        <div className="space-y-2 p-4 bg-[#F4F3F8]/20 rounded-lg">
           <Label>Preview</Label>
           <p className={previewClasses} dangerouslySetInnerHTML={{ 
             __html: announcement

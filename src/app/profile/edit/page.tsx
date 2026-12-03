@@ -49,15 +49,15 @@ export default function EditProfile() {
   }
 
   return (
-    <div className="min-h-screen bg-black py-24">
+    <div className="min-h-screen bg-[#F4F3F8] py-24">
       <div className="mx-auto max-w-2xl px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
-          <h1 className="text-3xl font-bold text-white">Edit Profile</h1>
-          <p className="mt-2 text-gray-400">
+          <h1 className="text-3xl font-bold text-[#181826]">Edit Profile</h1>
+          <p className="mt-2 text-[#5E5E76]">
             Update your profile information
           </p>
         </motion.div>
@@ -72,7 +72,7 @@ export default function EditProfile() {
             <div>
               <label
                 htmlFor="displayName"
-                className="block text-sm font-medium text-white"
+                className="block text-sm font-medium text-[#181826]"
               >
                 Display Name
               </label>
@@ -82,7 +82,7 @@ export default function EditProfile() {
                   id="displayName"
                   value={displayName}
                   onChange={(e) => setDisplayName(e.target.value)}
-                  className="block w-full rounded-md border-0 bg-white/5 py-1.5 text-white shadow-sm ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-inset focus:ring-violet-500 sm:text-sm sm:leading-6"
+                  className="block w-full rounded-md border-0 bg-white/5 py-1.5 text-[#181826] shadow-sm ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-inset focus:ring-violet-500 sm:text-sm sm:leading-6"
                 />
               </div>
             </div>
@@ -90,7 +90,7 @@ export default function EditProfile() {
             <div>
               <label
                 htmlFor="bio"
-                className="block text-sm font-medium text-white"
+                className="block text-sm font-medium text-[#181826]"
               >
                 Bio
               </label>
@@ -100,7 +100,7 @@ export default function EditProfile() {
                   rows={4}
                   value={bio}
                   onChange={(e) => setBio(e.target.value)}
-                  className="block w-full rounded-md border-0 bg-white/5 py-1.5 text-white shadow-sm ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-inset focus:ring-violet-500 sm:text-sm sm:leading-6"
+                  className="block w-full rounded-md border-0 bg-white/5 py-1.5 text-[#181826] shadow-sm ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-inset focus:ring-violet-500 sm:text-sm sm:leading-6"
                   placeholder="Tell us about yourself..."
                 />
               </div>

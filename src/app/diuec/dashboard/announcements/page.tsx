@@ -63,14 +63,9 @@ export default function AnnouncementsPage() {
 
     return (
         <div className="space-y-6">
-            <div className="flex items-center justify-between">
-                <div>
-                    <h1 className="text-3xl font-bold text-white mb-2">Announcements</h1>
-                    <p className="text-gray-400">Manage platform announcements</p>
-                </div>
+            <div className="flex items-center justify-end">
                 <Button
                     onClick={() => setIsCreating(!isCreating)}
-                    className="bg-violet-600 hover:bg-violet-700"
                 >
                     <Plus className="w-4 h-4 mr-2" />
                     New Announcement
@@ -79,24 +74,24 @@ export default function AnnouncementsPage() {
 
             {/* Create Form */}
             {isCreating && (
-                <form onSubmit={handleSubmit} className="bg-zinc-900/50 border border-zinc-800 rounded-xl p-6 space-y-4">
+                <form onSubmit={handleSubmit} className="clay-card border border-[#181826]/10 rounded-xl p-6 space-y-4">
                     <div>
-                        <label className="block text-sm font-medium text-gray-400 mb-2">Title</label>
+                        <label className="block text-sm font-medium text-[#5E5E76] mb-2">Title</label>
                         <Input
                             value={formData.title}
                             onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                             placeholder="Announcement title..."
-                            className="bg-zinc-900 border-zinc-800 text-white"
+                            className="clay-card border-[#181826]/10 text-[#181826]"
                         />
                     </div>
                     <div>
-                        <label className="block text-sm font-medium text-gray-400 mb-2">Content</label>
+                        <label className="block text-sm font-medium text-[#5E5E76] mb-2">Content</label>
                         <textarea
                             value={formData.content}
                             onChange={(e) => setFormData({ ...formData, content: e.target.value })}
                             placeholder="Announcement content..."
                             rows={4}
-                            className="w-full px-3 py-2 bg-zinc-900 border border-zinc-800 rounded-lg text-white placeholder-gray-500 focus:border-violet-500 focus:ring-1 focus:ring-violet-500"
+                            className="w-full px-3 py-2 clay-card border border-[#181826]/10 rounded-lg text-[#181826] placeholder:text-[#8C8CA1] focus:border-violet-500 focus:ring-1 focus:ring-violet-500"
                         />
                     </div>
                     <div className="flex gap-2">
@@ -113,16 +108,16 @@ export default function AnnouncementsPage() {
             {/* Announcements List */}
             <div className="space-y-4">
                 {announcements.map((announcement) => (
-                    <div key={announcement.id} className="bg-zinc-900/50 border border-zinc-800 rounded-xl p-6">
+                    <div key={announcement.id} className="clay-card border border-[#181826]/10 rounded-xl p-6">
                         <div className="flex items-start justify-between">
                             <div className="flex gap-4">
                                 <div className="p-3 bg-violet-600/10 rounded-lg">
-                                    <Bell className="w-6 h-6 text-violet-400" />
+                                    <Bell className="w-6 h-6 text-[#6D4AFF]" />
                                 </div>
                                 <div>
-                                    <h3 className="font-semibold text-white text-lg mb-1">{announcement.title}</h3>
-                                    <p className="text-gray-400 mb-2">{announcement.content}</p>
-                                    <span className="text-xs text-gray-500">
+                                    <h3 className="font-semibold text-[#181826] text-lg mb-1">{announcement.title}</h3>
+                                    <p className="text-[#5E5E76] mb-2">{announcement.content}</p>
+                                    <span className="text-xs text-[#8C8CA1]">
                                         {announcement.createdAt?.toDate?.()?.toLocaleDateString() || 'Recently'}
                                     </span>
                                 </div>
@@ -140,7 +135,7 @@ export default function AnnouncementsPage() {
                 ))}
 
                 {announcements.length === 0 && !loading && (
-                    <div className="text-center py-12 text-gray-500">
+                    <div className="text-center py-12 text-[#8C8CA1]">
                         No announcements yet
                     </div>
                 )}

@@ -273,25 +273,25 @@ export default function ChatPage() {
 
   if (!user) {
     return (
-      <div className="fixed inset-0 top-16 bg-black flex items-center justify-center p-4">
+      <div className="fixed inset-0 top-16 bg-[#F4F3F8] flex items-center justify-center p-4">
         <div className="text-center space-y-4">
           <div className="w-20 h-20 bg-violet-600 rounded-full flex items-center justify-center mx-auto animate-bounce">
-            <MessageCircle className="w-10 h-10 text-white" />
+            <MessageCircle className="w-10 h-10 text-[#181826]" />
           </div>
-          <h1 className="text-3xl font-bold text-white">Join the Conversation</h1>
-          <p className="text-zinc-400">Please sign in to access the community chat.</p>
+          <h1 className="text-3xl font-bold text-[#181826]">Join the Conversation</h1>
+          <p className="text-[#5E5E76]">Please sign in to access the community chat.</p>
         </div>
       </div>
     )
   }
 
   return (
-    <div className="fixed inset-0 top-16 bg-black flex overflow-hidden">
+    <div className="fixed inset-0 top-16 bg-[#F4F3F8] flex overflow-hidden">
       {/* Channels Sidebar - Hide on mobile when chat is selected */}
-      <div className={`${showMobileSidebar ? 'flex' : 'hidden'} lg:flex flex-col w-full lg:w-80 bg-zinc-900/50 border-r border-white/5`}>
+      <div className={`${showMobileSidebar ? 'flex' : 'hidden'} lg:flex flex-col w-full lg:w-80 clay-card border-r border-white/5`}>
         <div className="p-4 border-b border-white/5">
           <h2 className="text-xl font-bold flex items-center gap-2">
-            <MessageCircle className="w-6 h-6 text-violet-400" />
+            <MessageCircle className="w-6 h-6 text-[#6D4AFF]" />
             Channels
           </h2>
         </div>
@@ -312,10 +312,10 @@ export default function ChatPage() {
                   'w-full p-3 rounded-lg flex items-center gap-3 transition-all',
                   isSelected
                     ? 'bg-violet-600 text-white shadow-lg'
-                    : 'hover:bg-white/5 text-gray-300'
+                    : 'hover:bg-white/5 text-[#2D2D42]'
                 )}
               >
-                <Icon className={cn('w-5 h-5', isSelected ? 'text-white' : 'text-violet-400')} />
+                <Icon className={cn('w-5 h-5', isSelected ? 'text-[#181826]' : 'text-[#6D4AFF]')} />
                 <div className="flex-1 text-left">
                   <div className="font-semibold text-sm">{channel.name}</div>
                   <div className="text-xs opacity-70">{channel.description}</div>
@@ -331,7 +331,7 @@ export default function ChatPage() {
         {selectedChannel ? (
           <>
             {/* Chat Header with Back Button */}
-            <div className="h-16 border-b border-white/5 bg-zinc-900/30 flex items-center gap-3 px-4">
+            <div className="h-16 border-b border-white/5 clay-card flex items-center gap-3 px-4">
               {/* Back button - only show on mobile */}
               <button
                 onClick={() => setShowMobileSidebar(true)}
@@ -341,10 +341,10 @@ export default function ChatPage() {
               </button>
 
               <div className="flex items-center gap-3 flex-1">
-                {React.createElement(selectedChannel.icon, { className: 'w-6 h-6 text-violet-400' })}
+                {React.createElement(selectedChannel.icon, { className: 'w-6 h-6 text-[#6D4AFF]' })}
                 <div>
                   <h3 className="font-bold">{selectedChannel.name}</h3>
-                  <p className="text-xs text-gray-500">{selectedChannel.description}</p>
+                  <p className="text-xs text-[#8C8CA1]">{selectedChannel.description}</p>
                 </div>
               </div>
 
@@ -355,9 +355,9 @@ export default function ChatPage() {
                 title={soundEnabled ? 'Mute notifications' : 'Unmute notifications'}
               >
                 {soundEnabled ? (
-                  <Volume2 className="w-5 h-5 text-violet-400" />
+                  <Volume2 className="w-5 h-5 text-[#6D4AFF]" />
                 ) : (
-                  <VolumeX className="w-5 h-5 text-gray-500" />
+                  <VolumeX className="w-5 h-5 text-[#8C8CA1]" />
                 )}
               </button>
             </div>
@@ -378,7 +378,7 @@ export default function ChatPage() {
                     </div>
                     <div className={cn('flex flex-col max-w-[70%]', isOwn && 'items-end')}>
                       <div className="flex items-center gap-2 mb-1">
-                        <span className="text-xs font-semibold text-gray-400">{message.userName}</span>
+                        <span className="text-xs font-semibold text-[#5E5E76]">{message.userName}</span>
                         <span className="text-[10px] text-gray-600">{formatTime(message.createdAt)}</span>
                       </div>
                       <div
@@ -386,7 +386,7 @@ export default function ChatPage() {
                           'px-4 py-2 rounded-2xl',
                           isOwn
                             ? 'bg-violet-600 text-white rounded-br-sm'
-                            : 'bg-zinc-800 text-gray-200 rounded-bl-sm'
+                            : 'bg-[#ECEAF4] text-gray-200 rounded-bl-sm'
                         )}
                       >
                         {message.text}
@@ -399,13 +399,13 @@ export default function ChatPage() {
             </div>
 
             {/* Message Input */}
-            <div className="p-4 border-t border-white/5 bg-zinc-900/30">
+            <div className="p-4 border-t border-white/5 clay-card">
               <form onSubmit={handleSendMessage} className="flex gap-2">
                 <Input
                   value={newMessage}
                   onChange={(e) => setNewMessage(e.target.value)}
                   placeholder="Type a message..."
-                  className="flex-1 bg-zinc-800 border-zinc-700 focus:border-violet-500"
+                  className="flex-1 bg-[#ECEAF4] border-[#181826]/10 focus:border-violet-500"
                   disabled={isLoading}
                 />
                 <Button
@@ -419,7 +419,7 @@ export default function ChatPage() {
             </div>
           </>
         ) : (
-          <div className="flex-1 flex items-center justify-center text-gray-500">
+          <div className="flex-1 flex items-center justify-center text-[#8C8CA1]">
             <div className="text-center">
               <MessageCircle className="w-16 h-16 mx-auto mb-4 opacity-20" />
               <p>Select a channel to start chatting</p>

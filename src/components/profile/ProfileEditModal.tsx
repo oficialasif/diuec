@@ -81,23 +81,23 @@ export function ProfileEditModal({ isOpen, onClose }: ProfileEditModalProps) {
     if (!isOpen) return null
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-white/95 backdrop-blur-sm p-4">
             <motion.div
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
                 ref={modalRef}
-                className="relative w-full max-w-lg overflow-hidden rounded-2xl bg-zinc-900 border border-white/10 shadow-2xl"
+                className="relative w-full max-w-lg overflow-hidden rounded-2xl clay-card border border-white/10 shadow-2xl"
             >
                 {/* Header */}
-                <div className="flex items-center justify-between p-6 border-b border-white/5 bg-zinc-900/50">
-                    <h2 className="text-xl font-bold text-white flex items-center gap-2">
+                <div className="flex items-center justify-between p-6 border-b border-white/5 clay-card">
+                    <h2 className="text-xl font-bold text-[#181826] flex items-center gap-2">
                         <Edit2 className="w-5 h-5 text-violet-500" />
                         Edit Profile
                     </h2>
                     <button
                         onClick={onClose}
-                        className="p-2 text-gray-400 hover:text-white hover:bg-white/5 rounded-full transition-colors"
+                        className="p-2 text-[#5E5E76] hover:text-[#181826] hover:bg-white/5 rounded-full transition-colors"
                     >
                         <X className="w-5 h-5" />
                     </button>
@@ -109,18 +109,18 @@ export function ProfileEditModal({ isOpen, onClose }: ProfileEditModalProps) {
                         <div>
                             <label
                                 htmlFor="displayName"
-                                className="block text-sm font-medium text-gray-300 mb-2"
+                                className="block text-sm font-medium text-[#2D2D42] mb-2"
                             >
                                 Display Name
                             </label>
                             <div className="relative">
-                                <User className="absolute left-3 top-3 h-5 w-5 text-gray-500" />
+                                <User className="absolute left-3 top-3 h-5 w-5 text-[#8C8CA1]" />
                                 <input
                                     type="text"
                                     id="displayName"
                                     value={displayName}
                                     onChange={(e) => setDisplayName(e.target.value)}
-                                    className="block w-full rounded-xl border border-white/10 bg-black/50 py-3 pl-10 pr-4 text-white placeholder-gray-500 focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-all sm:text-sm"
+                                    className="block w-full rounded-xl border border-white/10 bg-[#FAF9FD] py-3 pl-10 pr-4 text-[#181826] placeholder:text-[#8C8CA1] focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-all sm:text-sm"
                                     placeholder="Enter your display name"
                                 />
                             </div>
@@ -129,7 +129,7 @@ export function ProfileEditModal({ isOpen, onClose }: ProfileEditModalProps) {
                         <div>
                             <label
                                 htmlFor="bio"
-                                className="block text-sm font-medium text-gray-300 mb-2"
+                                className="block text-sm font-medium text-[#2D2D42] mb-2"
                             >
                                 Bio
                             </label>
@@ -138,7 +138,7 @@ export function ProfileEditModal({ isOpen, onClose }: ProfileEditModalProps) {
                                 rows={4}
                                 value={bio}
                                 onChange={(e) => setBio(e.target.value)}
-                                className="block w-full rounded-xl border border-white/10 bg-black/50 py-3 px-4 text-white placeholder-gray-500 focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-all sm:text-sm resize-none"
+                                className="block w-full rounded-xl border border-white/10 bg-[#FAF9FD] py-3 px-4 text-[#181826] placeholder:text-[#8C8CA1] focus:border-violet-500 focus:ring-1 focus:ring-violet-500 transition-all sm:text-sm resize-none"
                                 placeholder="Tell us about yourself..."
                             />
                         </div>
@@ -149,7 +149,7 @@ export function ProfileEditModal({ isOpen, onClose }: ProfileEditModalProps) {
                                 variant="outline"
                                 onClick={onClose}
                                 disabled={loading}
-                                className="border-white/10 hover:bg-white/5 text-gray-300"
+                                className="border-white/10 hover:bg-white/5 text-[#2D2D42]"
                             >
                                 Cancel
                             </Button>

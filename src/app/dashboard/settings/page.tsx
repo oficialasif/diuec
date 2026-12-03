@@ -108,7 +108,7 @@ export default function SettingsManagement() {
     <AdminRouteGuard>
       <div className="p-6">
         <div className="flex justify-between items-center mb-6">
-          <h1 className="text-2xl font-bold text-white">Site Settings</h1>
+          <h1 className="text-2xl font-bold text-[#181826]">Site Settings</h1>
           <Button
             onClick={handleSaveSettings}
             disabled={saving}
@@ -126,37 +126,37 @@ export default function SettingsManagement() {
                 <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
               </svg>
             </div>
-            <p className="mt-2 text-gray-400">Loading settings...</p>
+            <p className="mt-2 text-[#5E5E76]">Loading settings...</p>
           </div>
         ) : (
           <div className="space-y-8">
             {/* General Settings */}
-            <div className="bg-black/50 rounded-lg border border-violet-500/20 p-6">
+            <div className="bg-[#FAF9FD] rounded-lg border border-violet-500/20 p-6">
               <div className="flex items-center gap-2 mb-4">
-                <Settings2 className="w-5 h-5 text-violet-400" />
-                <h2 className="text-lg font-semibold text-white">General Settings</h2>
+                <Settings2 className="w-5 h-5 text-[#6D4AFF]" />
+                <h2 className="text-lg font-semibold text-[#181826]">General Settings</h2>
               </div>
               <div className="space-y-4">
                 <div>
-                  <label className="text-sm text-gray-400">Site Name</label>
+                  <label className="text-sm text-[#5E5E76]">Site Name</label>
                   <Input
                     value={settings.siteName}
                     onChange={(e) => setSettings({ ...settings, siteName: e.target.value })}
-                    className="bg-black border-violet-500/20 text-white"
+                    className="bg-[#F4F3F8] border-violet-500/20 text-[#181826]"
                   />
                 </div>
                 <div>
-                  <label className="text-sm text-gray-400">Site Description</label>
+                  <label className="text-sm text-[#5E5E76]">Site Description</label>
                   <Textarea
                     value={settings.siteDescription}
                     onChange={(e) => setSettings({ ...settings, siteDescription: e.target.value })}
-                    className="bg-black border-violet-500/20 text-white"
+                    className="bg-[#F4F3F8] border-violet-500/20 text-[#181826]"
                   />
                 </div>
                 <div className="flex items-center justify-between">
                   <div>
-                    <label className="font-medium text-white">Maintenance Mode</label>
-                    <p className="text-sm text-gray-400">Enable to show maintenance page to all users</p>
+                    <label className="font-medium text-[#181826]">Maintenance Mode</label>
+                    <p className="text-sm text-[#5E5E76]">Enable to show maintenance page to all users</p>
                   </div>
                   <Switch
                     checked={settings.maintenanceMode}
@@ -165,8 +165,8 @@ export default function SettingsManagement() {
                 </div>
                 <div className="flex items-center justify-between">
                   <div>
-                    <label className="font-medium text-white">User Registration</label>
-                    <p className="text-sm text-gray-400">Allow new users to register</p>
+                    <label className="font-medium text-[#181826]">User Registration</label>
+                    <p className="text-sm text-[#5E5E76]">Allow new users to register</p>
                   </div>
                   <Switch
                     checked={settings.registrationEnabled}
@@ -177,16 +177,16 @@ export default function SettingsManagement() {
             </div>
 
             {/* Email Settings */}
-            <div className="bg-black/50 rounded-lg border border-violet-500/20 p-6">
+            <div className="bg-[#FAF9FD] rounded-lg border border-violet-500/20 p-6">
               <div className="flex items-center gap-2 mb-4">
-                <Mail className="w-5 h-5 text-violet-400" />
-                <h2 className="text-lg font-semibold text-white">Email Notifications</h2>
+                <Mail className="w-5 h-5 text-[#6D4AFF]" />
+                <h2 className="text-lg font-semibold text-[#181826]">Email Notifications</h2>
               </div>
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <label className="font-medium text-white">Enable Email Notifications</label>
-                    <p className="text-sm text-gray-400">Send automated emails to users</p>
+                    <label className="font-medium text-[#181826]">Enable Email Notifications</label>
+                    <p className="text-sm text-[#5E5E76]">Send automated emails to users</p>
                   </div>
                   <Switch
                     checked={settings.emailNotifications.enabled}
@@ -197,50 +197,50 @@ export default function SettingsManagement() {
                   />
                 </div>
                 <div>
-                  <label className="text-sm text-gray-400">From Email</label>
+                  <label className="text-sm text-[#5E5E76]">From Email</label>
                   <Input
                     value={settings.emailNotifications.fromEmail}
                     onChange={(e) => setSettings({
                       ...settings,
                       emailNotifications: { ...settings.emailNotifications, fromEmail: e.target.value }
                     })}
-                    className="bg-black border-violet-500/20 text-white"
+                    className="bg-[#F4F3F8] border-violet-500/20 text-[#181826]"
                   />
                 </div>
                 <div>
-                  <label className="text-sm text-gray-400">Welcome Email Template</label>
+                  <label className="text-sm text-[#5E5E76]">Welcome Email Template</label>
                   <Textarea
                     value={settings.emailNotifications.welcomeTemplate}
                     onChange={(e) => setSettings({
                       ...settings,
                       emailNotifications: { ...settings.emailNotifications, welcomeTemplate: e.target.value }
                     })}
-                    className="bg-black border-violet-500/20 text-white"
+                    className="bg-[#F4F3F8] border-violet-500/20 text-[#181826]"
                   />
                 </div>
                 <div>
-                  <label className="text-sm text-gray-400">Tournament Notification Template</label>
+                  <label className="text-sm text-[#5E5E76]">Tournament Notification Template</label>
                   <Textarea
                     value={settings.emailNotifications.tournamentTemplate}
                     onChange={(e) => setSettings({
                       ...settings,
                       emailNotifications: { ...settings.emailNotifications, tournamentTemplate: e.target.value }
                     })}
-                    className="bg-black border-violet-500/20 text-white"
+                    className="bg-[#F4F3F8] border-violet-500/20 text-[#181826]"
                   />
                 </div>
               </div>
             </div>
 
             {/* Security Settings */}
-            <div className="bg-black/50 rounded-lg border border-violet-500/20 p-6">
+            <div className="bg-[#FAF9FD] rounded-lg border border-violet-500/20 p-6">
               <div className="flex items-center gap-2 mb-4">
-                <Shield className="w-5 h-5 text-violet-400" />
-                <h2 className="text-lg font-semibold text-white">Security Settings</h2>
+                <Shield className="w-5 h-5 text-[#6D4AFF]" />
+                <h2 className="text-lg font-semibold text-[#181826]">Security Settings</h2>
               </div>
               <div className="space-y-4">
                 <div>
-                  <label className="text-sm text-gray-400">Maximum Login Attempts</label>
+                  <label className="text-sm text-[#5E5E76]">Maximum Login Attempts</label>
                   <Input
                     type="number"
                     value={settings.security.maxLoginAttempts}
@@ -248,11 +248,11 @@ export default function SettingsManagement() {
                       ...settings,
                       security: { ...settings.security, maxLoginAttempts: parseInt(e.target.value) }
                     })}
-                    className="bg-black border-violet-500/20 text-white"
+                    className="bg-[#F4F3F8] border-violet-500/20 text-[#181826]"
                   />
                 </div>
                 <div>
-                  <label className="text-sm text-gray-400">Minimum Password Length</label>
+                  <label className="text-sm text-[#5E5E76]">Minimum Password Length</label>
                   <Input
                     type="number"
                     value={settings.security.passwordMinLength}
@@ -260,13 +260,13 @@ export default function SettingsManagement() {
                       ...settings,
                       security: { ...settings.security, passwordMinLength: parseInt(e.target.value) }
                     })}
-                    className="bg-black border-violet-500/20 text-white"
+                    className="bg-[#F4F3F8] border-violet-500/20 text-[#181826]"
                   />
                 </div>
                 <div className="flex items-center justify-between">
                   <div>
-                    <label className="font-medium text-white">Require Email Verification</label>
-                    <p className="text-sm text-gray-400">Users must verify their email before accessing features</p>
+                    <label className="font-medium text-[#181826]">Require Email Verification</label>
+                    <p className="text-sm text-[#5E5E76]">Users must verify their email before accessing features</p>
                   </div>
                   <Switch
                     checked={settings.security.requireEmailVerification}
@@ -280,16 +280,16 @@ export default function SettingsManagement() {
             </div>
 
             {/* Feature Toggles */}
-            <div className="bg-black/50 rounded-lg border border-violet-500/20 p-6">
+            <div className="bg-[#FAF9FD] rounded-lg border border-violet-500/20 p-6">
               <div className="flex items-center gap-2 mb-4">
-                <Globe className="w-5 h-5 text-violet-400" />
-                <h2 className="text-lg font-semibold text-white">Feature Toggles</h2>
+                <Globe className="w-5 h-5 text-[#6D4AFF]" />
+                <h2 className="text-lg font-semibold text-[#181826]">Feature Toggles</h2>
               </div>
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <label className="font-medium text-white">Tournaments</label>
-                    <p className="text-sm text-gray-400">Enable tournament features</p>
+                    <label className="font-medium text-[#181826]">Tournaments</label>
+                    <p className="text-sm text-[#5E5E76]">Enable tournament features</p>
                   </div>
                   <Switch
                     checked={settings.features.tournaments}
@@ -301,8 +301,8 @@ export default function SettingsManagement() {
                 </div>
                 <div className="flex items-center justify-between">
                   <div>
-                    <label className="font-medium text-white">Photo Gallery</label>
-                    <p className="text-sm text-gray-400">Enable photo gallery features</p>
+                    <label className="font-medium text-[#181826]">Photo Gallery</label>
+                    <p className="text-sm text-[#5E5E76]">Enable photo gallery features</p>
                   </div>
                   <Switch
                     checked={settings.features.gallery}
@@ -314,8 +314,8 @@ export default function SettingsManagement() {
                 </div>
                 <div className="flex items-center justify-between">
                   <div>
-                    <label className="font-medium text-white">Blog</label>
-                    <p className="text-sm text-gray-400">Enable blog features</p>
+                    <label className="font-medium text-[#181826]">Blog</label>
+                    <p className="text-sm text-[#5E5E76]">Enable blog features</p>
                   </div>
                   <Switch
                     checked={settings.features.blog}
@@ -327,8 +327,8 @@ export default function SettingsManagement() {
                 </div>
                 <div className="flex items-center justify-between">
                   <div>
-                    <label className="font-medium text-white">Chat</label>
-                    <p className="text-sm text-gray-400">Enable chat features</p>
+                    <label className="font-medium text-[#181826]">Chat</label>
+                    <p className="text-sm text-[#5E5E76]">Enable chat features</p>
                   </div>
                   <Switch
                     checked={settings.features.chat}

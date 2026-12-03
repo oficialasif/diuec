@@ -98,23 +98,23 @@ export function MyTournamentsModal({ isOpen, onClose }: MyTournamentsModalProps)
     if (!isOpen) return null
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-white/95 backdrop-blur-sm p-4">
             <motion.div
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
                 ref={modalRef}
-                className="relative w-full max-w-2xl h-[80vh] flex flex-col rounded-2xl bg-zinc-900 border border-white/10 shadow-2xl overflow-hidden"
+                className="relative w-full max-w-2xl h-[80vh] flex flex-col rounded-2xl clay-card border border-white/10 shadow-2xl overflow-hidden"
             >
                 {/* Header */}
-                <div className="flex items-center justify-between p-6 border-b border-white/5 bg-zinc-900/50 flex-shrink-0">
-                    <h2 className="text-xl font-bold text-white flex items-center gap-2">
+                <div className="flex items-center justify-between p-6 border-b border-white/5 clay-card flex-shrink-0">
+                    <h2 className="text-xl font-bold text-[#181826] flex items-center gap-2">
                         <Trophy className="w-5 h-5 text-yellow-500" />
                         My Tournaments
                     </h2>
                     <button
                         onClick={onClose}
-                        className="p-2 text-gray-400 hover:text-white hover:bg-white/5 rounded-full transition-colors"
+                        className="p-2 text-[#5E5E76] hover:text-[#181826] hover:bg-white/5 rounded-full transition-colors"
                     >
                         <X className="w-5 h-5" />
                     </button>
@@ -135,7 +135,7 @@ export function MyTournamentsModal({ isOpen, onClose }: MyTournamentsModalProps)
                                     onClick={onClose}
                                     className="block group"
                                 >
-                                    <div className="bg-black/40 border border-white/5 hover:border-violet-500/50 rounded-xl p-4 transition-all group-hover:bg-white/5">
+                                    <div className="bg-[#FAF9FD] border border-white/5 hover:border-violet-500/50 rounded-xl p-4 transition-all group-hover:bg-white/5">
                                         <div className="flex justify-between items-start">
                                             <div>
                                                 <div className="flex items-center gap-2 mb-1">
@@ -146,14 +146,14 @@ export function MyTournamentsModal({ isOpen, onClose }: MyTournamentsModalProps)
                                                     )}>
                                                         {reg.status}
                                                     </span>
-                                                    <span className="text-xs text-gray-500">
+                                                    <span className="text-xs text-[#8C8CA1]">
                                                         {reg.tournamentDetails?.game}
                                                     </span>
                                                 </div>
-                                                <h3 className="text-lg font-bold text-white group-hover:text-violet-300 transition-colors">
+                                                <h3 className="text-lg font-bold text-[#181826] group-hover:text-[#6D4AFF] transition-colors">
                                                     {reg.tournamentDetails?.title || 'Unknown Tournament'}
                                                 </h3>
-                                                <div className="flex items-center gap-4 mt-3 text-sm text-gray-400">
+                                                <div className="flex items-center gap-4 mt-3 text-sm text-[#5E5E76]">
                                                     <div className="flex items-center gap-1.5">
                                                         <Calendar className="w-3.5 h-3.5" />
                                                         <span>
@@ -161,14 +161,14 @@ export function MyTournamentsModal({ isOpen, onClose }: MyTournamentsModalProps)
                                                         </span>
                                                     </div>
                                                     {reg.group && (
-                                                        <div className="flex items-center gap-1.5 text-violet-400">
+                                                        <div className="flex items-center gap-1.5 text-[#6D4AFF]">
                                                             <span className="w-1.5 h-1.5 rounded-full bg-violet-400" />
                                                             <span>Group {reg.group}</span>
                                                         </div>
                                                     )}
                                                 </div>
                                             </div>
-                                            <ChevronRight className="w-5 h-5 text-gray-600 group-hover:text-white transition-colors mt-2" />
+                                            <ChevronRight className="w-5 h-5 text-gray-600 group-hover:text-[#181826] transition-colors mt-2" />
                                         </div>
                                     </div>
                                 </Link>
@@ -177,10 +177,10 @@ export function MyTournamentsModal({ isOpen, onClose }: MyTournamentsModalProps)
                     ) : (
                         <div className="text-center py-12">
                             <div className="w-16 h-16 bg-white/5 rounded-full flex items-center justify-center mx-auto mb-4">
-                                <Trophy className="w-8 h-8 text-gray-500" />
+                                <Trophy className="w-8 h-8 text-[#8C8CA1]" />
                             </div>
-                            <h3 className="text-lg font-semibold text-white mb-2">No Tournaments found</h3>
-                            <p className="text-gray-400 max-w-sm mx-auto mb-6">
+                            <h3 className="text-lg font-semibold text-[#181826] mb-2">No Tournaments found</h3>
+                            <p className="text-[#5E5E76] max-w-sm mx-auto mb-6">
                                 You haven't joined any tournaments yet. Check out the tournaments page to register!
                             </p>
                             <Button

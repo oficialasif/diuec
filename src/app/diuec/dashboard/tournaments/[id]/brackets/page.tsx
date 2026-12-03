@@ -131,7 +131,7 @@ export default function BracketManagePage() {
         }
     }
 
-    if (loading) return <div className="p-8 text-center text-gray-400">Loading matches...</div>
+    if (loading) return <div className="p-8 text-center text-[#5E5E76]">Loading matches...</div>
 
     if (!tournament) return <div className="p-8 text-center text-red-400">Tournament not found</div>
 
@@ -149,27 +149,27 @@ export default function BracketManagePage() {
             <div className="flex items-center justify-between">
                 <div className="flex items-center gap-4">
                     <Link href="/diuec/dashboard/tournaments">
-                        <Button variant="ghost" size="icon" className="text-gray-400 hover:text-white">
+                        <Button variant="ghost" size="icon" className="text-[#5E5E76] hover:text-[#181826]">
                             <ArrowLeft className="w-5 h-5" />
                         </Button>
                     </Link>
                     <div>
-                        <h1 className="text-2xl font-bold text-white">Manage Brackets</h1>
-                        <p className="text-gray-400 text-sm">{tournament.title}</p>
+                        <h1 className="text-2xl font-bold text-[#181826]">Manage Brackets</h1>
+                        <p className="text-[#5E5E76] text-sm">{tournament.title}</p>
                     </div>
                 </div>
                 <div className="flex items-center gap-2">
                     {tournament.type !== 'BATTLE_ROYALE' && (
-                        <div className="flex bg-zinc-900 rounded-lg p-1 border border-zinc-800 mr-4">
+                        <div className="flex clay-card rounded-lg p-1 border border-[#181826]/10 mr-4">
                             <button
                                 onClick={() => setViewMode('visual')}
-                                className={`px-3 py-1.5 rounded text-xs font-medium flex items-center gap-2 transition-colors ${viewMode === 'visual' ? 'bg-violet-600 text-white' : 'text-gray-400 hover:text-white'}`}
+                                className={`px-3 py-1.5 rounded text-xs font-medium flex items-center gap-2 transition-colors ${viewMode === 'visual' ? 'bg-violet-600 text-white' : 'text-[#5E5E76] hover:text-white'}`}
                             >
                                 <Eye className="w-3.5 h-3.5" /> Visual
                             </button>
                             <button
                                 onClick={() => setViewMode('list')}
-                                className={`px-3 py-1.5 rounded text-xs font-medium flex items-center gap-2 transition-colors ${viewMode === 'list' ? 'bg-violet-600 text-white' : 'text-gray-400 hover:text-white'}`}
+                                className={`px-3 py-1.5 rounded text-xs font-medium flex items-center gap-2 transition-colors ${viewMode === 'list' ? 'bg-violet-600 text-white' : 'text-[#5E5E76] hover:text-white'}`}
                             >
                                 <List className="w-3.5 h-3.5" /> List
                             </button>
@@ -190,7 +190,7 @@ export default function BracketManagePage() {
             </div>
 
             {viewMode === 'visual' && tournament.type !== 'BATTLE_ROYALE' && matches.length > 0 && (
-                <div className="bg-zinc-900/50 border border-zinc-800 rounded-xl p-8 overflow-x-auto">
+                <div className="clay-card border border-[#181826]/10 rounded-xl p-8 overflow-x-auto">
                     <SymmetricBracket matches={matches} />
                 </div>
             )}
@@ -198,51 +198,51 @@ export default function BracketManagePage() {
             {(viewMode === 'list' || tournament.type === 'BATTLE_ROYALE') && (
                 <div className="space-y-8">
                     {roundNumbers.map(round => (
-                        <div key={round} className="bg-zinc-900/50 border border-zinc-800 rounded-xl overflow-hidden">
-                            <div className="bg-zinc-900 border-b border-zinc-800 px-6 py-3">
-                                <h3 className="font-semibold text-gray-300">Round {round}</h3>
+                        <div key={round} className="clay-card border border-[#181826]/10 rounded-xl overflow-hidden">
+                            <div className="clay-card border-b border-[#181826]/10 px-6 py-3">
+                                <h3 className="font-semibold text-[#2D2D42]">Round {round}</h3>
                             </div>
-                            <div className="divide-y divide-zinc-800">
+                            <div className="divide-y divide-[#181826]/8">
                                 {rounds[round].map(match => (
                                     <div key={match.id} className="p-4 flex flex-col md:flex-row items-center justify-between gap-4">
                                         {/* Match Info */}
                                         <div className="flex items-center gap-8 w-full md:w-auto flex-1">
-                                            <div className="text-sm text-gray-500 font-mono w-8">#{match.matchNumber}</div>
+                                            <div className="text-sm text-[#8C8CA1] font-mono w-8">#{match.matchNumber}</div>
 
                                             {match.type === 'BATTLE_ROYALE' ? (
                                                 <div className="flex-1">
                                                     <div className="flex items-center gap-3">
-                                                        <span className="font-bold text-white text-lg">Group {match.group} Match</span>
-                                                        <span className="px-2 py-0.5 rounded bg-purple-900/30 text-purple-400 text-xs font-bold border border-purple-500/30">
+                                                        <span className="font-bold text-[#181826] text-lg">Group {match.group} Match</span>
+                                                        <span className="px-2 py-0.5 rounded bg-purple-900/30 text-[#6D4AFF] text-xs font-bold border border-purple-500/30">
                                                             BATTLE ROYALE
                                                         </span>
                                                     </div>
-                                                    <div className="text-gray-400 text-sm mt-1">
+                                                    <div className="text-[#5E5E76] text-sm mt-1">
                                                         {match.participants?.length || 0} Teams Participating
                                                     </div>
                                                 </div>
                                             ) : (
                                                 <>
                                                     <div className="flex items-center gap-3 min-w-[150px] justify-end">
-                                                        <span className={`font-medium ${match.winnerId && match.teamA ? (match.winnerId === match.teamA.id ? 'text-green-400' : 'text-gray-300') : 'text-gray-300'}`}>
+                                                        <span className={`font-medium ${match.winnerId && match.teamA ? (match.winnerId === match.teamA.id ? 'text-green-400' : 'text-[#2D2D42]') : 'text-[#2D2D42]'}`}>
                                                             {match.teamA?.name || 'TBD'}
                                                         </span>
                                                         {match.teamA?.logo && (
-                                                            <div className="w-8 h-8 relative bg-zinc-800 rounded overflow-hidden">
+                                                            <div className="w-8 h-8 relative bg-[#ECEAF4] rounded overflow-hidden">
                                                                 <Image src={getValidImageUrl(match.teamA.logo)} alt="" fill className="object-cover" />
                                                             </div>
                                                         )}
                                                     </div>
 
-                                                    <div className="text-xs font-bold text-gray-600 bg-zinc-950 px-2 py-1 rounded">VS</div>
+                                                    <div className="text-xs font-bold text-gray-600 bg-[#F4F3F8] px-2 py-1 rounded">VS</div>
 
                                                     <div className="flex items-center gap-3 min-w-[150px]">
                                                         {match.teamB?.logo && (
-                                                            <div className="w-8 h-8 relative bg-zinc-800 rounded overflow-hidden">
+                                                            <div className="w-8 h-8 relative bg-[#ECEAF4] rounded overflow-hidden">
                                                                 <Image src={getValidImageUrl(match.teamB.logo)} alt="" fill className="object-cover" />
                                                             </div>
                                                         )}
-                                                        <span className={`font-medium ${match.winnerId && match.teamB ? (match.winnerId === match.teamB.id ? 'text-green-400' : 'text-gray-300') : 'text-gray-300'}`}>
+                                                        <span className={`font-medium ${match.winnerId && match.teamB ? (match.winnerId === match.teamB.id ? 'text-green-400' : 'text-[#2D2D42]') : 'text-[#2D2D42]'}`}>
                                                             {match.teamB?.name || 'TBD'}
                                                         </span>
                                                     </div>
@@ -253,31 +253,31 @@ export default function BracketManagePage() {
                                         {/* Schedule Action */}
                                         <div className="flex items-center gap-4 w-full md:w-auto">
                                             {editingMatch === match.id ? (
-                                                <div className="flex items-center gap-2 bg-zinc-950 p-2 rounded-lg border border-zinc-800 animate-in fade-in slide-in-from-right-4">
+                                                <div className="flex items-center gap-2 bg-[#F4F3F8] p-2 rounded-lg border border-[#181826]/10 animate-in fade-in slide-in-from-right-4">
                                                     <Input
                                                         type="date"
                                                         value={scheduleDate}
                                                         onChange={(e) => setScheduleDate(e.target.value)}
-                                                        className="w-36 bg-zinc-900 border-zinc-700 h-8 text-xs"
+                                                        className="w-36 clay-card border-[#181826]/10 h-8 text-xs"
                                                     />
                                                     <Input
                                                         type="time"
                                                         value={scheduleTime}
                                                         onChange={(e) => setScheduleTime(e.target.value)}
-                                                        className="w-24 bg-zinc-900 border-zinc-700 h-8 text-xs"
+                                                        className="w-24 clay-card border-[#181826]/10 h-8 text-xs"
                                                     />
                                                     <Input
                                                         placeholder="Map"
                                                         value={scheduleMap}
                                                         onChange={(e) => setScheduleMap(e.target.value)}
-                                                        className="w-20 bg-zinc-900 border-zinc-700 h-8 text-xs"
+                                                        className="w-20 clay-card border-[#181826]/10 h-8 text-xs"
                                                     />
                                                     {match.type === 'BATTLE_ROYALE' && (
                                                         <Input
                                                             placeholder="Grp"
                                                             value={scheduleGroup}
                                                             onChange={(e) => setScheduleGroup(e.target.value)}
-                                                            className="w-12 bg-zinc-900 border-zinc-700 h-8 text-xs text-center"
+                                                            className="w-12 clay-card border-[#181826]/10 h-8 text-xs text-center"
                                                             title="Group (A, B, Finals)"
                                                         />
                                                     )}
@@ -304,7 +304,7 @@ export default function BracketManagePage() {
                                                 <div className="flex flex-col items-end gap-2">
                                                     <div className="flex items-center gap-2">
                                                         <span className="text-yellow-500 text-xs font-bold uppercase">Pending Approval</span>
-                                                        <div className="text-sm font-mono bg-zinc-800 px-2 py-0.5 rounded text-white">
+                                                        <div className="text-sm font-mono bg-[#ECEAF4] px-2 py-0.5 rounded text-[#181826]">
                                                             {match.result?.scoreA} - {match.result?.scoreB}
                                                         </div>
                                                     </div>
@@ -327,8 +327,8 @@ export default function BracketManagePage() {
                                             ) : (
                                                 <div className="flex items-center gap-4">
                                                     <div className="text-right">
-                                                        <div className="text-xs text-gray-400">Scheduled For</div>
-                                                        <div className="text-sm font-medium text-white flex items-center gap-2 justify-end">
+                                                        <div className="text-xs text-[#5E5E76]">Scheduled For</div>
+                                                        <div className="text-sm font-medium text-[#181826] flex items-center gap-2 justify-end">
                                                             {match.scheduledAt ? (
                                                                 <>
                                                                     {(match.scheduledAt.toDate ? match.scheduledAt.toDate() : new Date(match.scheduledAt)).toLocaleString()}
@@ -345,7 +345,7 @@ export default function BracketManagePage() {
                                                             setScheduleDate(d.toISOString().split('T')[0])
                                                             setScheduleTime(d.toTimeString().slice(0, 5))
                                                         }
-                                                    }} className="border-violet-500/30 text-violet-400 hover:bg-violet-500/10">
+                                                    }} className="border-violet-500/30 text-[#6D4AFF] hover:bg-violet-500/10">
                                                         <Calendar className="w-4 h-4 mr-2" />
                                                         Schedule
                                                     </Button>
@@ -361,7 +361,7 @@ export default function BracketManagePage() {
             )}
 
             {matches.length === 0 && (
-                <div className="text-center py-12 text-gray-500 border border-zinc-800 border-dashed rounded-xl">
+                <div className="text-center py-12 text-[#8C8CA1] border border-[#181826]/10 border-dashed rounded-xl">
                     No matches found. Click "Generate Bracket" to start the knockout stage.
                 </div>
             )}

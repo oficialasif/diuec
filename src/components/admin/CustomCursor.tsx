@@ -95,15 +95,6 @@ export default function CustomCursor() {
                     </svg>
                 )}
             </div>
-
-            {/* Cursor Trail Effect */}
-            <div
-                className="cursor-trail"
-                style={{
-                    left: `${position.x}px`,
-                    top: `${position.y}px`,
-                }}
-            />
         </>
     )
 }

@@ -31,10 +31,15 @@ export default function DiuecLayout({
 
     if (loading) {
         return (
-            <div className="min-h-screen bg-black flex items-center justify-center">
+            <div className="min-h-screen bg-[#F4F3F8] flex items-center justify-center">
                 <div className="w-8 h-8 border-t-2 border-violet-500 rounded-full animate-spin"></div>
             </div>
         )
+    }
+
+    const isLoginPage = pathname === '/diuec'
+    if (!isLoginPage && (!user || !isAdmin)) {
+        return null
     }
 
     return <>{children}</>

@@ -153,16 +153,16 @@ export default function ProfilePage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-black flex items-center justify-center">
+      <div className="min-h-screen bg-[#F4F3F8] flex items-center justify-center">
         <Loader2 className="w-8 h-8 animate-spin text-violet-500" />
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-black py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#F4F3F8] pt-24 pb-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-3xl mx-auto">
-        <div className="bg-gray-900/50 rounded-lg shadow-xl p-6 border border-violet-500/20">
+        <div className="clay-card rounded-lg shadow-xl p-6 border border-violet-500/20">
           <h1 className="text-2xl font-bold text-white mb-6 bg-gradient-to-r from-violet-500 to-violet-300 bg-clip-text text-transparent">
             Profile Settings
           </h1>
@@ -180,7 +180,7 @@ export default function ProfilePage() {
                   />
                 ) : (
                   <div className="w-full h-full bg-violet-900/30 flex items-center justify-center">
-                    <span className="text-2xl text-violet-300">
+                    <span className="text-2xl text-[#6D4AFF]">
                       {profile.displayName?.[0]?.toUpperCase() || '?'}
                     </span>
                   </div>
@@ -189,7 +189,7 @@ export default function ProfilePage() {
             </div>
 
             <div>
-              <label htmlFor="photoURL" className="block text-sm font-medium text-gray-300 mb-1">
+              <label htmlFor="photoURL" className="block text-sm font-medium text-[#2D2D42] mb-1">
                 Profile Photo URL
               </label>
               <input
@@ -197,13 +197,13 @@ export default function ProfilePage() {
                 id="photoURL"
                 value={profile.photoURL}
                 onChange={(e) => setProfile({ ...profile, photoURL: e.target.value })}
-                className="w-full px-3 py-2 rounded-md bg-black/50 border border-violet-500/20 text-white focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent"
+                className="w-full px-3 py-2 rounded-md bg-[#FAF9FD] border border-violet-500/20 text-[#181826] focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent"
                 placeholder="https://example.com/photo.jpg"
               />
             </div>
 
             <div>
-              <label htmlFor="displayName" className="block text-sm font-medium text-gray-300 mb-1">
+              <label htmlFor="displayName" className="block text-sm font-medium text-[#2D2D42] mb-1">
                 Display Name
               </label>
               <input
@@ -211,13 +211,13 @@ export default function ProfilePage() {
                 id="displayName"
                 value={profile.displayName}
                 onChange={(e) => setProfile({ ...profile, displayName: e.target.value })}
-                className="w-full px-3 py-2 rounded-md bg-black/50 border border-violet-500/20 text-white focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent"
+                className="w-full px-3 py-2 rounded-md bg-[#FAF9FD] border border-violet-500/20 text-[#181826] focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent"
                 required
               />
             </div>
 
             <div>
-              <label htmlFor="email" className="block text-sm font-medium text-gray-300 mb-1">
+              <label htmlFor="email" className="block text-sm font-medium text-[#2D2D42] mb-1">
                 Email
               </label>
               <input
@@ -225,13 +225,13 @@ export default function ProfilePage() {
                 id="email"
                 value={profile.email}
                 onChange={(e) => setProfile({ ...profile, email: e.target.value })}
-                className="w-full px-3 py-2 rounded-md bg-black/50 border border-violet-500/20 text-white focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent"
+                className="w-full px-3 py-2 rounded-md bg-[#FAF9FD] border border-violet-500/20 text-[#181826] focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent"
                 required
               />
             </div>
 
             <div>
-              <label htmlFor="phoneNumber" className="block text-sm font-medium text-gray-300 mb-1">
+              <label htmlFor="phoneNumber" className="block text-sm font-medium text-[#2D2D42] mb-1">
                 Phone Number
               </label>
               <input
@@ -239,13 +239,13 @@ export default function ProfilePage() {
                 id="phoneNumber"
                 value={profile.phoneNumber}
                 onChange={(e) => setProfile({ ...profile, phoneNumber: e.target.value })}
-                className="w-full px-3 py-2 rounded-md bg-black/50 border border-violet-500/20 text-white focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent"
+                className="w-full px-3 py-2 rounded-md bg-[#FAF9FD] border border-violet-500/20 text-[#181826] focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent"
                 placeholder="+880"
               />
             </div>
 
             <div>
-              <label htmlFor="bio" className="block text-sm font-medium text-gray-300 mb-1">
+              <label htmlFor="bio" className="block text-sm font-medium text-[#2D2D42] mb-1">
                 Bio
               </label>
               <textarea
@@ -253,7 +253,7 @@ export default function ProfilePage() {
                 value={profile.bio}
                 onChange={(e) => setProfile({ ...profile, bio: e.target.value })}
                 rows={4}
-                className="w-full px-3 py-2 rounded-md bg-black/50 border border-violet-500/20 text-white focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent"
+                className="w-full px-3 py-2 rounded-md bg-[#FAF9FD] border border-violet-500/20 text-[#181826] focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent"
                 placeholder="Tell us about yourself..."
               />
             </div>

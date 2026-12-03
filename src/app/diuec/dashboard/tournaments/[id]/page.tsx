@@ -177,36 +177,36 @@ export default function EditTournamentPage({ params }: { params: Promise<{ id: s
                     </Button>
                 </Link>
                 <div>
-                    <h1 className="text-3xl font-bold text-white">Edit Tournament</h1>
-                    <p className="text-gray-400">Update tournament details</p>
+                    <h1 className="text-3xl font-bold text-[#181826]">Edit Tournament</h1>
+                    <p className="text-[#5E5E76]">Update tournament details</p>
                 </div>
             </div>
 
-            <form onSubmit={handleSubmit} className="bg-zinc-900/50 border border-zinc-800 rounded-xl p-6 space-y-6">
+            <form onSubmit={handleSubmit} className="clay-card border border-[#181826]/10 rounded-xl p-6 space-y-6">
 
                 {/* Basic Info */}
                 <div className="space-y-4">
-                    <h2 className="text-xl font-semibold text-white">Basic Information</h2>
+                    <h2 className="text-xl font-semibold text-[#181826]">Basic Information</h2>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
-                            <label className="block text-sm font-medium text-gray-400 mb-2">Tournament Name *</label>
+                            <label className="block text-sm font-medium text-[#5E5E76] mb-2">Tournament Name *</label>
                             <Input
                                 required
                                 value={formData.name}
                                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                                className="bg-zinc-900 border-zinc-800 text-white"
+                                className="clay-card border-[#181826]/10 text-[#181826]"
                             />
                         </div>
 
                         <div>
-                            <label className="block text-sm font-medium text-gray-400 mb-2">Game *</label>
+                            <label className="block text-sm font-medium text-[#5E5E76] mb-2">Game *</label>
                             <select
                                 required
                                 value={formData.game}
                                 onChange={(e) => setFormData({ ...formData, game: e.target.value })}
                                 disabled={loadingGames}
-                                className="w-full px-3 py-2 bg-zinc-900 border border-zinc-800 rounded-lg text-white focus:border-violet-500"
+                                className="w-full px-3 py-2 clay-card border border-[#181826]/10 rounded-lg text-[#181826] focus:border-violet-500"
                             >
                                 {loadingGames ? (
                                     <option value="">Loading games...</option>
@@ -226,12 +226,12 @@ export default function EditTournamentPage({ params }: { params: Promise<{ id: s
                         </div>
 
                         <div>
-                            <label className="block text-sm font-medium text-gray-400 mb-2">Format *</label>
+                            <label className="block text-sm font-medium text-[#5E5E76] mb-2">Format *</label>
                             <select
                                 required
                                 value={formData.format}
                                 onChange={(e) => setFormData({ ...formData, format: e.target.value as any })}
-                                className="w-full px-3 py-2 bg-zinc-900 border border-zinc-800 rounded-lg text-white focus:border-violet-500"
+                                className="w-full px-3 py-2 clay-card border border-[#181826]/10 rounded-lg text-[#181826] focus:border-violet-500"
                             >
                                 <option value="SOLO">SOLO</option>
                                 <option value="DUO">DUO</option>
@@ -241,12 +241,12 @@ export default function EditTournamentPage({ params }: { params: Promise<{ id: s
                         </div>
 
                         <div>
-                            <label className="block text-sm font-medium text-gray-400 mb-2">Type *</label>
+                            <label className="block text-sm font-medium text-[#5E5E76] mb-2">Type *</label>
                             <select
                                 required
                                 value={formData.type}
                                 onChange={(e) => setFormData({ ...formData, type: e.target.value as any })}
-                                className="w-full px-3 py-2 bg-zinc-900 border border-zinc-800 rounded-lg text-white focus:border-violet-500"
+                                className="w-full px-3 py-2 clay-card border border-[#181826]/10 rounded-lg text-[#181826] focus:border-violet-500"
                             >
                                 <option value="ELIMINATION">Elimination</option>
                                 <option value="BATTLE_ROYALE">Battle Royale</option>
@@ -255,12 +255,12 @@ export default function EditTournamentPage({ params }: { params: Promise<{ id: s
                         </div>
 
                         <div>
-                            <label className="block text-sm font-medium text-gray-400 mb-2">Status *</label>
+                            <label className="block text-sm font-medium text-[#5E5E76] mb-2">Status *</label>
                             <select
                                 required
                                 value={formData.status}
                                 onChange={(e) => setFormData({ ...formData, status: e.target.value })}
-                                className="w-full px-3 py-2 bg-zinc-900 border border-zinc-800 rounded-lg text-white focus:border-violet-500"
+                                className="w-full px-3 py-2 clay-card border border-[#181826]/10 rounded-lg text-[#181826] focus:border-violet-500"
                             >
                                 <option value="upcoming">Upcoming</option>
                                 <option value="ongoing">Ongoing</option>
@@ -269,14 +269,14 @@ export default function EditTournamentPage({ params }: { params: Promise<{ id: s
                         </div>
 
                         <div>
-                            <label className="block text-sm font-medium text-gray-400 mb-2">Max Teams *</label>
+                            <label className="block text-sm font-medium text-[#5E5E76] mb-2">Max Teams *</label>
                             <Input
                                 type="number"
                                 required
                                 min="2"
                                 value={formData.maxTeams}
                                 onChange={(e) => setFormData({ ...formData, maxTeams: Number(e.target.value) })}
-                                className="bg-zinc-900 border-zinc-800 text-white"
+                                className="clay-card border-[#181826]/10 text-[#181826]"
                             />
                         </div>
                     </div>
@@ -284,10 +284,10 @@ export default function EditTournamentPage({ params }: { params: Promise<{ id: s
 
                 {/* Banner Upload */}
                 <div className="space-y-4">
-                    <h2 className="text-xl font-semibold text-white">Tournament Banner</h2>
+                    <h2 className="text-xl font-semibold text-[#181826]">Tournament Banner</h2>
 
                     {bannerPreview ? (
-                        <div className="relative w-full h-64 rounded-lg overflow-hidden bg-zinc-800">
+                        <div className="relative w-full h-64 rounded-lg overflow-hidden bg-[#ECEAF4]">
                             <Image
                                 src={bannerPreview}
                                 alt="Banner preview"
@@ -300,13 +300,13 @@ export default function EditTournamentPage({ params }: { params: Promise<{ id: s
                                 onClick={handleRemoveBanner}
                                 className="absolute top-2 right-2 p-2 bg-red-500 hover:bg-red-600 rounded-full"
                             >
-                                <X className="w-4 h-4 text-white" />
+                                <X className="w-4 h-4 text-[#181826]" />
                             </button>
                         </div>
                     ) : (
-                        <label className="flex flex-col items-center justify-center w-full h-64 border-2 border-dashed border-zinc-700 rounded-lg cursor-pointer hover:border-violet-500">
-                            <Upload className="w-12 h-12 text-gray-400 mb-3" />
-                            <p className="text-sm text-gray-400">Click to upload banner</p>
+                        <label className="flex flex-col items-center justify-center w-full h-64 border-2 border-dashed border-[#181826]/10 rounded-lg cursor-pointer hover:border-violet-500">
+                            <Upload className="w-12 h-12 text-[#5E5E76] mb-3" />
+                            <p className="text-sm text-[#5E5E76]">Click to upload banner</p>
                             <input type="file" className="hidden" accept="image/*" onChange={handleBannerChange} />
                         </label>
                     )}
@@ -318,27 +318,27 @@ export default function EditTournamentPage({ params }: { params: Promise<{ id: s
                         placeholder="Prize Pool"
                         value={formData.prizePool}
                         onChange={(e) => setFormData({ ...formData, prizePool: e.target.value })}
-                        className="bg-zinc-900 border-zinc-800 text-white"
+                        className="clay-card border-[#181826]/10 text-[#181826]"
                     />
                     <Input
                         placeholder="Entry Fee"
                         value={formData.entryFee}
                         onChange={(e) => setFormData({ ...formData, entryFee: e.target.value })}
-                        className="bg-zinc-900 border-zinc-800 text-white"
+                        className="clay-card border-[#181826]/10 text-[#181826]"
                     />
                     <Input
                         type="datetime-local"
                         required
                         value={formData.startDate}
                         onChange={(e) => setFormData({ ...formData, startDate: e.target.value })}
-                        className="bg-zinc-900 border-zinc-800 text-white"
+                        className="clay-card border-[#181826]/10 text-[#181826]"
                     />
                     <Input
                         type="datetime-local"
                         required
                         value={formData.endDate}
                         onChange={(e) => setFormData({ ...formData, endDate: e.target.value })}
-                        className="bg-zinc-900 border-zinc-800 text-white"
+                        className="clay-card border-[#181826]/10 text-[#181826]"
                     />
                 </div>
 
@@ -347,7 +347,7 @@ export default function EditTournamentPage({ params }: { params: Promise<{ id: s
                     value={formData.description}
                     onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                     rows={4}
-                    className="w-full px-3 py-2 bg-zinc-900 border border-zinc-800 rounded-lg text-white"
+                    className="w-full px-3 py-2 clay-card border border-[#181826]/10 rounded-lg text-[#181826]"
                 />
 
                 <textarea
@@ -355,7 +355,7 @@ export default function EditTournamentPage({ params }: { params: Promise<{ id: s
                     value={formData.rules}
                     onChange={(e) => setFormData({ ...formData, rules: e.target.value })}
                     rows={6}
-                    className="w-full px-3 py-2 bg-zinc-900 border border-zinc-800 rounded-lg text-white"
+                    className="w-full px-3 py-2 clay-card border border-[#181826]/10 rounded-lg text-[#181826]"
                 />
 
                 <div className="flex gap-4">

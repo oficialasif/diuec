@@ -28,7 +28,7 @@ export const SymmetricBracket = ({ matches }: SymmetricBracketProps) => {
     const roundNumbers = Object.keys(rounds).map(Number).sort((a, b) => a - b)
     const totalRounds = roundNumbers.length
 
-    if (totalRounds === 0) return <div className="text-center text-gray-500">No matches found</div>
+    if (totalRounds === 0) return <div className="text-center text-[#8C8CA1]">No matches found</div>
 
     // 2. Identify The Final (Last Round)
     const finalRoundNum = roundNumbers[roundNumbers.length - 1]
@@ -183,14 +183,14 @@ const MatchCard = ({ match, side, isFinal }: { match: MatchDetailed, side: 'left
                 <div className="absolute inset-0 z-20 bg-slate-900 rounded-md border border-slate-600 flex flex-col items-center justify-center p-2 gap-1 shadow-xl">
                     <input
                         type="datetime-local"
-                        className="w-full text-[9px] bg-black border border-slate-700 rounded px-1 py-0.5 text-white"
+                        className="w-full text-[9px] bg-[#F4F3F8] border border-slate-700 rounded px-1 py-0.5 text-[#181826]"
                         onChange={(e) => setScheduleTime(e.target.value)}
                         onClick={(e) => e.stopPropagation()}
                     />
                     <div className="flex gap-2 mt-1">
                         <button
                             onClick={(e) => { e.stopPropagation(); setIsEditing(false); }}
-                            className="bg-slate-700 hover:bg-slate-600 text-[9px] px-2 py-0.5 rounded text-white"
+                            className="bg-slate-700 hover:bg-slate-600 text-[9px] px-2 py-0.5 rounded text-[#181826]"
                         >
                             Cancel
                         </button>
@@ -211,11 +211,11 @@ const MatchCard = ({ match, side, isFinal }: { match: MatchDetailed, side: 'left
                 ${getBg(isWinnerA)}
                 ${side === 'right' ? 'flex-row-reverse text-right' : ''} 
             `}>
-                <div className="w-3.5 h-3.5 rounded-full bg-black/30 flex-shrink-0 overflow-hidden relative">
+                <div className="w-3.5 h-3.5 rounded-full bg-[#FAF9FD] flex-shrink-0 overflow-hidden relative">
                     {match.teamA.logo && <Image src={getValidImageUrl(match.teamA.logo, 'avatar')} alt="" fill className="object-cover" />}
                 </div>
                 <span className="text-[9px] font-bold truncate flex-1 leading-none tracking-tight">{match.teamA.name || 'TBD'}</span>
-                {scoreA !== undefined && <span className="font-mono text-[9px] opacity-70 bg-black/20 px-1 rounded">{scoreA}</span>}
+                {scoreA !== undefined && <span className="font-mono text-[9px] opacity-70 bg-[#F4F3F8]/20 px-1 rounded">{scoreA}</span>}
             </div>
 
             {/* Team B */}
@@ -224,11 +224,11 @@ const MatchCard = ({ match, side, isFinal }: { match: MatchDetailed, side: 'left
                 ${getBg(isWinnerB)}
                 ${side === 'right' ? 'flex-row-reverse text-right' : ''}
             `}>
-                <div className="w-3.5 h-3.5 rounded-full bg-black/30 flex-shrink-0 overflow-hidden relative">
+                <div className="w-3.5 h-3.5 rounded-full bg-[#FAF9FD] flex-shrink-0 overflow-hidden relative">
                     {match.teamB.logo && <Image src={getValidImageUrl(match.teamB.logo, 'avatar')} alt="" fill className="object-cover" />}
                 </div>
                 <span className="text-[9px] font-bold truncate flex-1 leading-none tracking-tight">{match.teamB.name || 'TBD'}</span>
-                {scoreB !== undefined && <span className="font-mono text-[9px] opacity-70 bg-black/20 px-1 rounded">{scoreB}</span>}
+                {scoreB !== undefined && <span className="font-mono text-[9px] opacity-70 bg-[#F4F3F8]/20 px-1 rounded">{scoreB}</span>}
             </div>
 
             {/* Connector Lines */}

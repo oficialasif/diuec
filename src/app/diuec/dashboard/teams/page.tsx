@@ -82,18 +82,13 @@ export default function TeamsPage() {
 
     return (
         <div className="space-y-6">
-            <div>
-                <h1 className="text-3xl font-bold text-white mb-2">Team Management</h1>
-                <p className="text-gray-400">Manage teams and join requests</p>
-            </div>
-
             {/* Tabs */}
-            <div className="flex gap-4 border-b border-zinc-800">
+            <div className="flex gap-4 border-b border-[#181826]/10">
                 <button
                     onClick={() => setActiveTab('teams')}
                     className={`px-4 py-2 font-medium transition-colors border-b-2 ${activeTab === 'teams'
-                        ? 'border-violet-500 text-white'
-                        : 'border-transparent text-gray-400 hover:text-white'
+                        ? 'border-violet-500 text-[#181826]'
+                        : 'border-transparent text-[#5E5E76] hover:text-[#181826]'
                         }`}
                 >
                     All Teams ({teams.length})
@@ -101,8 +96,8 @@ export default function TeamsPage() {
                 <button
                     onClick={() => setActiveTab('requests')}
                     className={`px-4 py-2 font-medium transition-colors border-b-2 ${activeTab === 'requests'
-                        ? 'border-violet-500 text-white'
-                        : 'border-transparent text-gray-400 hover:text-white'
+                        ? 'border-violet-500 text-[#181826]'
+                        : 'border-transparent text-[#5E5E76] hover:text-[#181826]'
                         }`}
                 >
                     Join Requests ({joinRequests.length})
@@ -115,10 +110,10 @@ export default function TeamsPage() {
                     {teams.map((team) => {
                         const isExpanded = expandedTeams.has(team.id)
                         return (
-                            <div key={team.id} className="bg-zinc-900/50 border border-zinc-800 rounded-xl overflow-hidden">
+                            <div key={team.id} className="clay-card border border-[#181826]/10 rounded-xl overflow-hidden">
                                 <div className="p-6">
                                     <div className="flex items-center gap-3 mb-4">
-                                        <div className="relative w-12 h-12 rounded-lg overflow-hidden bg-zinc-800">
+                                        <div className="relative w-12 h-12 rounded-lg overflow-hidden bg-[#ECEAF4]">
                                             <Image
                                                 src={getValidImageUrl(team.logo, 'avatar')}
                                                 alt={team.name}
@@ -127,34 +122,34 @@ export default function TeamsPage() {
                                             />
                                         </div>
                                         <div>
-                                            <h3 className="font-bold text-white">{team.name}</h3>
-                                            <p className="text-sm text-gray-400">[{team.tag}]</p>
+                                            <h3 className="font-bold text-[#181826]">{team.name}</h3>
+                                            <p className="text-sm text-[#5E5E76]">[{team.tag}]</p>
                                         </div>
                                     </div>
                                     <div className="space-y-2 text-sm">
                                         <div className="flex justify-between">
-                                            <span className="text-gray-400">Game:</span>
-                                            <span className="text-white">{team.game}</span>
+                                            <span className="text-[#5E5E76]">Game:</span>
+                                            <span className="text-[#181826]">{team.game}</span>
                                         </div>
                                         <div className="flex justify-between">
-                                            <span className="text-gray-400">Members:</span>
-                                            <span className="text-white">{team.members?.length || 0}</span>
+                                            <span className="text-[#5E5E76]">Members:</span>
+                                            <span className="text-[#181826]">{team.members?.length || 0}</span>
                                         </div>
                                         <div className="flex justify-between">
-                                            <span className="text-gray-400">W/L:</span>
-                                            <span className="text-white">{team.stats?.wins || 0}/{team.stats?.losses || 0}</span>
+                                            <span className="text-[#5E5E76]">W/L:</span>
+                                            <span className="text-[#181826]">{team.stats?.wins || 0}/{team.stats?.losses || 0}</span>
                                         </div>
                                     </div>
                                 </div>
 
                                 {/* Expandable Members Section */}
                                 {isExpanded && team.members && team.members.length > 0 && (
-                                    <div className="border-t border-zinc-800 bg-black/20 p-4">
-                                        <h4 className="text-sm font-semibold text-gray-400 mb-3">Team Members</h4>
+                                    <div className="border-t border-[#181826]/10 bg-[#F4F3F8]/20 p-4">
+                                        <h4 className="text-sm font-semibold text-[#5E5E76] mb-3">Team Members</h4>
                                         <div className="space-y-2">
                                             {team.members.map((member: any, idx: number) => (
-                                                <div key={idx} className="flex items-center gap-3 bg-zinc-900/50 border border-zinc-800 rounded-lg p-2">
-                                                    <div className="relative w-8 h-8 rounded-full overflow-hidden bg-zinc-800">
+                                                <div key={idx} className="flex items-center gap-3 clay-card border border-[#181826]/10 rounded-lg p-2">
+                                                    <div className="relative w-8 h-8 rounded-full overflow-hidden bg-[#ECEAF4]">
                                                         <Image
                                                             src={getValidImageUrl(member.photoURL, 'avatar')}
                                                             alt={member.displayName}
@@ -163,11 +158,11 @@ export default function TeamsPage() {
                                                         />
                                                     </div>
                                                     <div className="flex-1">
-                                                        <p className="text-sm font-medium text-white">{member.displayName}</p>
-                                                        <p className="text-xs text-gray-400 capitalize">{member.role}</p>
+                                                        <p className="text-sm font-medium text-[#181826]">{member.displayName}</p>
+                                                        <p className="text-xs text-[#5E5E76] capitalize">{member.role}</p>
                                                     </div>
                                                     {member.role === 'captain' && (
-                                                        <span className="px-2 py-0.5 bg-violet-600/20 text-violet-300 text-xs rounded-full">
+                                                        <span className="px-2 py-0.5 bg-violet-600/20 text-[#6D4AFF] text-xs rounded-full">
                                                             Captain
                                                         </span>
                                                     )}
@@ -177,7 +172,7 @@ export default function TeamsPage() {
                                     </div>
                                 )}
 
-                                <div className="p-4 border-t border-zinc-800 flex gap-2">
+                                <div className="p-4 border-t border-[#181826]/10 flex gap-2">
                                     <Button
                                         variant="outline"
                                         size="sm"
@@ -210,10 +205,10 @@ export default function TeamsPage() {
             {activeTab === 'requests' && (
                 <div className="space-y-4">
                     {joinRequests.map((request) => (
-                        <div key={request.id} className="bg-zinc-900/50 border border-zinc-800 rounded-xl p-6">
+                        <div key={request.id} className="clay-card border border-[#181826]/10 rounded-xl p-6">
                             <div className="flex items-start justify-between">
                                 <div className="flex items-center gap-4">
-                                    <div className="relative w-12 h-12 rounded-full overflow-hidden bg-zinc-800">
+                                    <div className="relative w-12 h-12 rounded-full overflow-hidden bg-[#ECEAF4]">
                                         <Image
                                             src={getValidImageUrl(request.userPhotoURL, 'avatar')}
                                             alt={request.userDisplayName}
@@ -222,9 +217,9 @@ export default function TeamsPage() {
                                         />
                                     </div>
                                     <div>
-                                        <h4 className="font-semibold text-white">{request.userDisplayName}</h4>
-                                        <p className="text-sm text-gray-400">wants to join {request.teamName}</p>
-                                        <div className="flex items-center gap-4 mt-2 text-xs text-gray-500">
+                                        <h4 className="font-semibold text-[#181826]">{request.userDisplayName}</h4>
+                                        <p className="text-sm text-[#5E5E76]">wants to join {request.teamName}</p>
+                                        <div className="flex items-center gap-4 mt-2 text-xs text-[#8C8CA1]">
                                             <span>Level: {request.playingLevel}</span>
                                             <span>Device: {request.deviceType}</span>
                                             <span>DIU ID: {request.diuId}</span>
@@ -254,7 +249,7 @@ export default function TeamsPage() {
                     ))}
 
                     {joinRequests.length === 0 && (
-                        <div className="text-center py-12 text-gray-500">
+                        <div className="text-center py-12 text-[#8C8CA1]">
                             No pending join requests
                         </div>
                     )}

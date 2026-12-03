@@ -2,10 +2,256 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
+
+    // =========================================================
+    // Helper Functions
+    // =========================================================
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Supports Firebase Custom Claims (admin: true), verified primary admin email, and Firestore role field
+    function isPrimaryAdminEmail() {
+      return isAuthenticated()
+        && request.auth.token.email == 'asifmahmud053@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && (
+        request.auth.token.admin == true ||
+        isPrimaryAdminEmail() ||
+        (
+          exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+          get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin'
+        )
+      );
+    }
+
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    // =========================================================
+    // Users Collection (Prevent Privilege Escalation)
+    // =========================================================
+    match /users/{userId} {
+      allow read: if isAuthenticated();
+
+      // New users can only create their own profile with role 'user' (unless verified primary admin)
+      allow create: if isOwner(userId)
+        && (
+          isPrimaryAdminEmail() ||
+          !('role' in request.resource.data) ||
+          request.resource.data.role == 'user'
+        )
+        && (!('uid' in request.resource.data) || request.resource.data.uid == userId);
+
+      // Users can update their own profile, but CANNOT modify 'role' or 'uid'
+      allow update: if isAdmin() || (
+        isOwner(userId)
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role', 'uid'])
+      );
+
+      allow delete: if isAdmin();
+    }
+
+    // =========================================================
+    // Tournaments & Registrations
+    // =========================================================
+    match /tournaments/{tournamentId} {
+      allow read: if true;
+      allow create, delete: if isAdmin();
+
+      // Admins can update anything; authenticated users registering can only increment registeredTeams by 1
+      allow update: if isAdmin() || (
+        isAuthenticated()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['registeredTeams'])
+        && request.resource.data.registeredTeams == resource.data.registeredTeams + 1
+      );
+    }
+
+    match /tournament_registrations/{regId} {
+      allow read: if isAdmin() || (isAuthenticated() && resource.data.userId == request.auth.uid);
+      allow create: if isAuthenticated()
+        && request.resource.data.userId == request.auth.uid
+        && (!('status' in request.resource.data) || request.resource.data.status in ['pending', 'approved']);
+      allow update: if isAdmin() || (
+        isAuthenticated()
+        && resource.data.userId == request.auth.uid
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['status', 'userId'])
+      );
+      allow delete: if isAdmin() || (isAuthenticated() && resource.data.userId == request.auth.uid);
+    }
+
+    match /registrations/{regId} {
+      allow read: if isAdmin() || (isAuthenticated() && resource.data.userId == request.auth.uid);
+      allow create: if isAuthenticated() && request.resource.data.userId == request.auth.uid;
+      allow update, delete: if isAdmin() || (isAuthenticated() && resource.data.userId == request.auth.uid);
+    }
+
+    // =========================================================
+    // Teams, Invites & Join Requests
+    // =========================================================
+    match /teams/{teamId} {
+      allow read: if true;
+      allow create: if isAuthenticated()
+        && request.resource.data.captainId == request.auth.uid;
+      allow update: if isAdmin()
+        || (isAuthenticated() && resource.data.captainId == request.auth.uid)
+        || (isAuthenticated() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members', 'memberIds', 'updatedAt']));
+      allow delete: if isAdmin() || (isAuthenticated() && resource.data.captainId == request.auth.uid);
+    }
+
+    match /team_invites/{inviteId} {
+      allow read: if isAdmin()
+        || (isAuthenticated() && (
+          resource.data.invitedUserId == request.auth.uid ||
+          resource.data.invitedBy == request.auth.uid ||
+          resource.data.userId == request.auth.uid
+        ));
+      allow create: if isAuthenticated();
+      allow update, delete: if isAdmin()
+        || (isAuthenticated() && (
+          resource.data.invitedUserId == request.auth.uid ||
+          resource.data.invitedBy == request.auth.uid ||
+          resource.data.userId == request.auth.uid
+        ));
+    }
+
+    match /join_requests/{requestId} {
+      allow read: if isAdmin()
+        || (isAuthenticated() && (
+          resource.data.userId == request.auth.uid ||
+          get(/databases/$(database)/documents/teams/$(resource.data.teamId)).data.captainId == request.auth.uid
+        ));
+      allow create: if isAuthenticated() && request.resource.data.userId == request.auth.uid;
+      allow update, delete: if isAdmin()
+        || (isAuthenticated() && (
+          resource.data.userId == request.auth.uid ||
+          get(/databases/$(database)/documents/teams/$(resource.data.teamId)).data.captainId == request.auth.uid
+        ));
+    }
+
+    // =========================================================
+    // Community Posts & Reports
+    // =========================================================
+    match /posts/{postId} {
+      allow read: if true;
+      allow create: if isAuthenticated()
+        && request.resource.data.authorId == request.auth.uid;
+      allow update: if isAdmin()
+        || (isAuthenticated() && resource.data.authorId == request.auth.uid)
+        || (isAuthenticated() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likes', 'comments', 'updatedAt']));
+      allow delete: if isAdmin() || (isAuthenticated() && resource.data.authorId == request.auth.uid);
+    }
+
+    match /reported_posts/{reportId} {
+      allow read, update, delete: if isAdmin();
+      allow create: if isAuthenticated() && request.resource.data.reportedBy == request.auth.uid;
+    }
+
+    // =========================================================
+    // Matches & Admin-Managed Public Content
+    // =========================================================
+    match /matches_detailed/{matchId} {
+      allow read: if true;
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin() || (
+        isAuthenticated()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['proofUrl', 'submittedBy', 'submittedAt', 'submittedScoreA', 'submittedScoreB'])
+      );
+    }
+
+    match /games/{gameId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /committee/{memberId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /sponsors/{sponsorId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /gallery/{itemId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /announcements/{announcementId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /banner_announcements/{announcementId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /statistics/{statId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // =========================================================
+    // Conversations, Chat & Activities
+    // =========================================================
+    match /conversations/{conversationId} {
+      allow read: if isAdmin() || (
+        isAuthenticated() && (
+          request.auth.uid in resource.data.participants ||
+          resource.data.type == 'community'
+        )
+      );
+      allow create: if isAuthenticated()
+        && request.auth.uid in request.resource.data.participants;
+      allow update: if isAdmin() || (
+        isAuthenticated() && (
+          request.auth.uid in resource.data.participants ||
+          resource.data.type == 'community'
+        )
+      );
+      allow delete: if isAdmin();
+    }
+
+    match /chat_messages/{messageId} {
+      allow read: if isAuthenticated();
+      allow create: if isAuthenticated()
+        && request.resource.data.userId == request.auth.uid
+        && isValidString(request.resource.data.text, 1, 2000);
+      allow update, delete: if isAdmin() || (isAuthenticated() && resource.data.userId == request.auth.uid);
+    }
+
+    match /activities/{activityId} {
+      allow read: if true;
+      allow create: if isAuthenticated()
+        && request.resource.data.userId == request.auth.uid;
+      allow update, delete: if isAdmin();
+    }
+
+    // =========================================================
+    // Security & Audit Logs (Append-only for authenticated, Admin read)
+    // =========================================================
+    match /security_logs/{logId} {
+      allow read: if isAdmin();
+      allow create: if isAuthenticated();
+      allow update, delete: if false;
+    }
+
+    // =========================================================
+    // Default Deny All Other Paths
+    // =========================================================
     match /{document=**} {
-      // Allow read/write access to all users under any conditions
-      // WARNING: This is for development only. Please update these rules for production!
-      allow read, write: if true;
+      allow read, write: if false;
     }
   }
 }

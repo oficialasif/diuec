@@ -108,13 +108,13 @@ export default function JoinTeamDialog({
 
     return (
         <Dialog open={isOpen} onOpenChange={onClose}>
-            <DialogContent className="bg-zinc-900 border-violet-500/20 text-white max-w-lg max-h-[90vh] overflow-y-auto">
+            <DialogContent className="clay-card border-violet-500/20 text-[#181826] max-w-lg max-h-[90vh] overflow-y-auto">
                 <DialogHeader>
                     <DialogTitle className="text-2xl font-bold flex items-center gap-2">
-                        <Award className="text-violet-400" />
+                        <Award className="text-[#6D4AFF]" />
                         Join {teamName}
                     </DialogTitle>
-                    <DialogDescription className="text-gray-400">
+                    <DialogDescription className="text-[#5E5E76]">
                         Fill out this form to request to join the team. The captain will review your application.
                     </DialogDescription>
                 </DialogHeader>
@@ -123,7 +123,7 @@ export default function JoinTeamDialog({
                     {/* Name */}
                     <div className="space-y-2">
                         <Label className="flex items-center gap-2 text-sm font-medium">
-                            <User className="w-4 h-4 text-violet-400" />
+                            <User className="w-4 h-4 text-[#6D4AFF]" />
                             Full Name <span className="text-red-500">*</span>
                         </Label>
                         <Input
@@ -131,7 +131,7 @@ export default function JoinTeamDialog({
                             placeholder="Enter your full name"
                             value={formData.name}
                             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                            className="bg-black border-violet-500/20 focus:border-violet-500"
+                            className="bg-[#F4F3F8] border-violet-500/20 focus:border-violet-500"
                             required
                         />
                     </div>
@@ -139,7 +139,7 @@ export default function JoinTeamDialog({
                     {/* Gmail */}
                     <div className="space-y-2">
                         <Label className="flex items-center gap-2 text-sm font-medium">
-                            <User className="w-4 h-4 text-violet-400" />
+                            <User className="w-4 h-4 text-[#6D4AFF]" />
                             Gmail <span className="text-red-500">*</span>
                         </Label>
                         <Input
@@ -147,7 +147,7 @@ export default function JoinTeamDialog({
                             placeholder="your.email@gmail.com"
                             value={formData.gmail}
                             onChange={(e) => setFormData({ ...formData, gmail: e.target.value })}
-                            className="bg-black border-violet-500/20 focus:border-violet-500"
+                            className="bg-[#F4F3F8] border-violet-500/20 focus:border-violet-500"
                             required
                         />
                     </div>
@@ -155,7 +155,7 @@ export default function JoinTeamDialog({
                     {/* Game Username */}
                     <div className="space-y-2">
                         <Label className="flex items-center gap-2 text-sm font-medium">
-                            <Gamepad2 className="w-4 h-4 text-violet-400" />
+                            <Gamepad2 className="w-4 h-4 text-[#6D4AFF]" />
                             Game Username <span className="text-red-500">*</span>
                         </Label>
                         <Input
@@ -163,7 +163,7 @@ export default function JoinTeamDialog({
                             placeholder="Your In-Game Name"
                             value={formData.gameUsername}
                             onChange={(e) => setFormData({ ...formData, gameUsername: e.target.value })}
-                            className="bg-black border-violet-500/20 focus:border-violet-500"
+                            className="bg-[#F4F3F8] border-violet-500/20 focus:border-violet-500"
                             required
                         />
                     </div>
@@ -171,7 +171,7 @@ export default function JoinTeamDialog({
                     {/* Device Name */}
                     <div className="space-y-2">
                         <Label className="flex items-center gap-2 text-sm font-medium">
-                            <Smartphone className="w-4 h-4 text-violet-400" />
+                            <Smartphone className="w-4 h-4 text-[#6D4AFF]" />
                             Device Name <span className="text-red-500">*</span>
                         </Label>
                         <Input
@@ -179,7 +179,7 @@ export default function JoinTeamDialog({
                             placeholder="e.g. iPhone 13, PC Specs, etc."
                             value={formData.deviceName}
                             onChange={(e) => setFormData({ ...formData, deviceName: e.target.value })}
-                            className="bg-black border-violet-500/20 focus:border-violet-500"
+                            className="bg-[#F4F3F8] border-violet-500/20 focus:border-violet-500"
                             required
                         />
                     </div>
@@ -187,14 +187,14 @@ export default function JoinTeamDialog({
                     {/* Playing Level */}
                     <div className="space-y-2">
                         <Label className="flex items-center gap-2 text-sm font-medium">
-                            <TrendingUp className="w-4 h-4 text-violet-400" />
+                            <TrendingUp className="w-4 h-4 text-[#6D4AFF]" />
                             Playing Level <span className="text-red-500">*</span>
                         </Label>
                         <Select
                             value={formData.playingLevel}
                             onValueChange={(value) => setFormData({ ...formData, playingLevel: value as any })}
                         >
-                            <SelectTrigger className="bg-black border-violet-500/20">
+                            <SelectTrigger className="bg-[#F4F3F8] border-violet-500/20">
                                 <SelectValue placeholder="Select your skill level" />
                             </SelectTrigger>
                             <SelectContent>
@@ -209,31 +209,31 @@ export default function JoinTeamDialog({
                     {/* Game Name (Pre-filled) */}
                     <div className="space-y-2">
                         <Label className="flex items-center gap-2 text-sm font-medium">
-                            <Gamepad2 className="w-4 h-4 text-violet-400" />
+                            <Gamepad2 className="w-4 h-4 text-[#6D4AFF]" />
                             Game
                         </Label>
                         <Input
                             type="text"
                             value={formData.gameName}
                             disabled
-                            className="bg-zinc-800 border-zinc-700 text-gray-400"
+                            className="bg-[#ECEAF4] border-[#181826]/10 text-[#5E5E76]"
                         />
                     </div>
 
                     {/* Experience */}
                     <div className="space-y-2">
                         <Label className="flex items-center gap-2 text-sm font-medium">
-                            <Award className="w-4 h-4 text-violet-400" />
+                            <Award className="w-4 h-4 text-[#6D4AFF]" />
                             Experience & Achievements <span className="text-red-500">*</span>
                         </Label>
                         <Textarea
                             placeholder="Describe your gaming experience, achievements, tournaments played, rank, etc..."
                             value={formData.experience}
                             onChange={(e) => setFormData({ ...formData, experience: e.target.value })}
-                            className="bg-black border-violet-500/20 focus:border-violet-500 min-h-[100px]"
+                            className="bg-[#F4F3F8] border-violet-500/20 focus:border-violet-500 min-h-[100px]"
                             required
                         />
-                        <p className="text-xs text-gray-500">
+                        <p className="text-xs text-[#8C8CA1]">
                             Tell us about your gaming background and why you'd be a great fit for this team
                         </p>
                     </div>

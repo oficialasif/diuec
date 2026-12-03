@@ -62,14 +62,10 @@ export default function TournamentsPage() {
 
     return (
         <div className="space-y-6">
-            <div className="flex items-center justify-between">
-                <div>
-                    <h1 className="text-3xl font-bold text-white mb-2">Tournament Management</h1>
-                    <p className="text-gray-400">Create and manage tournaments</p>
-                </div>
+            <div className="flex items-center justify-end">
                 <div className="flex gap-3">
                     <Link href="/diuec/dashboard/tournaments/create">
-                        <Button className="bg-violet-600 hover:bg-violet-700">
+                        <Button>
                             <Plus className="w-4 h-4 mr-2" />
                             Create Tournament
                         </Button>
@@ -80,15 +76,15 @@ export default function TournamentsPage() {
             {/* Tournaments Grid */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {tournaments.map((tournament) => (
-                    <div key={tournament.id} className="bg-zinc-900/50 border border-zinc-800 rounded-xl p-6 hover:border-zinc-700 transition-colors">
+                    <div key={tournament.id} className="clay-card border border-[#181826]/10 rounded-xl p-6 hover:border-[#181826]/10 transition-colors">
                         <div className="flex items-start justify-between mb-4">
                             <div>
-                                <h3 className="font-bold text-white text-lg mb-1">{tournament.name}</h3>
-                                <p className="text-sm text-gray-400">{tournament.game}</p>
+                                <h3 className="font-bold text-[#181826] text-lg mb-1">{tournament.name}</h3>
+                                <p className="text-sm text-[#5E5E76]">{tournament.game}</p>
                             </div>
                             <span className={`px-2 py-1 rounded-full text-xs font-medium ${tournament.status === 'upcoming' ? 'bg-blue-600/20 text-blue-300' :
                                 tournament.status === 'ongoing' ? 'bg-green-600/20 text-green-300' :
-                                    'bg-gray-600/20 text-gray-300'
+                                    'bg-gray-600/20 text-[#2D2D42]'
                                 }`}>
                                 {tournament.status}
                             </span>
@@ -96,16 +92,16 @@ export default function TournamentsPage() {
 
                         <div className="space-y-2 mb-4">
                             <div className="flex items-center justify-between text-sm">
-                                <span className="text-gray-400">Teams:</span>
-                                <span className="text-white font-medium">{tournament.registeredTeams || 0} / {tournament.maxTeams}</span>
+                                <span className="text-[#5E5E76]">Teams:</span>
+                                <span className="text-[#181826] font-medium">{tournament.registeredTeams || 0} / {tournament.maxTeams}</span>
                             </div>
                             <div className="flex items-center justify-between text-sm">
-                                <span className="text-gray-400">Prize Pool:</span>
-                                <span className="text-violet-400 font-medium">{tournament.prizePool}</span>
+                                <span className="text-[#5E5E76]">Prize Pool:</span>
+                                <span className="text-[#6D4AFF] font-medium">{tournament.prizePool}</span>
                             </div>
                             <div className="flex items-center justify-between text-sm">
-                                <span className="text-gray-400">Start Date:</span>
-                                <span className="text-white">{new Date(tournament.startDate).toLocaleDateString()}</span>
+                                <span className="text-[#5E5E76]">Start Date:</span>
+                                <span className="text-[#181826]">{new Date(tournament.startDate).toLocaleDateString()}</span>
                             </div>
                         </div>
 
@@ -171,8 +167,8 @@ export default function TournamentsPage() {
             </div>
 
             {tournaments.length === 0 && (
-                <div className="text-center py-12 bg-zinc-900/50 border border-zinc-800 rounded-xl">
-                    <p className="text-gray-500">No tournaments created yet</p>
+                <div className="text-center py-12 clay-card border border-[#181826]/10 rounded-xl">
+                    <p className="text-[#8C8CA1]">No tournaments created yet</p>
                     <Link href="/diuec/dashboard/tournaments/create">
                         <Button className="mt-4 bg-violet-600 hover:bg-violet-700">
                             <Plus className="w-4 h-4 mr-2" />

@@ -110,16 +110,16 @@ export default function GroupsManagePage() {
                 {/* Header Section */}
                 <div className="flex items-center gap-4">
                     <Link href={`/diuec/dashboard/tournaments`}>
-                        <Button variant="ghost" size="icon" className="text-gray-400 hover:text-white">
+                        <Button variant="ghost" size="icon" className="text-[#5E5E76] hover:text-[#181826]">
                             <ArrowLeft className="w-5 h-5" />
                         </Button>
                     </Link>
                     <div>
-                        <h1 className="text-2xl font-bold text-white flex items-center gap-2">
+                        <h1 className="text-2xl font-bold text-[#181826] flex items-center gap-2">
                             <Users className="w-6 h-6 text-violet-500" />
                             Manage Groups
                         </h1>
-                        <p className="text-gray-400 text-sm">
+                        <p className="text-[#5E5E76] text-sm">
                             {hasGroups ? 'Groups Generated' : 'Participants List (Pending Generation)'}
                         </p>
                     </div>
@@ -136,48 +136,48 @@ export default function GroupsManagePage() {
             </div>
 
             {/* Tabs */}
-            <div className="flex gap-4 border-b border-zinc-800">
+            <div className="flex gap-4 border-b border-[#181826]/10">
                 <button
                     onClick={() => setActiveTab('editor')}
-                    className={`pb-3 px-1 text-sm font-medium transition-colors border-b-2 ${activeTab === 'editor' ? 'border-violet-500 text-violet-500' : 'border-transparent text-gray-400 hover:text-white'}`}
+                    className={`pb-3 px-1 text-sm font-medium transition-colors border-b-2 ${activeTab === 'editor' ? 'border-violet-500 text-violet-500' : 'border-transparent text-[#5E5E76] hover:text-[#181826]'}`}
                 >
                     List & Editor
                 </button>
                 <button
                     onClick={() => setActiveTab('preview')}
-                    className={`pb-3 px-1 text-sm font-medium transition-colors border-b-2 ${activeTab === 'preview' ? 'border-violet-500 text-violet-500' : 'border-transparent text-gray-400 hover:text-white'}`}
+                    className={`pb-3 px-1 text-sm font-medium transition-colors border-b-2 ${activeTab === 'preview' ? 'border-violet-500 text-violet-500' : 'border-transparent text-[#5E5E76] hover:text-[#181826]'}`}
                 >
                     Visual Preview
                 </button>
             </div>
 
             {activeTab === 'editor' ? (
-                <div className="bg-zinc-900 border border-zinc-800 rounded-xl overflow-hidden animate-in fade-in slide-in-from-bottom-2">
+                <div className="clay-card border border-[#181826]/10 rounded-xl overflow-hidden animate-in fade-in slide-in-from-bottom-2">
                     <Table>
-                        <TableHeader className="bg-zinc-950">
-                            <TableRow className="border-zinc-800">
-                                <TableHead className="text-gray-400">Participant</TableHead>
-                                <TableHead className="text-gray-400">Status</TableHead>
-                                <TableHead className="text-gray-400">Group</TableHead>
-                                <TableHead className="text-right text-gray-400">Actions</TableHead>
+                        <TableHeader className="bg-[#F4F3F8]">
+                            <TableRow className="border-[#181826]/10">
+                                <TableHead className="text-[#5E5E76]">Participant</TableHead>
+                                <TableHead className="text-[#5E5E76]">Status</TableHead>
+                                <TableHead className="text-[#5E5E76]">Group</TableHead>
+                                <TableHead className="text-right text-[#5E5E76]">Actions</TableHead>
                             </TableRow>
                         </TableHeader>
                         <TableBody>
                             {isLoading ? (
                                 <TableRow>
-                                    <TableCell colSpan={5} className="text-center py-8 text-gray-500">Loading...</TableCell>
+                                    <TableCell colSpan={5} className="text-center py-8 text-[#8C8CA1]">Loading...</TableCell>
                                 </TableRow>
                             ) : allParticipants.length === 0 ? (
                                 <TableRow>
-                                    <TableCell colSpan={5} className="text-center py-8 text-gray-500">No participants found.</TableCell>
+                                    <TableCell colSpan={5} className="text-center py-8 text-[#8C8CA1]">No participants found.</TableCell>
                                 </TableRow>
                             ) : (
                                 allParticipants.map(reg => (
-                                    <TableRow key={reg.id} className="border-zinc-800/50 hover:bg-zinc-800/50">
-                                        <TableCell className="font-medium text-white">
+                                    <TableRow key={reg.id} className="border-[#181826]/10 hover:bg-[#ECEAF4]">
+                                        <TableCell className="font-medium text-[#181826]">
                                             <div className="flex flex-col">
                                                 <span>{reg.ingameName || reg.teamId || reg.userId}</span>
-                                                <span className="text-xs text-gray-500">{reg.teamId ? 'Team' : 'Solo'}</span>
+                                                <span className="text-xs text-[#8C8CA1]">{reg.teamId ? 'Team' : 'Solo'}</span>
                                             </div>
                                         </TableCell>
                                         <TableCell>
@@ -196,18 +196,18 @@ export default function GroupsManagePage() {
                                                 <Input
                                                     value={editGroupVal}
                                                     onChange={e => setEditGroupVal(e.target.value)}
-                                                    className="w-20 h-8 bg-zinc-950 border-zinc-700"
+                                                    className="w-20 h-8 bg-[#F4F3F8] border-[#181826]/10"
                                                     autoFocus
                                                 />
                                             ) : (
-                                                <span className={`px-2 py-1 rounded text-xs font-bold ${reg.group ? 'bg-violet-500/20 text-violet-400 border border-violet-500/30' : 'bg-zinc-800 text-gray-500'}`}>
+                                                <span className={`px-2 py-1 rounded text-xs font-bold ${reg.group ? 'bg-violet-500/20 text-[#6D4AFF] border border-violet-500/30' : 'bg-[#ECEAF4] text-[#8C8CA1]'}`}>
                                                     {reg.group || 'Unassigned'}
                                                 </span>
                                             )}
                                         </TableCell>
                                         <TableCell className="text-right flex items-center justify-end gap-2">
                                             {reg.status !== 'approved' && (
-                                                <Button size="sm" variant="ghost" onClick={() => handleApprove(reg.id)} title="Approve" className="text-yellow-500 hover:text-green-400 hover:bg-zinc-800">
+                                                <Button size="sm" variant="ghost" onClick={() => handleApprove(reg.id)} title="Approve" className="text-yellow-500 hover:text-green-400 hover:bg-[#ECEAF4]">
                                                     <CheckCircle className="w-4 h-4" />
                                                 </Button>
                                             )}
@@ -217,7 +217,7 @@ export default function GroupsManagePage() {
                                                     <Save className="w-4 h-4" />
                                                 </Button>
                                             ) : (
-                                                <Button size="sm" variant="ghost" onClick={() => startEdit(reg)} className="text-gray-500 hover:text-white">
+                                                <Button size="sm" variant="ghost" onClick={() => startEdit(reg)} className="text-[#8C8CA1] hover:text-[#181826]">
                                                     <Edit2 className="w-4 h-4" />
                                                 </Button>
                                             )}

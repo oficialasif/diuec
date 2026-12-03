@@ -99,22 +99,17 @@ export default function MatchVerificationPage() {
         }
     }
 
-    if (loading) return <div className="p-8 text-center text-white">Loading...</div>
+    if (loading) return <div className="p-8 text-center text-[#181826]">Loading...</div>
 
     return (
         <div className="space-y-6">
-            <h1 className="text-3xl font-bold text-white flex items-center gap-2">
-                <Shield className="text-violet-500" />
-                Match Verification
-            </h1>
-
             <div className="grid gap-4">
                 {matches.map(match => (
-                    <div key={match.id} className="bg-zinc-900/50 border border-zinc-700 rounded-xl p-6">
+                    <div key={match.id} className="clay-card border border-[#181826]/10 rounded-xl p-6">
                         <div className="flex flex-col md:flex-row justify-between gap-6 mb-4">
                             <div className="flex-1">
-                                <div className="text-sm text-gray-400 mb-2">Tournament ID: {match.tournamentId} • Round {match.round}</div>
-                                <div className="flex items-center gap-8 text-xl font-bold text-white">
+                                <div className="text-sm text-[#5E5E76] mb-2">Tournament ID: {match.tournamentId} • Round {match.round}</div>
+                                <div className="flex items-center gap-8 text-xl font-bold text-[#181826]">
                                     <div className={match.scoreA > match.scoreB ? 'text-green-400' : ''}>
                                         Team A ({match.scoreA})
                                     </div>
@@ -129,18 +124,18 @@ export default function MatchVerificationPage() {
                                 <Link
                                     href={match.proofImage || '#'}
                                     target="_blank"
-                                    className="flex items-center gap-2 text-violet-400 text-sm hover:underline"
+                                    className="flex items-center gap-2 text-[#6D4AFF] text-sm hover:underline"
                                 >
                                     <ExternalLink size={14} />
                                     View Proof
                                 </Link>
-                                <div className="text-xs text-gray-500">
+                                <div className="text-xs text-[#8C8CA1]">
                                     Submitted: {match.updatedAt?.toDate().toLocaleString()}
                                 </div>
                             </div>
                         </div>
 
-                        <div className="flex justify-end gap-3 pt-4 border-t border-zinc-800">
+                        <div className="flex justify-end gap-3 pt-4 border-t border-[#181826]/10">
                             <Button variant="outline" className="text-red-400 hover:text-red-300 border-red-900/50 bg-red-900/10" onClick={() => {
                                 setSelectedMatch(match)
                                 setIsRejectOpen(true)
@@ -157,14 +152,14 @@ export default function MatchVerificationPage() {
                 ))}
 
                 {matches.length === 0 && (
-                    <div className="text-center py-12 text-gray-500 bg-zinc-900/20 rounded-xl">
+                    <div className="text-center py-12 text-[#8C8CA1] clay-card rounded-xl">
                         No pending matches to verify
                     </div>
                 )}
             </div>
 
             <Dialog open={isRejectOpen} onOpenChange={setIsRejectOpen}>
-                <DialogContent className="bg-zinc-900 border-zinc-800 text-white">
+                <DialogContent className="clay-card border-[#181826]/10 text-[#181826]">
                     <DialogHeader>
                         <DialogTitle>Reject/Dispute Match</DialogTitle>
                     </DialogHeader>
@@ -173,7 +168,7 @@ export default function MatchVerificationPage() {
                             placeholder="Reason for rejection..."
                             value={rejectReason}
                             onChange={e => setRejectReason(e.target.value)}
-                            className="bg-black border-zinc-700"
+                            className="bg-[#F4F3F8] border-[#181826]/10"
                         />
                         <Button onClick={handleReject} className="w-full bg-red-600 hover:bg-red-700">
                             Confirm Rejection

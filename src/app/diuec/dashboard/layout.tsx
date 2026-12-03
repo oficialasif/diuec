@@ -11,7 +11,7 @@ export default function AdminDashboardLayout({
     children: React.ReactNode
 }) {
     return (
-        <div className="flex h-screen bg-black text-white overflow-hidden admin-cursor-area">
+        <div className="flex h-screen bg-[#F4F3F8] text-[#181826] overflow-hidden admin-cursor-area">
             {/* Custom Cursor */}
             <CustomCursor />
 
@@ -19,24 +19,35 @@ export default function AdminDashboardLayout({
             <AdminSidebar />
 
             {/* Main Content */}
-            <div className="flex-1 flex flex-col overflow-hidden">
+            <div className="flex-1 flex flex-col overflow-hidden min-h-0">
                 {/* Header */}
                 <AdminHeader />
 
-                {/* Content Area */}
-                <main className="flex-1 overflow-y-auto p-6 bg-zinc-950">
-                    {children}
+                {/* Content Area (Fixed to viewport on desktop, footer pinned at bottom) */}
+                <main className="flex-1 min-h-0 flex flex-col justify-between px-4 sm:px-6 pt-4 pb-3 bg-[#F4F3F8] overflow-hidden">
+                    <div className="flex-1 min-h-0 overflow-y-auto">
+                        {children}
+                    </div>
 
                     {/* Admin Footer */}
-                    <div className="mt-12 pt-6 border-t border-zinc-900 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-zinc-600">
+                    <footer className="shrink-0 mt-3 pt-2.5 border-t border-[#181826]/8 flex flex-col sm:flex-row justify-between items-center gap-2 text-[11px] text-[#5E5E76]">
                         <div className="flex items-center gap-2">
-                            <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
+                            <span className="w-2 h-2 rounded-full bg-[#16A34A]" />
                             <span>System Status: All systems operational</span>
                         </div>
-                        <div className="text-right">
-                            Developed by <a href="https://github.com/oficialasif" target="_blank" className="font-semibold text-zinc-500 hover:text-zinc-400">oficialasif</a> • All rights reserved 2026
+                        <div>
+                            Developed by{' '}
+                            <a
+                                href="https://github.com/oficialasif"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="font-semibold text-[#181826] hover:text-[#6D4AFF] transition-colors"
+                            >
+                                oficialasif
+                            </a>{' '}
+                            &bull; All rights reserved 2026
                         </div>
-                    </div>
+                    </footer>
                 </main>
             </div>
         </div>

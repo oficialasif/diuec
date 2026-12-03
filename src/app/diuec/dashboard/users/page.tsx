@@ -82,20 +82,15 @@ export default function UsersPage() {
 
     return (
         <div className="space-y-6">
-            <div>
-                <h1 className="text-3xl font-bold text-white mb-2">User Management</h1>
-                <p className="text-gray-400">Manage user accounts and permissions</p>
-            </div>
-
             {/* Filters */}
             <div className="flex flex-col sm:flex-row gap-4">
                 <div className="relative flex-1">
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-[#5E5E76]" />
                     <Input
                         placeholder="Search users by name or email..."
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
-                        className="pl-10 bg-zinc-900 border-zinc-800 text-white"
+                        className="pl-10 clay-card border-[#181826]/10 text-[#181826]"
                     />
                 </div>
                 <div className="flex gap-2">
@@ -124,24 +119,24 @@ export default function UsersPage() {
             </div>
 
             {/* Users Table */}
-            <div className="bg-zinc-900/50 border border-zinc-800 rounded-xl overflow-hidden">
+            <div className="clay-card border border-[#181826]/10 rounded-xl overflow-hidden">
                 <div className="overflow-x-auto">
                     <table className="w-full">
-                        <thead className="bg-zinc-800/50 border-b border-zinc-700">
+                        <thead className="bg-[#ECEAF4] border-b border-[#181826]/10">
                             <tr>
-                                <th className="px-6 py-4 text-left text-xs font-medium text-gray-400 uppercase">User</th>
-                                <th className="px-6 py-4 text-left text-xs font-medium text-gray-400 uppercase">Email</th>
-                                <th className="px-6 py-4 text-left text-xs font-medium text-gray-400 uppercase">Role</th>
-                                <th className="px-6 py-4 text-left text-xs font-medium text-gray-400 uppercase">Joined</th>
-                                <th className="px-6 py-4 text-right text-xs font-medium text-gray-400 uppercase">Actions</th>
+                                <th className="px-6 py-4 text-left text-xs font-medium text-[#5E5E76] uppercase">User</th>
+                                <th className="px-6 py-4 text-left text-xs font-medium text-[#5E5E76] uppercase">Email</th>
+                                <th className="px-6 py-4 text-left text-xs font-medium text-[#5E5E76] uppercase">Role</th>
+                                <th className="px-6 py-4 text-left text-xs font-medium text-[#5E5E76] uppercase">Joined</th>
+                                <th className="px-6 py-4 text-right text-xs font-medium text-[#5E5E76] uppercase">Actions</th>
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-zinc-800">
+                        <tbody className="divide-y divide-[#181826]/8">
                             {filteredUsers.map((user) => (
-                                <tr key={user.id} className="hover:bg-zinc-800/30 transition-colors">
+                                <tr key={user.id} className="hover:bg-[#ECEAF4] transition-colors">
                                     <td className="px-6 py-4 whitespace-nowrap">
                                         <div className="flex items-center gap-3">
-                                            <div className="relative w-10 h-10 rounded-full overflow-hidden bg-zinc-800">
+                                            <div className="relative w-10 h-10 rounded-full overflow-hidden bg-[#ECEAF4]">
                                                 <Image
                                                     src={getValidImageUrl(user.photoURL, 'avatar')}
                                                     alt={user.displayName || 'User'}
@@ -149,20 +144,20 @@ export default function UsersPage() {
                                                     className="object-cover"
                                                 />
                                             </div>
-                                            <span className="font-medium text-white">{user.displayName || 'No Name'}</span>
+                                            <span className="font-medium text-[#181826]">{user.displayName || 'No Name'}</span>
                                         </div>
                                     </td>
-                                    <td className="px-6 py-4 text-sm text-gray-400">{user.email}</td>
+                                    <td className="px-6 py-4 text-sm text-[#5E5E76]">{user.email}</td>
                                     <td className="px-6 py-4">
                                         <span className={`inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium ${user.role === 'admin'
-                                                ? 'bg-violet-600/20 text-violet-300 border border-violet-600/30'
-                                                : 'bg-gray-600/20 text-gray-300 border border-gray-600/30'
+                                                ? 'bg-violet-600/20 text-[#6D4AFF] border border-violet-600/30'
+                                                : 'bg-gray-600/20 text-[#2D2D42] border border-gray-600/30'
                                             }`}>
                                             {user.role === 'admin' && <Shield className="w-3 h-3" />}
                                             {user.role || 'user'}
                                         </span>
                                     </td>
-                                    <td className="px-6 py-4 text-sm text-gray-400">
+                                    <td className="px-6 py-4 text-sm text-[#5E5E76]">
                                         {user.createdAt?.toDate?.()?.toLocaleDateString() || 'N/A'}
                                     </td>
                                     <td className="px-6 py-4 text-right">
@@ -171,7 +166,7 @@ export default function UsersPage() {
                                                 size="sm"
                                                 variant="ghost"
                                                 onClick={() => handleRoleChange(user.id, user.role === 'admin' ? 'user' : 'admin')}
-                                                className="text-violet-400 hover:text-violet-300"
+                                                className="text-[#6D4AFF] hover:text-[#6D4AFF]"
                                             >
                                                 <Edit className="w-4 h-4 mr-1" />
                                                 {user.role === 'admin' ? 'Demote' : 'Promote'}
@@ -193,7 +188,7 @@ export default function UsersPage() {
                 </div>
 
                 {filteredUsers.length === 0 && (
-                    <div className="text-center py-12 text-gray-500">
+                    <div className="text-center py-12 text-[#8C8CA1]">
                         No users found matching your search
                     </div>
                 )}

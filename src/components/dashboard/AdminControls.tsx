@@ -48,16 +48,16 @@ export default function AdminControls() {
     <div className="space-y-6">
       <div>
         <h2 className="text-2xl font-bold mb-2">Admin Controls</h2>
-        <p className="text-gray-400">Manage your esports community</p>
+        <p className="text-[#5E5E76]">Manage your esports community</p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {adminActions.map((action) => (
           <Link key={action.title} href={action.href}>
-            <div className="border border-gray-800 rounded-lg p-6 hover:border-gray-700 transition-colors cursor-pointer">
-              <action.icon className="w-8 h-8 mb-4 text-white" />
+            <div className="border border-[#181826]/10 rounded-lg p-6 hover:border-[#181826]/10 transition-colors cursor-pointer">
+              <action.icon className="w-8 h-8 mb-4 text-[#181826]" />
               <h3 className="text-lg font-semibold mb-2">{action.title}</h3>
-              <p className="text-gray-400">{action.description}</p>
+              <p className="text-[#5E5E76]">{action.description}</p>
             </div>
           </Link>
         ))}

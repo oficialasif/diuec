@@ -101,22 +101,22 @@ export default function GalleryManagement() {
     <AdminRouteGuard>
       <div className="p-6">
         <div className="flex justify-between items-center mb-6">
-          <h1 className="text-2xl font-bold text-white">Gallery Management</h1>
+          <h1 className="text-2xl font-bold text-[#181826]">Gallery Management</h1>
           <div className="relative">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-[#5E5E76] w-4 h-4" />
             <Input
               type="text"
               placeholder="Search photos..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="pl-10 bg-black border-violet-500/20 text-white w-64"
+              className="pl-10 bg-[#F4F3F8] border-violet-500/20 text-[#181826] w-64"
             />
           </div>
         </div>
 
         {/* Add Photo Form */}
-        <div className="bg-black/50 rounded-lg border border-violet-500/20 p-6 mb-8">
-          <h2 className="text-lg font-semibold text-white mb-4">Add New Photo</h2>
+        <div className="bg-[#FAF9FD] rounded-lg border border-violet-500/20 p-6 mb-8">
+          <h2 className="text-lg font-semibold text-[#181826] mb-4">Add New Photo</h2>
           <form onSubmit={handleAddPhoto} className="space-y-4">
             <div>
               <Input
@@ -124,7 +124,7 @@ export default function GalleryManagement() {
                 placeholder="Photo URL"
                 value={newPhotoUrl}
                 onChange={(e) => setNewPhotoUrl(e.target.value)}
-                className="bg-black border-violet-500/20 text-white"
+                className="bg-[#F4F3F8] border-violet-500/20 text-[#181826]"
               />
             </div>
             <div>
@@ -132,7 +132,7 @@ export default function GalleryManagement() {
                 placeholder="Photo caption (optional)"
                 value={newPhotoCaption}
                 onChange={(e) => setNewPhotoCaption(e.target.value)}
-                className="bg-black border-violet-500/20 text-white"
+                className="bg-[#F4F3F8] border-violet-500/20 text-[#181826]"
                 rows={2}
               />
             </div>
@@ -152,7 +152,7 @@ export default function GalleryManagement() {
           {filteredPhotos.map((photo) => (
             <div
               key={photo.id}
-              className="bg-black/50 rounded-lg border border-violet-500/20 overflow-hidden group"
+              className="bg-[#FAF9FD] rounded-lg border border-violet-500/20 overflow-hidden group"
             >
               <div className="relative aspect-video">
                 <Image
@@ -162,7 +162,7 @@ export default function GalleryManagement() {
                   className="object-cover"
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                 />
-                <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+                <div className="absolute inset-0 bg-[#FAF9FD] opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
                   <Button
                     variant="ghost"
                     size="sm"
@@ -183,7 +183,7 @@ export default function GalleryManagement() {
         </div>
 
         {filteredPhotos.length === 0 && (
-          <div className="text-center py-12 text-gray-400">
+          <div className="text-center py-12 text-[#5E5E76]">
             No photos found
           </div>
         )}

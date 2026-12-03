@@ -113,15 +113,15 @@ export default function PostsManagement() {
     <AdminRouteGuard>
       <div className="p-6">
         <div className="flex justify-between items-center mb-6">
-          <h1 className="text-2xl font-bold text-white">Posts Management</h1>
+          <h1 className="text-2xl font-bold text-[#181826]">Posts Management</h1>
           <div className="relative">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-[#5E5E76] w-4 h-4" />
             <Input
               type="text"
               placeholder="Search posts..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="pl-10 bg-black border-violet-500/20 text-white w-64"
+              className="pl-10 bg-[#F4F3F8] border-violet-500/20 text-[#181826] w-64"
             />
           </div>
         </div>
@@ -130,7 +130,7 @@ export default function PostsManagement() {
           {filteredPosts.map((post) => (
             <div
               key={post.id}
-              className="bg-black/50 rounded-lg border border-violet-500/20 p-6"
+              className="bg-[#FAF9FD] rounded-lg border border-violet-500/20 p-6"
             >
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-3">
@@ -144,15 +144,15 @@ export default function PostsManagement() {
                     />
                   </div>
                   <div>
-                    <p className="font-medium text-white">{post.userName}</p>
-                    <p className="text-sm text-gray-400">{formatDate(post.createdAt)}</p>
+                    <p className="font-medium text-[#181826]">{post.userName}</p>
+                    <p className="text-sm text-[#5E5E76]">{formatDate(post.createdAt)}</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
                   <Button
                     variant="ghost"
                     size="sm"
-                    className="text-violet-400 hover:text-violet-500 hover:bg-violet-500/10"
+                    className="text-[#6D4AFF] hover:text-violet-500 hover:bg-violet-500/10"
                     onClick={() => {
                       setEditingPost(post)
                       setEditContent(post.content)
@@ -176,7 +176,7 @@ export default function PostsManagement() {
                   <Textarea
                     value={editContent}
                     onChange={(e) => setEditContent(e.target.value)}
-                    className="bg-black border-violet-500/20 text-white"
+                    className="bg-[#F4F3F8] border-violet-500/20 text-[#181826]"
                     rows={3}
                   />
                   <div className="flex gap-2">
@@ -211,7 +211,7 @@ export default function PostsManagement() {
                       />
                     </div>
                   )}
-                  <div className="flex items-center gap-4 text-gray-400">
+                  <div className="flex items-center gap-4 text-[#5E5E76]">
                     <div className="flex items-center gap-1">
                       <Heart className="w-4 h-4" />
                       <span>{post.likes.length}</span>
@@ -227,7 +227,7 @@ export default function PostsManagement() {
           ))}
 
           {filteredPosts.length === 0 && (
-            <div className="text-center py-12 text-gray-400">
+            <div className="text-center py-12 text-[#5E5E76]">
               No posts found
             </div>
           )}

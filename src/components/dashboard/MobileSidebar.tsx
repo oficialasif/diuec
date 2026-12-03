@@ -101,7 +101,7 @@ export function MobileSidebar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setIsOpen(false)}
-            className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 md:hidden"
+            className="fixed inset-0 bg-[#FAF9FD] backdrop-blur-sm z-50 md:hidden"
           />
         )}
       </AnimatePresence>
@@ -114,30 +114,30 @@ export function MobileSidebar() {
             animate={{ x: 0 }}
             exit={{ x: '-100%' }}
             transition={{ type: 'spring', damping: 20 }}
-            className="fixed left-0 top-0 bottom-0 w-[280px] bg-black border-r border-violet-500/20 z-50 md:hidden"
+            className="fixed left-0 top-0 bottom-0 w-[280px] bg-[#F4F3F8] border-r border-violet-500/20 z-50 md:hidden"
           >
             <div className="flex flex-col h-full">
               {/* Header */}
               <div className="p-4 border-b border-violet-500/20">
                 <div className="flex items-center justify-between mb-4">
-                  <h2 className="text-xl font-bold text-white">Menu</h2>
+                  <h2 className="text-xl font-bold text-[#181826]">Menu</h2>
                   <button
                     onClick={() => setIsOpen(false)}
                     className="p-2 hover:bg-violet-500/10 rounded-full transition-colors"
                   >
-                    <X className="w-6 h-6 text-violet-400" />
+                    <X className="w-6 h-6 text-[#6D4AFF]" />
                   </button>
                 </div>
                 {user && (
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-full bg-violet-600 flex items-center justify-center">
-                      <span className="text-lg font-semibold text-white">
+                      <span className="text-lg font-semibold text-[#181826]">
                         {userProfile?.displayName?.[0] || user?.email?.[0]}
                       </span>
                     </div>
                     <div>
-                      <p className="font-medium text-white">{userProfile?.displayName}</p>
-                      <p className="text-sm text-violet-400">{user?.email}</p>
+                      <p className="font-medium text-[#181826]">{userProfile?.displayName}</p>
+                      <p className="text-sm text-[#6D4AFF]">{user?.email}</p>
                     </div>
                   </div>
                 )}
@@ -157,7 +157,7 @@ export function MobileSidebar() {
                           'flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors',
                           isActive
                             ? 'bg-violet-600 text-white'
-                            : 'text-violet-400 hover:bg-violet-500/10 hover:text-white'
+                            : 'text-[#6D4AFF] hover:bg-violet-500/10 hover:text-white'
                         )}
                       >
                         <Icon className="w-5 h-5" />

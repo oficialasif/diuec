@@ -73,7 +73,7 @@ export function ResultSubmissionModal({ isOpen, onClose, match, onSuccess }: Res
 
     return (
         <Dialog open={isOpen} onOpenChange={onClose}>
-            <DialogContent className="bg-zinc-900 border-zinc-800 text-white sm:max-w-md max-h-[90vh] overflow-y-auto">
+            <DialogContent className="clay-card border-[#181826]/10 text-[#181826] sm:max-w-md max-h-[90vh] overflow-y-auto">
                 <DialogHeader>
                     <DialogTitle>{match.type === 'BATTLE_ROYALE' ? 'Submit Squad Result' : 'Submit Match Result'}</DialogTitle>
                 </DialogHeader>
@@ -82,20 +82,20 @@ export function ResultSubmissionModal({ isOpen, onClose, match, onSuccess }: Res
                     {/* Header: BR vs 1v1 */}
                     {match.type === 'BATTLE_ROYALE' ? (
                         <div className="bg-purple-900/20 border border-purple-500/20 p-4 rounded-lg text-center">
-                            <h3 className="text-lg font-bold text-white">Group {match.group} Match</h3>
-                            <p className="text-gray-400 text-sm">Please submit your team's Placement & Kills accurately.</p>
+                            <h3 className="text-lg font-bold text-[#181826]">Group {match.group} Match</h3>
+                            <p className="text-[#5E5E76] text-sm">Please submit your team's Placement & Kills accurately.</p>
                         </div>
                     ) : (
                         <div className="flex items-center justify-between px-4">
                             <div className="flex flex-col items-center gap-2 w-24">
-                                <div className="w-12 h-12 rounded-full bg-zinc-800 relative overflow-hidden">
+                                <div className="w-12 h-12 rounded-full bg-[#ECEAF4] relative overflow-hidden">
                                     <Image src={getValidImageUrl(match.teamA?.logo, 'avatar')} alt={match.teamA?.name || 'TBD'} fill className="object-cover" />
                                 </div>
                                 <span className="text-xs font-bold text-center line-clamp-2">{match.teamA?.name || 'TBD'}</span>
                             </div>
-                            <div className="text-xl font-bold text-gray-500">VS</div>
+                            <div className="text-xl font-bold text-[#8C8CA1]">VS</div>
                             <div className="flex flex-col items-center gap-2 w-24">
-                                <div className="w-12 h-12 rounded-full bg-zinc-800 relative overflow-hidden">
+                                <div className="w-12 h-12 rounded-full bg-[#ECEAF4] relative overflow-hidden">
                                     <Image src={getValidImageUrl(match.teamB?.logo, 'avatar')} alt={match.teamB?.name || 'TBD'} fill className="object-cover" />
                                 </div>
                                 <span className="text-xs font-bold text-center line-clamp-2">{match.teamB?.name || 'TBD'}</span>
@@ -107,44 +107,44 @@ export function ResultSubmissionModal({ isOpen, onClose, match, onSuccess }: Res
                     {match.type === 'BATTLE_ROYALE' ? (
                         <div className="grid grid-cols-2 gap-8 items-center">
                             <div className="space-y-2">
-                                <Label className="text-xs text-gray-400">Your Rank (#)</Label>
+                                <Label className="text-xs text-[#5E5E76]">Your Rank (#)</Label>
                                 <Input
                                     type="number"
                                     placeholder="#"
                                     value={rank}
                                     onChange={(e) => setRank(e.target.value)}
-                                    className="bg-zinc-950 border-zinc-800 text-center text-lg font-bold text-violet-400"
+                                    className="bg-[#F4F3F8] border-[#181826]/10 text-center text-lg font-bold text-[#6D4AFF]"
                                 />
                             </div>
                             <div className="space-y-2">
-                                <Label className="text-xs text-gray-400">Total Kills</Label>
+                                <Label className="text-xs text-[#5E5E76]">Total Kills</Label>
                                 <Input
                                     type="number"
                                     placeholder="0"
                                     value={kills}
                                     onChange={(e) => setKills(e.target.value)}
-                                    className="bg-zinc-950 border-zinc-800 text-center text-lg font-bold text-red-400"
+                                    className="bg-[#F4F3F8] border-[#181826]/10 text-center text-lg font-bold text-red-400"
                                 />
                             </div>
                         </div>
                     ) : (
                         <div className="grid grid-cols-2 gap-8 items-center">
                             <div className="space-y-2">
-                                <Label className="text-xs text-gray-400">Score Team A</Label>
+                                <Label className="text-xs text-[#5E5E76]">Score Team A</Label>
                                 <Input
                                     type="number"
                                     value={scoreA}
                                     onChange={(e) => setScoreA(e.target.value)}
-                                    className="bg-zinc-950 border-zinc-800 text-center text-lg font-bold"
+                                    className="bg-[#F4F3F8] border-[#181826]/10 text-center text-lg font-bold"
                                 />
                             </div>
                             <div className="space-y-2">
-                                <Label className="text-xs text-gray-400">Score Team B</Label>
+                                <Label className="text-xs text-[#5E5E76]">Score Team B</Label>
                                 <Input
                                     type="number"
                                     value={scoreB}
                                     onChange={(e) => setScoreB(e.target.value)}
-                                    className="bg-zinc-950 border-zinc-800 text-center text-lg font-bold"
+                                    className="bg-[#F4F3F8] border-[#181826]/10 text-center text-lg font-bold"
                                 />
                             </div>
                         </div>
@@ -164,15 +164,15 @@ export function ResultSubmissionModal({ isOpen, onClose, match, onSuccess }: Res
                     <div className="space-y-2">
                         <Label>Video/Drive Link (Optional)</Label>
                         <div className="relative">
-                            <Video className="absolute left-3 top-3 w-4 h-4 text-gray-500" />
+                            <Video className="absolute left-3 top-3 w-4 h-4 text-[#8C8CA1]" />
                             <Input
                                 placeholder="https://drive.google.com/..."
                                 value={videoUrl}
                                 onChange={(e) => setVideoUrl(e.target.value)}
-                                className="bg-zinc-950 border-zinc-800 pl-9"
+                                className="bg-[#F4F3F8] border-[#181826]/10 pl-9"
                             />
                         </div>
-                        <p className="text-xs text-gray-500">
+                        <p className="text-xs text-[#8C8CA1]">
                             Link to match recording or Google Drive folder.
                         </p>
                     </div>

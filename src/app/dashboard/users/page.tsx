@@ -114,22 +114,22 @@ export default function UserManagement() {
     <AdminRouteGuard>
       <div className="p-6">
         <div className="flex justify-between items-center mb-6">
-          <h1 className="text-2xl font-bold text-white">User Management</h1>
+          <h1 className="text-2xl font-bold text-[#181826]">User Management</h1>
           <div className="flex gap-4">
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-[#5E5E76] w-4 h-4" />
               <Input
                 type="text"
                 placeholder="Search users..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="pl-10 bg-black border-violet-500/20 text-white w-64"
+                className="pl-10 bg-[#F4F3F8] border-violet-500/20 text-[#181826] w-64"
               />
             </div>
             <select
               value={selectedRole}
               onChange={(e) => setSelectedRole(e.target.value)}
-              className="bg-black border-violet-500/20 text-white rounded-md px-3"
+              className="bg-[#F4F3F8] border-violet-500/20 text-[#181826] rounded-md px-3"
             >
               <option value="all">All Roles</option>
               <option value="user">Users</option>
@@ -138,28 +138,28 @@ export default function UserManagement() {
           </div>
         </div>
 
-        <div className="bg-black/50 rounded-lg border border-violet-500/20">
+        <div className="bg-[#FAF9FD] rounded-lg border border-violet-500/20">
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="text-violet-400">User</TableHead>
-                <TableHead className="text-violet-400">Email</TableHead>
-                <TableHead className="text-violet-400">Role</TableHead>
-                <TableHead className="text-violet-400">Status</TableHead>
-                <TableHead className="text-violet-400">Actions</TableHead>
+                <TableHead className="text-[#6D4AFF]">User</TableHead>
+                <TableHead className="text-[#6D4AFF]">Email</TableHead>
+                <TableHead className="text-[#6D4AFF]">Role</TableHead>
+                <TableHead className="text-[#6D4AFF]">Status</TableHead>
+                <TableHead className="text-[#6D4AFF]">Actions</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {filteredUsers.map((user) => (
                 <TableRow key={user.id}>
-                  <TableCell className="font-medium text-white">
+                  <TableCell className="font-medium text-[#181826]">
                     {user.displayName}
                   </TableCell>
-                  <TableCell className="text-gray-400">{user.email}</TableCell>
+                  <TableCell className="text-[#5E5E76]">{user.email}</TableCell>
                   <TableCell>
                     <span className={`px-2 py-1 rounded-full text-xs ${
                       user.role === 'admin' ? 'bg-violet-500' : 'bg-gray-500'
-                    } text-white`}>
+                    } text-[#181826]`}>
                       {user.role}
                     </span>
                   </TableCell>
@@ -167,7 +167,7 @@ export default function UserManagement() {
                     <select
                       value={user.status}
                       onChange={(e) => handleUpdateUserStatus(user.id, e.target.value as 'active' | 'suspended')}
-                      className="bg-black border-violet-500/20 text-white rounded-md px-2 py-1"
+                      className="bg-[#F4F3F8] border-violet-500/20 text-[#181826] rounded-md px-2 py-1"
                     >
                       <option value="active">Active</option>
                       <option value="suspended">Suspended</option>
@@ -208,7 +208,7 @@ export default function UserManagement() {
           </Table>
 
           {filteredUsers.length === 0 && (
-            <div className="text-center py-12 text-gray-400">
+            <div className="text-center py-12 text-[#5E5E76]">
               No users found
             </div>
           )}

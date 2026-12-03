@@ -1,31 +1,40 @@
-import { auth } from './firebase'
+import { auth, db } from './firebase'
 import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
   signOut as firebaseSignOut,
   onAuthStateChanged,
+  sendEmailVerification,
   type User,
 } from 'firebase/auth'
 import { doc, setDoc, serverTimestamp } from 'firebase/firestore'
-import { db } from './firebase'
-
-const ADMIN_EMAIL = 'admin@diuec.com'
+import { validatePasswordStrength } from './security/validation'
 
 export type AuthUser = User
 
 export async function signUp(email: string, password: string) {
   try {
+    const passwordCheck = validatePasswordStrength(password)
+    if (!passwordCheck.valid) {
+      return { user: null, error: passwordCheck.errors[0] }
+    }
+
     const userCredential = await createUserWithEmailAndPassword(auth, email, password)
     const user = userCredential.user
 
-    // Create user profile in Firestore
+    // Send email verification
+    await sendEmailVerification(user).catch(() => {
+      // Non-fatal if verification email fails to send immediately
+    })
+
+    // Create user profile in Firestore (strictly 'user' role)
     await setDoc(doc(db, 'users', user.uid), {
       uid: user.uid,
       email: user.email,
-      displayName: user.email?.split('@')[0],
+      displayName: user.email?.split('@')[0] || 'Player',
       photoURL: `https://api.dicebear.com/7.x/avataaars/svg?seed=${user.uid}`,
       bio: '',
-      role: 'user', // Default role is user
+      role: 'user',
       level: 1,
       followers: [],
       following: [],
@@ -35,8 +44,9 @@ export async function signUp(email: string, password: string) {
     })
 
     return { user, error: null }
-  } catch (error: any) {
-    return { user: null, error: error.message }
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : 'Registration failed'
+    return { user: null, error: message }
   }
 }
 
@@ -45,39 +55,34 @@ export async function signIn(email: string, password: string) {
     const userCredential = await signInWithEmailAndPassword(auth, email, password)
     const user = userCredential.user
 
-    // If it's the admin email, update the user's role in Firestore
-    if (email === ADMIN_EMAIL) {
-      await setDoc(doc(db, 'users', user.uid), {
-        uid: user.uid,
-        email: user.email,
-        displayName: 'Admin',
-        photoURL: `https://api.dicebear.com/7.x/avataaars/svg?seed=${user.uid}`,
-        bio: 'System Administrator',
-        role: 'admin',
-        level: 99,
-        followers: [],
-        following: [],
-        achievements: [],
-        createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp(),
-      }, { merge: true })
-    }
+    // Establish HttpOnly server session cookie
+    const idToken = await user.getIdToken()
+    await fetch('/api/auth', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${idToken}`,
+      },
+      body: JSON.stringify({}),
+    }).catch(() => {})
 
     return { user, error: null }
-  } catch (error: any) {
-    return { user: null, error: error.message }
+  } catch {
+    return { user: null, error: 'Invalid email or password' }
   }
 }
 
 export async function signOut() {
   try {
+    await fetch('/api/auth', { method: 'DELETE' }).catch(() => {})
     await firebaseSignOut(auth)
     return { error: null }
-  } catch (error: any) {
-    return { error: error.message }
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : 'Sign out failed'
+    return { error: message }
   }
 }
 
 export function onAuthStateChange(callback: (user: AuthUser | null) => void) {
   return onAuthStateChanged(auth, callback)
-} 
+}

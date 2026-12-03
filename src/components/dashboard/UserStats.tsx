@@ -107,25 +107,25 @@ export function UserStats() {
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
       {isAdmin && (
         <div className="bg-violet-950/50 rounded-lg p-6">
-          <Users className="w-8 h-8 text-violet-400 mb-4" />
-          <h3 className="text-2xl font-bold text-white">{stats.totalUsers}</h3>
-          <p className="text-violet-400">Total Users</p>
+          <Users className="w-8 h-8 text-[#6D4AFF] mb-4" />
+          <h3 className="text-2xl font-bold text-[#181826]">{stats.totalUsers}</h3>
+          <p className="text-[#6D4AFF]">Total Users</p>
         </div>
       )}
       <div className="bg-violet-950/50 rounded-lg p-6">
-        <FileText className="w-8 h-8 text-violet-400 mb-4" />
-        <h3 className="text-2xl font-bold text-white">{stats.totalPosts}</h3>
-        <p className="text-violet-400">{isAdmin ? 'Total Posts' : 'Your Posts'}</p>
+        <FileText className="w-8 h-8 text-[#6D4AFF] mb-4" />
+        <h3 className="text-2xl font-bold text-[#181826]">{stats.totalPosts}</h3>
+        <p className="text-[#6D4AFF]">{isAdmin ? 'Total Posts' : 'Your Posts'}</p>
       </div>
       <div className="bg-violet-950/50 rounded-lg p-6">
-        <ImageIcon className="w-8 h-8 text-violet-400 mb-4" />
-        <h3 className="text-2xl font-bold text-white">{stats.totalPhotos}</h3>
-        <p className="text-violet-400">{isAdmin ? 'Gallery Photos' : 'Your Photos'}</p>
+        <ImageIcon className="w-8 h-8 text-[#6D4AFF] mb-4" />
+        <h3 className="text-2xl font-bold text-[#181826]">{stats.totalPhotos}</h3>
+        <p className="text-[#6D4AFF]">{isAdmin ? 'Gallery Photos' : 'Your Photos'}</p>
       </div>
       <div className="bg-violet-950/50 rounded-lg p-6">
-        <Trophy className="w-8 h-8 text-violet-400 mb-4" />
-        <h3 className="text-2xl font-bold text-white">{stats.totalTournaments}</h3>
-        <p className="text-violet-400">
+        <Trophy className="w-8 h-8 text-[#6D4AFF] mb-4" />
+        <h3 className="text-2xl font-bold text-[#181826]">{stats.totalTournaments}</h3>
+        <p className="text-[#6D4AFF]">
           {isAdmin ? 'Total Tournaments' : 'Tournaments Joined'}
         </p>
       </div>

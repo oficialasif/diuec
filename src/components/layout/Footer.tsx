@@ -8,154 +8,135 @@ import Image from 'next/image'
 export default function Footer() {
   const pathname = usePathname()
 
-  // Hide footer on chat, community, admin, and auth routes
   if (pathname === '/chat' || pathname === '/community' || pathname?.startsWith('/diuec') || pathname?.startsWith('/auth')) {
     return null
   }
 
   return (
-    <footer className="bg-black text-white border-t border-violet-500/20">
-      <div className="max-w-7xl mx-auto py-8 md:py-12 px-4 sm:px-6 lg:px-8">
+    <footer className="bg-[#FAF9FD] text-[#181826] border-t border-[#181826]/8 mt-16">
+      <div className="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12">
-          {/* Brand */}
           <div className="space-y-4">
-            <h3 className="text-2xl font-bold bg-gradient-to-r from-violet-500 to-violet-300 bg-clip-text text-transparent">
-              DIU EC
+            <h3 className="font-display text-xl font-semibold tracking-tight text-[#181826]">
+              DIU Esports Community
             </h3>
-            <p className="text-gray-300 text-sm md:text-base">
-              The ultimate gaming community at Daffodil International University
+            <p className="text-[#5E5E76] text-sm leading-relaxed">
+              The official gaming and tournament platform at Daffodil International University.
             </p>
-            <div className="flex gap-4 pt-2">
-              <div className="relative w-16 h-16 bg-white/5 rounded-lg p-1">
+            <div className="flex gap-3 pt-1">
+              <div className="relative w-14 h-14 clay-card-subtle p-1.5">
                 <Image
                   src="/images/footer_diu_ec_logo.png"
                   alt="DIU EC Logo"
                   fill
-                  className="object-contain"
-                  sizes="(max-width: 768px) 64px, 64px"
+                  className="object-contain p-1"
+                  sizes="56px"
                 />
               </div>
-              <div className="relative w-16 h-16 bg-white/5 rounded-lg p-1">
+              <div className="relative w-14 h-14 clay-card-subtle p-1.5">
                 <Image
                   src="/images/footer_diu_logo.png"
                   alt="DIU Logo"
                   fill
-                  className="object-contain"
-                  sizes="(max-width: 768px) 64px, 64px"
+                  className="object-contain p-1"
+                  sizes="56px"
                 />
               </div>
             </div>
           </div>
 
-          {/* Quick Links */}
-          <div className="space-y-4">
-            <h4 className="text-lg font-semibold">Quick Links</h4>
+          <div className="space-y-3">
+            <h4 className="text-sm font-semibold text-[#181826]">Platform</h4>
             <ul className="space-y-2">
-              <li>
-                <Link href="/" className="text-gray-300 hover:text-white transition-colors text-sm md:text-base">
-                  Home
-                </Link>
-              </li>
-              <li>
-                <Link href="/tournaments" className="text-gray-300 hover:text-white transition-colors text-sm md:text-base">
-                  Tournaments
-                </Link>
-              </li>
-              <li>
-                <Link href="/teams" className="text-gray-300 hover:text-white transition-colors text-sm md:text-base">
-                  Teams
-                </Link>
-              </li>
-              <li>
-                <Link href="/leaderboard" className="text-gray-300 hover:text-white transition-colors text-sm md:text-base">
-                  Leaderboard
-                </Link>
-              </li>
-              <li>
-                <Link href="/about" className="text-gray-300 hover:text-white transition-colors text-sm md:text-base">
-                  About
-                </Link>
-              </li>
-              <li>
-                <Link href="/dashboard" className="text-gray-300 hover:text-white transition-colors text-sm md:text-base">
-                  Dashboard
-                </Link>
-              </li>
-              <li>
-                <Link href="/chat" className="text-gray-300 hover:text-white transition-colors text-sm md:text-base">
-                  Chat
-                </Link>
-              </li>
+              {[
+                { href: '/', label: 'Home' },
+                { href: '/tournaments', label: 'Tournaments' },
+                { href: '/teams', label: 'Teams' },
+                { href: '/leaderboard', label: 'Leaderboard' },
+                { href: '/about', label: 'About' },
+                { href: '/dashboard', label: 'Dashboard' },
+                { href: '/chat', label: 'Chat' },
+              ].map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="text-[#5E5E76] hover:text-[#6D4AFF] transition-colors text-sm"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Games */}
-          <div className="space-y-4">
-            <h4 className="text-lg font-semibold">Games</h4>
+          <div className="space-y-3">
+            <h4 className="text-sm font-semibold text-[#181826]">Games</h4>
             <ul className="space-y-2">
-              <li>
-                <Link href="/games/pubg" className="text-gray-300 hover:text-white transition-colors text-sm md:text-base">
-                  PUBG
-                </Link>
-              </li>
-              <li>
-                <Link href="/games/free-fire" className="text-gray-300 hover:text-white transition-colors text-sm md:text-base">
-                  Free Fire
-                </Link>
-              </li>
-              <li>
-                <Link href="/games/efootball" className="text-gray-300 hover:text-white transition-colors text-sm md:text-base">
-                  eFootball
-                </Link>
-              </li>
+              {[
+                { href: '/games/pubg', label: 'PUBG Mobile' },
+                { href: '/games/free-fire', label: 'Free Fire' },
+                { href: '/games/efootball', label: 'eFootball' },
+                { href: '/games/clash-royale', label: 'Clash Royale' },
+                { href: '/games/mlbb', label: 'MLBB' },
+                { href: '/games/8-ball-pool', label: '8 Ball Pool' },
+                { href: '/games/coc', label: 'Clash of Clans' },
+              ].map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="text-[#5E5E76] hover:text-[#6D4AFF] transition-colors text-sm"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Contact */}
-          <div className="space-y-4">
-            <h4 className="text-lg font-semibold">Connect With Us</h4>
-            <div className="space-y-3">
+          <div className="space-y-3">
+            <h4 className="text-sm font-semibold text-[#181826]">Connect</h4>
+            <div className="space-y-2.5">
               <a
                 href="https://www.facebook.com/diuec"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center space-x-2 text-gray-300 hover:text-white transition-colors group text-sm md:text-base"
+                className="flex items-center gap-2.5 text-[#5E5E76] hover:text-[#181826] transition-colors text-sm"
               >
-                <Facebook className="w-5 h-5 text-blue-500 group-hover:text-blue-400 flex-shrink-0" />
+                <Facebook className="w-4 h-4 text-[#6D4AFF] shrink-0" strokeWidth={1.75} />
                 <span>DIU Esports Community</span>
               </a>
               <a
                 href="https://discord.gg/diuec"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center space-x-2 text-gray-300 hover:text-white transition-colors group text-sm md:text-base"
+                className="flex items-center gap-2.5 text-[#5E5E76] hover:text-[#181826] transition-colors text-sm"
               >
-                <MessageCircle className="w-5 h-5 text-indigo-500 group-hover:text-indigo-400 flex-shrink-0" />
+                <MessageCircle className="w-4 h-4 text-[#6D4AFF] shrink-0" strokeWidth={1.75} />
                 <span>Discord Server</span>
               </a>
               <a
-                href="mailto:contact@diuec.com"
-                className="flex items-center space-x-2 text-gray-300 hover:text-white transition-colors group text-sm md:text-base"
+                href="mailto:diuesportscommunity@gmail.com"
+                className="flex items-center gap-2.5 text-[#5E5E76] hover:text-[#181826] transition-colors text-sm"
               >
-                <Mail className="w-5 h-5 text-violet-500 group-hover:text-violet-400 flex-shrink-0" />
-                <span>contact@diuec.com</span>
+                <Mail className="w-4 h-4 text-[#6D4AFF] shrink-0" strokeWidth={1.75} />
+                <span>diuesportscommunity@gmail.com</span>
               </a>
             </div>
           </div>
         </div>
 
-        <div className="mt-8 pt-8 border-t border-violet-500/20 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-gray-300 text-sm">
+        <div className="mt-10 pt-6 border-t border-[#181826]/8 flex flex-col sm:flex-row justify-between items-center gap-4">
+          <p className="text-[#8C8CA1] text-xs">
             © {new Date().getFullYear()} DIU Esports Community. All rights reserved.
           </p>
           <a
             href="https://github.com/oficialasif"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors"
+            className="flex items-center gap-2 text-xs text-[#5E5E76] hover:text-[#181826] transition-colors"
           >
             <span>Developed by</span>
-            <Github className="w-4 h-4" />
+            <Github className="w-3.5 h-3.5" />
             <span className="font-medium">oficialasif</span>
           </a>
         </div>

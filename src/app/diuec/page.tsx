@@ -16,33 +16,31 @@ export default function DiuecAdminPortal() {
   const [googleLoading, setGoogleLoading] = useState(false)
   const router = useRouter()
 
+  const PRIMARY_ADMIN_EMAIL = 'asifmahmud053@gmail.com'
+
   const checkAdminRole = async (userId: string) => {
     try {
-      const userDoc = await getDoc(doc(db, 'users', userId))
+      const currentUser = auth.currentUser
+      if (currentUser && currentUser.uid === userId) {
+        if (currentUser.email === PRIMARY_ADMIN_EMAIL && currentUser.emailVerified) {
+          return true
+        }
+        const tokenResult = await currentUser.getIdTokenResult()
+        if (tokenResult.claims?.admin === true || tokenResult.claims?.role === 'admin') {
+          return true
+        }
+      }
 
+      const userDoc = await getDoc(doc(db, 'users', userId))
       if (!userDoc.exists()) {
-        console.error('❌ User document does not exist for UID:', userId)
         toast.error('User profile not found. Please contact support.')
         return false
       }
 
       const userData = userDoc.data()
-      console.log('📋 Full user data:', JSON.stringify(userData, null, 2))
-      console.log('🔑 Role field value:', userData?.role)
-      console.log('🔍 Role type:', typeof userData?.role)
-
-      // Check role (case-insensitive)
       const userRole = userData?.role?.toString().toLowerCase()
-
-      if (userRole !== 'admin') {
-        console.error('❌ Access denied - User role:', userData?.role, '(expected: admin)')
-        return false
-      }
-
-      console.log('✅ Admin role verified for:', userId)
-      return true
-    } catch (error) {
-      console.error('❌ Error checking admin role:', error)
+      return userRole === 'admin'
+    } catch {
       toast.error('Error verifying admin privileges. Please try again.')
       return false
     }
@@ -65,11 +63,20 @@ export default function DiuecAdminPortal() {
         return
       }
 
+      const idToken = await user.getIdToken()
+      await fetch('/api/auth', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${idToken}`,
+        },
+        body: JSON.stringify({}),
+      }).catch(() => {})
+
       toast.success('Welcome back, Admin')
       router.push('/diuec/dashboard')
-    } catch (error: any) {
-      console.error('Login error:', error)
-      toast.error(error.message || 'Failed to login')
+    } catch {
+      toast.error('Invalid email or password')
       setLoading(false)
     }
   }
@@ -82,50 +89,7 @@ export default function DiuecAdminPortal() {
       const userCredential = await signInWithPopup(auth, provider)
       const user = userCredential.user
 
-      console.log('Google user UID:', user.uid)
-      console.log('Google user email:', user.email)
-
-      // First check if this UID has admin role
-      let isAdmin = await checkAdminRole(user.uid)
-
-      // If not admin by UID, check by email (for existing email/password admins)
-      if (!isAdmin && user.email) {
-        console.log('Checking admin by email:', user.email)
-
-        // Query Firestore to find user by email
-        const { collection, query, where, getDocs } = await import('firebase/firestore')
-        const usersRef = collection(db, 'users')
-        const q = query(usersRef, where('email', '==', user.email))
-        const snapshot = await getDocs(q)
-
-        console.log('Email query results:', snapshot.size, 'documents found')
-
-        if (!snapshot.empty) {
-          const userData = snapshot.docs[0].data()
-          console.log('Found user by email:', userData)
-
-          if (userData.role === 'admin') {
-            console.log('Creating admin profile for Google UID')
-            // Update the current user's UID with admin role
-            const { doc, setDoc } = await import('firebase/firestore')
-            await setDoc(doc(db, 'users', user.uid), {
-              uid: user.uid,
-              email: user.email,
-              displayName: user.displayName || userData.displayName,
-              photoURL: user.photoURL || userData.photoURL,
-              role: 'admin',
-              bio: userData.bio || '',
-              phoneNumber: userData.phoneNumber || '',
-              createdAt: userData.createdAt || new Date(),
-              updatedAt: new Date()
-            })
-            isAdmin = true
-            console.log('Admin role created for Google UID')
-          }
-        } else {
-          console.log('No user found with email:', user.email)
-        }
-      }
+      const isAdmin = await checkAdminRole(user.uid)
 
       if (!isAdmin) {
         await signOut(auth)
@@ -134,56 +98,76 @@ export default function DiuecAdminPortal() {
         return
       }
 
+      // Ensure verified primary admin has a profile document in Firestore
+      if (user.email === PRIMARY_ADMIN_EMAIL && user.emailVerified) {
+        const { setDoc, serverTimestamp } = await import('firebase/firestore')
+        await setDoc(
+          doc(db, 'users', user.uid),
+          {
+            uid: user.uid,
+            email: user.email,
+            displayName: user.displayName || 'Admin',
+            photoURL: user.photoURL || '',
+            role: 'admin',
+            updatedAt: serverTimestamp(),
+          },
+          { merge: true }
+        ).catch(() => {})
+      }
+
+      const idToken = await user.getIdToken()
+      await fetch('/api/auth', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${idToken}`,
+        },
+        body: JSON.stringify({}),
+      }).catch(() => {})
+
       toast.success('Admin access granted via Google')
       router.push('/diuec/dashboard')
     } catch (error: any) {
-      console.error('Google login error:', error)
       if (error.code === 'auth/popup-closed-by-user') {
         toast.error('Login cancelled')
       } else {
-        toast.error(error.message || 'Failed to login with Google')
+        toast.error('Failed to login with Google')
       }
       setGoogleLoading(false)
     }
   }
 
   return (
-    <div className="min-h-screen bg-black text-white flex flex-col items-center justify-center p-4 relative overflow-hidden">
-      {/* Background Effects */}
-      <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-violet-600/10 rounded-full blur-[100px]"></div>
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-blue-600/10 rounded-full blur-[100px]"></div>
-      </div>
-
-      <div className="w-full max-w-md space-y-8 relative z-10">
+    <div className="min-h-screen bg-[#F4F3F8] text-[#181826] flex flex-col items-center justify-center p-4">
+      <div className="w-full max-w-md space-y-6">
         <div className="text-center">
-          <div className="mx-auto h-20 w-20 bg-zinc-900 border border-zinc-800 rounded-2xl flex items-center justify-center mb-6 shadow-2xl shadow-violet-500/10">
-            <KeyRound className="h-10 w-10 text-violet-500" />
+          <div className="mx-auto h-16 w-16 clay-card flex items-center justify-center mb-5">
+            <KeyRound className="h-7 w-7 text-[#6D4AFF]" strokeWidth={1.75} />
           </div>
-          <h2 className="text-3xl font-bold tracking-tight text-white mb-2">
+          <h2 className="text-2xl font-semibold tracking-tight text-[#181826]">
             DIUEC Portal
           </h2>
-          <p className="text-sm text-gray-500 font-mono">
-            Authorized Personnel Only
+          <p className="text-sm text-[#5E5E76] mt-1">
+            Authorized administrators only
           </p>
         </div>
 
-        <div className="bg-zinc-900/50 border border-zinc-800 rounded-2xl p-8 shadow-2xl backdrop-blur-md">
-          <form className="space-y-6" onSubmit={handleLogin}>
+        <div className="clay-card p-7">
+          <form className="space-y-5" onSubmit={handleLogin}>
             <div>
-              <label htmlFor="email" className="block text-xs font-medium text-gray-400 uppercase tracking-wider mb-2">
-                Admin ID
+              <label htmlFor="email" className="block text-sm font-medium text-[#2D2D42] mb-1.5">
+                Admin email
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                  <Shield className="h-5 w-5 text-zinc-500" />
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+                  <Shield className="h-4 w-4 text-[#8C8CA1]" />
                 </div>
                 <input
                   id="email"
                   name="email"
                   type="email"
                   required
-                  className="block w-full pl-10 rounded-lg bg-black/50 border border-zinc-700 text-white placeholder-zinc-600 focus:border-violet-500 focus:ring-1 focus:ring-violet-500 text-sm p-3 transition-colors"
+                  className="clay-input block w-full pl-10 pr-3.5 py-2.5 text-sm"
                   placeholder="admin@diuec.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
@@ -192,19 +176,19 @@ export default function DiuecAdminPortal() {
             </div>
 
             <div>
-              <label htmlFor="password" className="block text-xs font-medium text-gray-400 uppercase tracking-wider mb-2">
-                Secure Key
+              <label htmlFor="password" className="block text-sm font-medium text-[#2D2D42] mb-1.5">
+                Password
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                  <Lock className="h-5 w-5 text-zinc-500" />
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+                  <Lock className="h-4 w-4 text-[#8C8CA1]" />
                 </div>
                 <input
                   id="password"
                   name="password"
                   type="password"
                   required
-                  className="block w-full pl-10 rounded-lg bg-black/50 border border-zinc-700 text-white placeholder-zinc-600 focus:border-violet-500 focus:ring-1 focus:ring-violet-500 text-sm p-3 transition-colors"
+                  className="clay-input block w-full pl-10 pr-3.5 py-2.5 text-sm"
                   placeholder="••••••••"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -215,7 +199,7 @@ export default function DiuecAdminPortal() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-lg shadow-violet-900/20 text-sm font-bold text-white bg-violet-600 hover:bg-violet-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-violet-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all transform hover:scale-[1.02]"
+              className="clay-btn-primary w-full flex justify-center items-center py-2.5 px-4 text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {loading ? (
                 <>
@@ -231,10 +215,10 @@ export default function DiuecAdminPortal() {
           {/* Divider */}
           <div className="relative my-6">
             <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-zinc-700"></div>
+              <div className="w-full border-t border-[#181826]/10"></div>
             </div>
             <div className="relative flex justify-center text-xs">
-              <span className="px-2 bg-zinc-900/50 text-gray-500">Or continue with</span>
+              <span className="px-2.5 bg-white text-[#8C8CA1]">Or continue with</span>
             </div>
           </div>
 
@@ -243,7 +227,7 @@ export default function DiuecAdminPortal() {
             type="button"
             onClick={handleGoogleLogin}
             disabled={googleLoading}
-            className="w-full flex items-center justify-center gap-3 py-3 px-4 border border-zinc-700 rounded-lg shadow-sm text-sm font-medium text-white bg-black/50 hover:bg-zinc-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-violet-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+            className="clay-btn-secondary w-full flex items-center justify-center gap-3 py-2.5 px-4 text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {googleLoading ? (
               <>

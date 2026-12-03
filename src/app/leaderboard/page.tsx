@@ -326,85 +326,89 @@ export default function LeaderboardPage() {
 
     if (loading) {
         return (
-            <div className="min-h-screen bg-black flex items-center justify-center">
+            <div className="min-h-screen bg-[#F4F3F8] flex items-center justify-center">
                 <div className="w-12 h-12 border-t-2 border-violet-500 rounded-full animate-spin"></div>
             </div>
         )
     }
 
     return (
-        <div className="min-h-screen bg-black text-white pt-24 pb-12">
-            <div className="container mx-auto px-4">
+        <div className="min-h-[calc(100vh-4rem)] bg-[#F4F3F8] text-[#181826] pt-8 pb-12">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
 
-                {/* Header */}
-                <div className="text-center mb-12">
-                    <h1 className="text-4xl md:text-6xl font-bold bg-gradient-to-r from-violet-500 to-violet-200 bg-clip-text text-transparent mb-4">
-                        GLOBAL LEADERBOARD
-                    </h1>
-                    <p className="text-gray-400 text-lg">Top performers across all games and formats</p>
+                {/* Compact Unslopped Header + Controls */}
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                    <div>
+                        <h1 className="font-display text-2xl sm:text-3xl font-semibold text-[#181826] tracking-tight">
+                            Leaderboard
+                        </h1>
+                        <p className="text-[#5E5E76] text-sm mt-1">
+                            Top performers across all games and formats
+                        </p>
+                    </div>
+
+                    {/* Format Sub-tabs */}
+                    {currentConfig.formats.length > 0 && (
+                        <div className="clay-inset p-1.5 rounded-[14px] flex items-center gap-1 self-start md:self-auto">
+                            {currentConfig.formats.map((format) => (
+                                <button
+                                    key={format}
+                                    onClick={() => setSelectedFormat(format)}
+                                    className={`px-4 py-1.5 rounded-[10px] text-xs font-semibold transition-colors ${selectedFormat === format
+                                        ? 'bg-white text-[#5433E8] shadow-sm'
+                                        : 'text-[#5E5E76] hover:text-[#181826]'
+                                        }`}
+                                >
+                                    {format}
+                                </button>
+                            ))}
+                        </div>
+                    )}
                 </div>
 
                 {/* Game Tabs */}
-                <div className="flex flex-wrap justify-center gap-4 mb-8">
+                <div className="flex flex-wrap items-center gap-2.5">
                     {games.map((game) => (
                         <button
                             key={game.id}
                             onClick={() => setSelectedGame(game)}
-                            className={`px-6 py-3 rounded-xl font-bold transition-all duration-300 flex items-center gap-2 ${selectedGame?.id === game.id
-                                ? 'bg-violet-600 text-white shadow-[0_0_20px_rgba(124,58,237,0.5)] scale-105'
-                                : 'bg-zinc-900 text-gray-400 hover:bg-zinc-800 hover:text-white'
+                            className={`px-4 py-2 rounded-[12px] text-sm font-medium transition-all flex items-center gap-2 ${selectedGame?.id === game.id
+                                ? 'clay-btn-primary text-white'
+                                : 'clay-btn-secondary text-[#52526B] hover:text-[#181826]'
                                 }`}
                         >
-                            <span className="uppercase">{game.displayName}</span>
+                            <span>{game.displayName}</span>
                         </button>
                     ))}
                 </div>
 
-                {/* Format Sub-tabs */}
-                {currentConfig.formats.length > 0 && (
-                    <div className="flex justify-center gap-2 mb-12 bg-zinc-900/50 p-2 rounded-lg w-fit mx-auto border border-zinc-800">
-                        {currentConfig.formats.map((format) => (
-                            <button
-                                key={format}
-                                onClick={() => setSelectedFormat(format)}
-                                className={`px-6 py-2 rounded-lg font-medium transition-all ${selectedFormat === format
-                                    ? 'bg-violet-500/20 text-violet-300 border border-violet-500/30'
-                                    : 'text-gray-500 hover:text-gray-300'
-                                    }`}
-                            >
-                                {format}
-                            </button>
-                        ))}
-                    </div>
-                )}
-
                 {/* Leaderboard Table */}
-                <div className="bg-zinc-900/40 border border-zinc-800 rounded-2xl overflow-hidden backdrop-blur-sm">
+                <div className="clay-card overflow-hidden">
                     {/* Top 3 Highlight */}
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 p-8 border-b border-zinc-800 bg-gradient-to-b from-violet-900/10 to-transparent">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-5 p-6 border-b border-[#181826]/8 bg-[#FAF9FD]">
                         {leaderboardData.slice(0, 3).map((item) => (
                             <div
                                 key={item.id}
                                 onClick={() => item.isTeam && setViewTeam(item)}
-                                className={`relative p-6 rounded-xl border ${item.rank === 1 ? 'bg-yellow-500/10 border-yellow-500/30 order-first md:order-2 scale-105' :
-                                    item.rank === 2 ? 'bg-gray-400/10 border-gray-400/30 order-2 md:order-1' :
-                                        'bg-orange-700/10 border-orange-700/30 order-3'
-                                    } flex flex-col items-center text-center cursor-pointer hover:bg-zinc-800/50 transition-all`}
+                                className={`relative p-5 rounded-[18px] border transition-shadow ${item.rank === 1 ? 'bg-[#FEF9C3]/45 border-[#CA8A04]/25 order-first md:order-2' :
+                                    item.rank === 2 ? 'bg-white border-[#181826]/10 order-2 md:order-1' :
+                                        'bg-[#FFF3E8]/55 border-[#EA580C]/20 order-3'
+                                    } flex flex-col items-center text-center cursor-pointer shadow-sm hover:shadow-md`}
                             >
                                 <div className="absolute -top-3">
                                     {item.rank === 1 && <Badge className="bg-yellow-500 hover:bg-yellow-600 text-black font-bold px-3 py-1 shadow-lg shadow-yellow-500/20 border-0">1st Place</Badge>}
                                     {item.rank === 2 && <Badge className="bg-gray-300 hover:bg-gray-400 text-gray-900 font-bold px-3 py-1 shadow-lg shadow-gray-500/20 border-0">2nd Place</Badge>}
                                     {item.rank === 3 && <Badge className="bg-orange-600 hover:bg-orange-700 text-white font-bold px-3 py-1 shadow-lg shadow-orange-500/20 border-0">3rd Place</Badge>}
                                 </div>
-                                <div className="w-16 h-16 rounded-full bg-zinc-800 mb-3 flex items-center justify-center text-xl font-bold border-2 border-dashed border-gray-700 overflow-hidden relative">
+                                <div className="w-16 h-16 rounded-full bg-[#ECEAF4] mb-3 flex items-center justify-center text-xl font-bold border-2 border-dashed border-[#181826]/10 overflow-hidden relative">
                                     {item.logo ? (
                                         <Image src={getValidImageUrl(item.logo)} alt={item.name} fill className="object-cover" />
                                     ) : (
-                                        <span className="text-gray-400">{item.name.charAt(0)}</span>
+                                        <span className="text-[#5E5E76]">{item.name.charAt(0)}</span>
                                     )}
                                 </div>
-                                <h3 className="text-xl font-bold text-white mb-1">{item.name}</h3>
-                                <p className="text-violet-400 font-mono text-2xl font-bold">{item.points} PTS</p>
+                                <h3 className="text-xl font-bold text-[#181826] mb-1">{item.name}</h3>
+                                <p className="text-[#6D4AFF] font-mono text-2xl font-bold">{item.points} PTS</p>
                             </div>
                         ))}
                     </div>
@@ -413,7 +417,7 @@ export default function LeaderboardPage() {
                     <div className="overflow-x-auto">
                         <table className="w-full">
                             <thead>
-                                <tr className="bg-zinc-900/80 text-gray-400 text-sm uppercase tracking-wider">
+                                <tr className="clay-card text-[#5E5E76] text-sm uppercase tracking-wider">
                                     <th className="py-4 px-6 text-left w-24">Rank</th>
                                     <th className="py-4 px-6 text-left">Team/Player Name</th>
                                     {currentConfig.columns.map(col => (
@@ -424,7 +428,7 @@ export default function LeaderboardPage() {
                                     <th className="py-4 px-6 w-10"></th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-zinc-800/50">
+                            <tbody className="divide-y divide-[#181826]/8/50">
                                 {leaderboardData.slice(3).map((item) => (
                                     <>
                                         <motion.tr
@@ -432,33 +436,33 @@ export default function LeaderboardPage() {
                                             initial={{ opacity: 0, x: -20 }}
                                             animate={{ opacity: 1, x: 0 }}
                                             onClick={() => item.isTeam && toggleRow(item.id)}
-                                            className={`transition-colors group ${item.isTeam ? 'cursor-pointer hover:bg-zinc-800/50' : 'hover:bg-zinc-800/20'
-                                                } ${expandedRows.includes(item.id) ? 'bg-zinc-800/40' : ''}`}
+                                            className={`transition-colors group ${item.isTeam ? 'cursor-pointer hover:bg-[#ECEAF4]' : 'hover:bg-[#ECEAF4]'
+                                                } ${expandedRows.includes(item.id) ? 'bg-[#ECEAF4]' : ''}`}
                                         >
                                             <td className="py-4 px-6">
-                                                <span className="font-mono font-bold text-gray-500 text-lg">#{item.rank}</span>
+                                                <span className="font-mono font-bold text-[#8C8CA1] text-lg">#{item.rank}</span>
                                             </td>
                                             <td className="py-4 px-6">
                                                 <div className="flex items-center gap-3">
-                                                    <div className="w-8 h-8 rounded-full bg-zinc-800 flex items-center justify-center text-xs font-bold ring-1 ring-zinc-700 group-hover:ring-violet-500 transition-all overflow-hidden relative">
+                                                    <div className="w-8 h-8 rounded-full bg-[#ECEAF4] flex items-center justify-center text-xs font-bold ring-1 ring-zinc-700 group-hover:ring-violet-500 transition-all overflow-hidden relative">
                                                         {item.logo ? (
                                                             <Image src={getValidImageUrl(item.logo)} alt={item.name} fill className="object-cover" />
                                                         ) : (
                                                             item.name.charAt(0)
                                                         )}
                                                     </div>
-                                                    <span className="font-semibold text-white group-hover:text-violet-300 transition-colors">{item.name}</span>
+                                                    <span className="font-semibold text-[#181826] group-hover:text-[#6D4AFF] transition-colors">{item.name}</span>
                                                 </div>
                                             </td>
 
                                             {/* Dynamic Columns Rendering */}
                                             {currentConfig.columns.map(col => (
-                                                <td key={col.key} className={`py-4 px-6 text-${col.align || 'center'} ${col.key === 'points' ? 'font-bold text-violet-400 font-mono' : 'text-gray-400'}`}>
+                                                <td key={col.key} className={`py-4 px-6 text-${col.align || 'center'} ${col.key === 'points' ? 'font-bold text-[#6D4AFF] font-mono' : 'text-[#5E5E76]'}`}>
                                                     {item[col.key] !== undefined ? item[col.key] : '-'}
                                                 </td>
                                             ))}
 
-                                            <td className="py-4 px-6 text-center text-gray-500">
+                                            <td className="py-4 px-6 text-center text-[#8C8CA1]">
                                                 {item.isTeam && (
                                                     expandedRows.includes(item.id) ? <ChevronUp size={16} /> : <ChevronDown size={16} />
                                                 )}
@@ -472,27 +476,27 @@ export default function LeaderboardPage() {
                                                     initial={{ opacity: 0, height: 0 }}
                                                     animate={{ opacity: 1, height: 'auto' }}
                                                     exit={{ opacity: 0, height: 0 }}
-                                                    className="bg-zinc-900/30 overflow-hidden"
+                                                    className="clay-card overflow-hidden"
                                                 >
                                                     <td colSpan={currentConfig.columns.length + 3} className="p-0">
-                                                        <div className="p-6 border-b border-zinc-800/50">
+                                                        <div className="p-6 border-b border-[#181826]/10">
                                                             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
                                                                 {item.members.map((member: any, idx: number) => (
-                                                                    <div key={idx} className="bg-black/40 rounded-lg p-3 border border-zinc-800 flex items-center gap-3">
-                                                                        <div className="w-10 h-10 rounded-full bg-zinc-800 flex items-center justify-center relative overflow-hidden">
+                                                                    <div key={idx} className="bg-[#FAF9FD] rounded-lg p-3 border border-[#181826]/10 flex items-center gap-3">
+                                                                        <div className="w-10 h-10 rounded-full bg-[#ECEAF4] flex items-center justify-center relative overflow-hidden">
                                                                             {member.avatar ? (
                                                                                 <Image src={getValidImageUrl(member.avatar)} alt="" fill className="object-cover" />
                                                                             ) : (
-                                                                                <User size={18} className="text-gray-400" />
+                                                                                <User size={18} className="text-[#5E5E76]" />
                                                                             )}
                                                                         </div>
                                                                         <div className="flex-1">
-                                                                            <p className="font-semibold text-sm text-white mb-1">{member.displayName || member.name}</p>
+                                                                            <p className="font-semibold text-sm text-[#181826] mb-1">{member.displayName || member.name}</p>
                                                                             <div className="flex flex-wrap gap-2">
-                                                                                <span className="text-xs bg-zinc-800 px-2 py-0.5 rounded text-gray-300 border border-zinc-700">{member.role}</span>
+                                                                                <span className="text-xs bg-[#ECEAF4] px-2 py-0.5 rounded text-[#2D2D42] border border-[#181826]/10">{member.role}</span>
                                                                                 {currentConfig.memberColumns.map(col => (
-                                                                                    <span key={col.key} className="flex items-center gap-1 text-xs text-gray-400 bg-zinc-800/50 px-2 py-0.5 rounded border border-zinc-700/50">
-                                                                                        <col.icon size={10} className="text-violet-400" />
+                                                                                    <span key={col.key} className="flex items-center gap-1 text-xs text-[#5E5E76] bg-[#ECEAF4] px-2 py-0.5 rounded border border-[#181826]/10">
+                                                                                        <col.icon size={10} className="text-[#6D4AFF]" />
                                                                                         <span className="font-mono">{member[col.key]}</span>
                                                                                     </span>
                                                                                 ))}
@@ -515,10 +519,10 @@ export default function LeaderboardPage() {
 
                 {/* TEAM DETAILS MODAL */}
                 <Dialog open={!!viewTeam} onOpenChange={() => setViewTeam(null)}>
-                    <DialogContent className="bg-zinc-900 border-zinc-800 text-white max-w-3xl">
+                    <DialogContent className="clay-card border-[#181826]/10 text-[#181826] max-w-3xl">
                         <DialogHeader>
                             <DialogTitle className="flex items-center gap-4">
-                                <div className="w-12 h-12 rounded-full bg-zinc-800 border border-zinc-700 overflow-hidden relative">
+                                <div className="w-12 h-12 rounded-full bg-[#ECEAF4] border border-[#181826]/10 overflow-hidden relative">
                                     {viewTeam?.logo ? (
                                         <Image src={getValidImageUrl(viewTeam.logo)} alt={viewTeam.name} fill className="object-cover" />
                                     ) : (
@@ -529,31 +533,31 @@ export default function LeaderboardPage() {
                                     <h2 className="text-xl font-bold">{viewTeam?.name}</h2>
                                     <div className="flex items-center gap-2 mt-1">
                                         <Badge className="bg-violet-600">Rank #{viewTeam?.rank}</Badge>
-                                        <span className="text-gray-400 text-sm">{viewTeam?.points} Points</span>
+                                        <span className="text-[#5E5E76] text-sm">{viewTeam?.points} Points</span>
                                     </div>
                                 </div>
                             </DialogTitle>
                         </DialogHeader>
                         <div className="mt-4">
-                            <h3 className="text-sm font-bold text-gray-400 uppercase tracking-wider mb-4">Team Roster</h3>
+                            <h3 className="text-sm font-bold text-[#5E5E76] uppercase tracking-wider mb-4">Team Roster</h3>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 {viewTeam?.members?.map((member: any, idx: number) => (
-                                    <div key={idx} className="bg-black/40 rounded-lg p-4 border border-zinc-800 flex items-center gap-4">
-                                        <div className="w-12 h-12 rounded-full bg-zinc-800 flex items-center justify-center relative overflow-hidden">
+                                    <div key={idx} className="bg-[#FAF9FD] rounded-lg p-4 border border-[#181826]/10 flex items-center gap-4">
+                                        <div className="w-12 h-12 rounded-full bg-[#ECEAF4] flex items-center justify-center relative overflow-hidden">
                                             {member.avatar ? (
                                                 <Image src={getValidImageUrl(member.avatar)} alt="" fill className="object-cover" />
                                             ) : (
-                                                <User size={20} className="text-gray-400" />
+                                                <User size={20} className="text-[#5E5E76]" />
                                             )}
                                         </div>
                                         <div className="flex-1">
-                                            <p className="font-bold text-white">{member.displayName || member.name}</p>
+                                            <p className="font-bold text-[#181826]">{member.displayName || member.name}</p>
                                             <div className="flex flex-wrap gap-2 mt-2">
-                                                <span className="text-xs bg-zinc-800 px-2 py-0.5 rounded text-violet-300 border border-zinc-700 font-mono">{member.role}</span>
+                                                <span className="text-xs bg-[#ECEAF4] px-2 py-0.5 rounded text-[#6D4AFF] border border-[#181826]/10 font-mono">{member.role}</span>
                                                 {/* Member Stats */}
                                                 {currentConfig.memberColumns.map(col => (
-                                                    <span key={col.key} className="flex items-center gap-1 text-xs text-gray-400 bg-zinc-800/50 px-2 py-0.5 rounded border border-zinc-700/50">
-                                                        <col.icon size={10} className="text-violet-400" />
+                                                    <span key={col.key} className="flex items-center gap-1 text-xs text-[#5E5E76] bg-[#ECEAF4] px-2 py-0.5 rounded border border-[#181826]/10">
+                                                        <col.icon size={10} className="text-[#6D4AFF]" />
                                                         <span className="font-mono">{member[col.key] || 0}</span>
                                                     </span>
                                                 ))}
@@ -562,7 +566,7 @@ export default function LeaderboardPage() {
                                     </div>
                                 ))}
                                 {(!viewTeam?.members || viewTeam.members.length === 0) && (
-                                    <div className="col-span-2 text-center py-8 text-gray-500 italic">
+                                    <div className="col-span-2 text-center py-8 text-[#8C8CA1] italic">
                                         No members found.
                                     </div>
                                 )}

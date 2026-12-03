@@ -46,13 +46,13 @@ export function TournamentDetailsModal({
     }
 
     return (
-        <div className="fixed inset-0 z-50 overflow-y-auto bg-black/90 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 overflow-y-auto bg-white/95 backdrop-blur-sm">
             <div className="flex min-h-full items-center justify-center p-4 text-center md:p-6">
 
                 {/* Fixed Close Button - Adjusted z-index and positioning relative to viewport for easy access */}
                 <button
                     onClick={onClose}
-                    className="fixed top-4 right-4 z-[70] bg-zinc-900/80 p-2 rounded-full text-white hover:bg-white hover:text-black transition-all backdrop-blur-md border border-white/10 shadow-lg md:top-6 md:right-6"
+                    className="fixed top-4 right-4 z-[70] clay-card p-2 rounded-full text-[#181826] hover:bg-white hover:text-black transition-all backdrop-blur-md border border-white/10 shadow-lg md:top-6 md:right-6"
                 >
                     <X className="w-6 h-6 md:w-8 md:h-8" />
                 </button>
@@ -60,7 +60,7 @@ export function TournamentDetailsModal({
                 <motion.div
                     initial={{ scale: 0.95, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
-                    className="bg-zinc-900 border border-zinc-800 rounded-2xl w-full max-w-4xl overflow-hidden relative shadow-2xl text-left my-8"
+                    className="clay-card border border-[#181826]/10 rounded-2xl w-full max-w-4xl overflow-hidden relative shadow-2xl text-left my-8"
                     onClick={(e) => e.stopPropagation()} // Prevent closing when clicking inside
                 >
 
@@ -79,17 +79,17 @@ export function TournamentDetailsModal({
                                 <span className="bg-violet-600 text-white px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
                                     {tournament.game}
                                 </span>
-                                <span className="bg-zinc-800 text-gray-300 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider border border-zinc-700">
+                                <span className="bg-[#ECEAF4] text-[#2D2D42] px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider border border-[#181826]/10">
                                     {tournament.format}
                                 </span>
                                 <span className={`px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider border ${tournament.status === 'upcoming' ? 'bg-blue-900/40 border-blue-500/50 text-blue-400' :
                                     tournament.status === 'ongoing' ? 'bg-green-900/40 border-green-500/50 text-green-400' :
-                                        'bg-zinc-800 border-zinc-700 text-gray-500'
+                                        'bg-[#ECEAF4] border-[#181826]/10 text-[#8C8CA1]'
                                     }`}>
                                     {tournament.status}
                                 </span>
                             </div>
-                            <h2 className="text-3xl md:text-5xl font-bold text-white mb-2">{tournament.title}</h2>
+                            <h2 className="text-3xl md:text-5xl font-bold text-[#181826] mb-2">{tournament.title}</h2>
                         </div>
                     </div>
 
@@ -104,27 +104,27 @@ export function TournamentDetailsModal({
                                 <h3 className="text-3xl md:text-4xl font-black">{tournament.winner.name}</h3>
                             </div>
                             {tournament.winner.logo && (
-                                <div className="w-20 h-20 rounded-full bg-black/30 relative overflow-hidden ring-4 ring-yellow-500/40">
+                                <div className="w-20 h-20 rounded-full bg-[#FAF9FD] relative overflow-hidden ring-4 ring-yellow-500/40">
                                     <Image src={getValidImageUrl(tournament.winner.logo, 'avatar')} alt={tournament.winner.name} fill className="object-cover" />
                                 </div>
                             )}
                         </div>
                     )}
 
-                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-0 lg:divide-x divide-zinc-800">
+                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-0 lg:divide-x divide-[#181826]/8">
                         {/* Main Content */}
                         <div className="lg:col-span-2 p-6 md:p-8 space-y-8">
                             {/* Stats Grid */}
-                            <div className="flex gap-4 border-b border-zinc-800 mb-6">
+                            <div className="flex gap-4 border-b border-[#181826]/10 mb-6">
                                 <button
                                     onClick={() => setActiveTab('info')}
-                                    className={`pb-2 px-1 text-sm font-medium transition-colors ${activeTab === 'info' ? 'text-violet-500 border-b-2 border-violet-500' : 'text-gray-400 hover:text-white'}`}
+                                    className={`pb-2 px-1 text-sm font-medium transition-colors ${activeTab === 'info' ? 'text-violet-500 border-b-2 border-violet-500' : 'text-[#5E5E76] hover:text-[#181826]'}`}
                                 >
                                     Overview
                                 </button>
                                 <button
                                     onClick={() => setActiveTab('groups')}
-                                    className={`pb-2 px-1 text-sm font-medium transition-colors ${activeTab === 'groups' ? 'text-violet-500 border-b-2 border-violet-500' : 'text-gray-400 hover:text-white'}`}
+                                    className={`pb-2 px-1 text-sm font-medium transition-colors ${activeTab === 'groups' ? 'text-violet-500 border-b-2 border-violet-500' : 'text-[#5E5E76] hover:text-[#181826]'}`}
                                 >
                                     Groups
                                 </button>
@@ -133,22 +133,22 @@ export function TournamentDetailsModal({
                             {activeTab === 'info' ? (
                                 <div className="space-y-8 animate-in fade-in">
                                     <div className="grid grid-cols-3 gap-4">
-                                        <div className="bg-zinc-950/50 p-4 rounded-xl border border-zinc-800/50">
-                                            <div className="text-gray-500 text-xs uppercase tracking-wider mb-1">Prize Pool</div>
+                                        <div className="bg-[#F4F3F8] p-4 rounded-xl border border-[#181826]/10">
+                                            <div className="text-[#8C8CA1] text-xs uppercase tracking-wider mb-1">Prize Pool</div>
                                             <div className="text-xl font-bold text-yellow-400 flex items-center gap-2">
                                                 <Trophy className="w-5 h-5" />
                                                 {tournament.prizePool}
                                             </div>
                                         </div>
-                                        <div className="bg-zinc-950/50 p-4 rounded-xl border border-zinc-800/50">
-                                            <div className="text-gray-500 text-xs uppercase tracking-wider mb-1">Entry Fee</div>
-                                            <div className="text-xl font-bold text-white">
+                                        <div className="bg-[#F4F3F8] p-4 rounded-xl border border-[#181826]/10">
+                                            <div className="text-[#8C8CA1] text-xs uppercase tracking-wider mb-1">Entry Fee</div>
+                                            <div className="text-xl font-bold text-[#181826]">
                                                 {tournament.entryFee || 'Free'}
                                             </div>
                                         </div>
-                                        <div className="bg-zinc-950/50 p-4 rounded-xl border border-zinc-800/50">
-                                            <div className="text-gray-500 text-xs uppercase tracking-wider mb-1">Teams</div>
-                                            <div className="text-xl font-bold text-white flex items-center gap-2">
+                                        <div className="bg-[#F4F3F8] p-4 rounded-xl border border-[#181826]/10">
+                                            <div className="text-[#8C8CA1] text-xs uppercase tracking-wider mb-1">Teams</div>
+                                            <div className="text-xl font-bold text-[#181826] flex items-center gap-2">
                                                 <Users className="w-5 h-5 text-blue-400" />
                                                 {tournament.registeredTeams}/{tournament.maxTeams}
                                             </div>
@@ -157,8 +157,8 @@ export function TournamentDetailsModal({
 
                                     {/* Description */}
                                     <div>
-                                        <h3 className="text-lg font-bold text-white mb-3">About Tournament</h3>
-                                        <div className="text-gray-400 leading-relaxed whitespace-pre-wrap">
+                                        <h3 className="text-lg font-bold text-[#181826] mb-3">About Tournament</h3>
+                                        <div className="text-[#5E5E76] leading-relaxed whitespace-pre-wrap">
                                             {tournament.description}
                                         </div>
                                     </div>
@@ -171,12 +171,12 @@ export function TournamentDetailsModal({
                         </div>
 
                         {/* Sidebar */}
-                        <div className="p-6 md:p-8 bg-zinc-900/50 space-y-8">
+                        <div className="p-6 md:p-8 clay-card space-y-8">
                             {/* Action Box */}
-                            <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-6 text-center space-y-4">
-                                <div className="text-sm text-gray-400">
+                            <div className="bg-[#F4F3F8] border border-[#181826]/10 rounded-xl p-6 text-center space-y-4">
+                                <div className="text-sm text-[#5E5E76]">
                                     Registration closes: <br />
-                                    <span className="text-white font-medium">{formatDate(tournament.registrationEnd || tournament.startDate)}</span>
+                                    <span className="text-[#181826] font-medium">{formatDate(tournament.registrationEnd || tournament.startDate)}</span>
                                 </div>
 
                                 {isRegistered ? (
@@ -203,57 +203,57 @@ export function TournamentDetailsModal({
 
                             {/* Important Links */}
                             <div>
-                                <h3 className="text-sm font-bold text-gray-500 uppercase tracking-wider mb-4">Official Links</h3>
+                                <h3 className="text-sm font-bold text-[#8C8CA1] uppercase tracking-wider mb-4">Official Links</h3>
                                 <div className="space-y-3">
                                     {tournament.rulebookLink && (
-                                        <Link href={tournament.rulebookLink} target="_blank" className="flex items-center gap-3 p-3 rounded-lg bg-zinc-800 hover:bg-zinc-750 border border-zinc-700 hover:border-violet-500/50 transition-all group">
+                                        <Link href={tournament.rulebookLink} target="_blank" className="flex items-center gap-3 p-3 rounded-lg bg-[#ECEAF4] hover:bg-zinc-750 border border-[#181826]/10 hover:border-violet-500/50 transition-all group">
                                             <div className="bg-red-500/20 p-2 rounded-md text-red-500 group-hover:text-red-400">
                                                 <FileText className="w-5 h-5" />
                                             </div>
                                             <div className="flex-1">
-                                                <div className="text-sm font-medium text-white">Rulebook</div>
-                                                <div className="text-xs text-gray-500">View Rules & Regulations</div>
+                                                <div className="text-sm font-medium text-[#181826]">Rulebook</div>
+                                                <div className="text-xs text-[#8C8CA1]">View Rules & Regulations</div>
                                             </div>
-                                            <ExternalLink className="w-4 h-4 text-gray-600 group-hover:text-white" />
+                                            <ExternalLink className="w-4 h-4 text-gray-600 group-hover:text-[#181826]" />
                                         </Link>
                                     )}
 
                                     {tournament.discordLink && (
-                                        <Link href={tournament.discordLink} target="_blank" className="flex items-center gap-3 p-3 rounded-lg bg-zinc-800 hover:bg-zinc-750 border border-zinc-700 hover:border-violet-500/50 transition-all group">
+                                        <Link href={tournament.discordLink} target="_blank" className="flex items-center gap-3 p-3 rounded-lg bg-[#ECEAF4] hover:bg-zinc-750 border border-[#181826]/10 hover:border-violet-500/50 transition-all group">
                                             <div className="bg-indigo-500/20 p-2 rounded-md text-indigo-500 group-hover:text-indigo-400">
                                                 <Gamepad2 className="w-5 h-5" />
                                             </div>
                                             <div className="flex-1">
-                                                <div className="text-sm font-medium text-white">Discord</div>
-                                                <div className="text-xs text-gray-500">Join Community Server</div>
+                                                <div className="text-sm font-medium text-[#181826]">Discord</div>
+                                                <div className="text-xs text-[#8C8CA1]">Join Community Server</div>
                                             </div>
-                                            <ExternalLink className="w-4 h-4 text-gray-600 group-hover:text-white" />
+                                            <ExternalLink className="w-4 h-4 text-gray-600 group-hover:text-[#181826]" />
                                         </Link>
                                     )}
 
                                     {tournament.facebookLink && (
-                                        <Link href={tournament.facebookLink} target="_blank" className="flex items-center gap-3 p-3 rounded-lg bg-zinc-800 hover:bg-zinc-750 border border-zinc-700 hover:border-violet-500/50 transition-all group">
+                                        <Link href={tournament.facebookLink} target="_blank" className="flex items-center gap-3 p-3 rounded-lg bg-[#ECEAF4] hover:bg-zinc-750 border border-[#181826]/10 hover:border-violet-500/50 transition-all group">
                                             <div className="bg-blue-500/20 p-2 rounded-md text-blue-500 group-hover:text-blue-400">
                                                 <Facebook className="w-5 h-5" />
                                             </div>
                                             <div className="flex-1">
-                                                <div className="text-sm font-medium text-white">Facebook</div>
-                                                <div className="text-xs text-gray-500">Official Page/Event</div>
+                                                <div className="text-sm font-medium text-[#181826]">Facebook</div>
+                                                <div className="text-xs text-[#8C8CA1]">Official Page/Event</div>
                                             </div>
-                                            <ExternalLink className="w-4 h-4 text-gray-600 group-hover:text-white" />
+                                            <ExternalLink className="w-4 h-4 text-gray-600 group-hover:text-[#181826]" />
                                         </Link>
                                     )}
 
                                     {tournament.chatGroupLink && (
-                                        <Link href={tournament.chatGroupLink} target="_blank" className="flex items-center gap-3 p-3 rounded-lg bg-zinc-800 hover:bg-zinc-750 border border-zinc-700 hover:border-violet-500/50 transition-all group">
+                                        <Link href={tournament.chatGroupLink} target="_blank" className="flex items-center gap-3 p-3 rounded-lg bg-[#ECEAF4] hover:bg-zinc-750 border border-[#181826]/10 hover:border-violet-500/50 transition-all group">
                                             <div className="bg-emerald-500/20 p-2 rounded-md text-emerald-500 group-hover:text-emerald-400">
                                                 <MessageCircle className="w-5 h-5" />
                                             </div>
                                             <div className="flex-1">
-                                                <div className="text-sm font-medium text-white">Group Chat</div>
-                                                <div className="text-xs text-gray-500">Player Communication</div>
+                                                <div className="text-sm font-medium text-[#181826]">Group Chat</div>
+                                                <div className="text-xs text-[#8C8CA1]">Player Communication</div>
                                             </div>
-                                            <ExternalLink className="w-4 h-4 text-gray-600 group-hover:text-white" />
+                                            <ExternalLink className="w-4 h-4 text-gray-600 group-hover:text-[#181826]" />
                                         </Link>
                                     )}
                                 </div>
@@ -261,24 +261,24 @@ export function TournamentDetailsModal({
 
                             {/* Schedule Info */}
                             <div>
-                                <h3 className="text-sm font-bold text-gray-500 uppercase tracking-wider mb-4">Event Schedule</h3>
+                                <h3 className="text-sm font-bold text-[#8C8CA1] uppercase tracking-wider mb-4">Event Schedule</h3>
                                 <div className="space-y-4">
                                     <div className="flex gap-4">
-                                        <div className="bg-zinc-800 p-2 h-fit rounded-lg text-gray-400">
+                                        <div className="bg-[#ECEAF4] p-2 h-fit rounded-lg text-[#5E5E76]">
                                             <Calendar className="w-5 h-5" />
                                         </div>
                                         <div>
-                                            <div className="text-sm text-gray-400">Starts</div>
-                                            <div className="text-white font-medium">{formatDate(tournament.startDate)}</div>
+                                            <div className="text-sm text-[#5E5E76]">Starts</div>
+                                            <div className="text-[#181826] font-medium">{formatDate(tournament.startDate)}</div>
                                         </div>
                                     </div>
                                     <div className="flex gap-4">
-                                        <div className="bg-zinc-800 p-2 h-fit rounded-lg text-gray-400">
+                                        <div className="bg-[#ECEAF4] p-2 h-fit rounded-lg text-[#5E5E76]">
                                             <Calendar className="w-5 h-5" />
                                         </div>
                                         <div>
-                                            <div className="text-sm text-gray-400">Ends</div>
-                                            <div className="text-white font-medium">{formatDate(tournament.endDate)}</div>
+                                            <div className="text-sm text-[#5E5E76]">Ends</div>
+                                            <div className="text-[#181826] font-medium">{formatDate(tournament.endDate)}</div>
                                         </div>
                                     </div>
                                 </div>

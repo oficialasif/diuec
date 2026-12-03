@@ -101,7 +101,7 @@ export default function TournamentDetailsPage() {
     if (!tournament) return <div className="text-center py-20">Tournament not found</div>
 
     return (
-        <div className="min-h-screen bg-black text-white pt-20 pb-12">
+        <div className="min-h-screen bg-[#F4F3F8] text-[#181826] pt-20 pb-12">
             {/* Hero Section */}
             <div className="relative h-80 w-full mb-8">
                 <Image src={tournament.image || '/placeholder-tournament.jpg'} alt={tournament.title} fill className="object-cover opacity-50" />
@@ -109,11 +109,11 @@ export default function TournamentDetailsPage() {
                 <div className="absolute bottom-0 left-0 p-8 container mx-auto">
                     <div className="flex items-center gap-4 mb-4">
                         <span className="bg-violet-600 px-3 py-1 rounded text-sm font-bold uppercase">{tournament.game}</span>
-                        <span className="bg-zinc-800 px-3 py-1 rounded text-sm font-mono border border-zinc-700">{tournament.format}</span>
-                        <span className="bg-zinc-800 px-3 py-1 rounded text-sm font-mono border border-zinc-700">{tournament.type}</span>
+                        <span className="bg-[#ECEAF4] px-3 py-1 rounded text-sm font-mono border border-[#181826]/10">{tournament.format}</span>
+                        <span className="bg-[#ECEAF4] px-3 py-1 rounded text-sm font-mono border border-[#181826]/10">{tournament.type}</span>
                     </div>
                     <h1 className="text-5xl font-bold mb-2">{tournament.title}</h1>
-                    <div className="flex gap-6 text-gray-300">
+                    <div className="flex gap-6 text-[#2D2D42]">
                         <span className="flex items-center gap-2"><Trophy className="w-5 h-5 text-yellow-500" /> {tournament.prizePool}</span>
                         <span className="flex items-center gap-2"><Users className="w-5 h-5 text-blue-500" /> {tournament.registeredTeams}/{tournament.maxTeams} Teams</span>
                         <span className="flex items-center gap-2"><Calendar className="w-5 h-5 text-green-500" /> {
@@ -128,7 +128,7 @@ export default function TournamentDetailsPage() {
             <div className="container mx-auto px-4 grid grid-cols-1 lg:grid-cols-3 gap-8">
                 {/* Main: Bracket / Matches */}
                 <div className="lg:col-span-2 space-y-8">
-                    <div className="bg-zinc-900/50 border border-zinc-800 rounded-xl p-6">
+                    <div className="clay-card border border-[#181826]/10 rounded-xl p-6">
                         <h2 className="text-2xl font-bold mb-6 flex items-center gap-2">
                             <Swords className="text-red-500" />
                             {tournament.status === 'upcoming' ? 'Registration Open' : 'Tournament Bracket'}
@@ -136,15 +136,15 @@ export default function TournamentDetailsPage() {
 
                         {tournament.status === 'upcoming' ? (
                             <div className="text-center py-12">
-                                <p className="text-gray-400 mb-6">Tournament has not started yet. Register your team to participate!</p>
+                                <p className="text-[#5E5E76] mb-6">Tournament has not started yet. Register your team to participate!</p>
 
                                 {user ? (
-                                    <div className="max-w-md mx-auto bg-zinc-800 p-6 rounded-lg">
+                                    <div className="max-w-md mx-auto bg-[#ECEAF4] p-6 rounded-lg">
                                         <h3 className="font-bold mb-4">Register Your Team</h3>
                                         {myTeams.length > 0 ? (
                                             <div className="flex gap-2">
                                                 <select
-                                                    className="flex-1 bg-black border border-zinc-700 rounded p-2 text-white"
+                                                    className="flex-1 bg-[#F4F3F8] border border-[#181826]/10 rounded p-2 text-[#181826]"
                                                     value={selectedTeam}
                                                     onChange={e => setSelectedTeam(e.target.value)}
                                                 >
@@ -163,8 +163,8 @@ export default function TournamentDetailsPage() {
                                 )}
 
                                 {isAdmin && (
-                                    <div className="mt-8 pt-8 border-t border-zinc-800">
-                                        <p className="text-xs text-gray-500 uppercase mb-2">Admin Controls</p>
+                                    <div className="mt-8 pt-8 border-t border-[#181826]/10">
+                                        <p className="text-xs text-[#8C8CA1] uppercase mb-2">Admin Controls</p>
                                         <Button onClick={handleStartTournament} className="bg-red-600 hover:bg-red-700">
                                             Start Tournament & Generate Bracket
                                         </Button>
@@ -181,17 +181,17 @@ export default function TournamentDetailsPage() {
                                 ) : (tournament.type === 'ELIMINATION' || tournament.type === 'GROUP_KNOCKOUT') ? (
                                     <div className="grid gap-4">
                                         {matches.map(match => (
-                                            <div key={match.id} className="relative bg-black p-4 rounded border border-zinc-800 flex justify-between items-center group">
-                                                <div className="font-mono text-gray-500 w-20">Match #{match.matchNumber}</div>
+                                            <div key={match.id} className="relative bg-[#F4F3F8] p-4 rounded border border-[#181826]/10 flex justify-between items-center group">
+                                                <div className="font-mono text-[#8C8CA1] w-20">Match #{match.matchNumber}</div>
                                                 <div className="flex-1 px-8">
-                                                    <div className={`flex justify-between items-center p-2 rounded ${match.winnerId === match.teamAId ? 'bg-green-900/10 border border-green-900/30' : 'hover:bg-zinc-900/50'}`}>
+                                                    <div className={`flex justify-between items-center p-2 rounded ${match.winnerId === match.teamAId ? 'bg-green-900/10 border border-green-900/30' : 'hover:clay-card'}`}>
                                                         <span className={match.winnerId === match.teamAId ? 'text-green-400 font-bold' : ''}>
                                                             {match.teamAName || 'TBD'}
                                                         </span>
                                                         <span className="font-mono text-xl">{match.scoreA}</span>
                                                     </div>
-                                                    <div className="h-px bg-zinc-800 my-1"></div>
-                                                    <div className={`flex justify-between items-center p-2 rounded ${match.winnerId === match.teamBId ? 'bg-green-900/10 border border-green-900/30' : 'hover:bg-zinc-900/50'}`}>
+                                                    <div className="h-px bg-[#ECEAF4] my-1"></div>
+                                                    <div className={`flex justify-between items-center p-2 rounded ${match.winnerId === match.teamBId ? 'bg-green-900/10 border border-green-900/30' : 'hover:clay-card'}`}>
                                                         <span className={match.winnerId === match.teamBId ? 'text-green-400 font-bold' : ''}>
                                                             {match.teamBName || 'TBD'}
                                                         </span>
@@ -199,7 +199,7 @@ export default function TournamentDetailsPage() {
                                                     </div>
                                                 </div>
                                                 <div className="w-24 text-right">
-                                                    <span className={`text-xs px-2 py-1 rounded ${match.status === 'COMPLETED' ? 'bg-green-500/20 text-green-400' : 'bg-zinc-800 text-gray-400'}`}>
+                                                    <span className={`text-xs px-2 py-1 rounded ${match.status === 'COMPLETED' ? 'bg-green-500/20 text-green-400' : 'bg-[#ECEAF4] text-[#5E5E76]'}`}>
                                                         {match.status}
                                                     </span>
                                                 </div>
@@ -207,7 +207,7 @@ export default function TournamentDetailsPage() {
                                                 {isAdmin && (
                                                     <button
                                                         onClick={() => setEditingMatch(match)}
-                                                        className="absolute top-2 right-2 p-1 bg-zinc-800 rounded hover:bg-violet-600 text-gray-400 hover:text-white opacity-0 group-hover:opacity-100 transition-all"
+                                                        className="absolute top-2 right-2 p-1 bg-[#ECEAF4] rounded hover:bg-violet-600 text-[#5E5E76] hover:text-white opacity-0 group-hover:opacity-100 transition-all"
                                                     >
                                                         <Edit2 className="w-4 h-4" />
                                                     </button>
@@ -223,14 +223,14 @@ export default function TournamentDetailsPage() {
 
                 {/* Sidebar: Details */}
                 <div className="space-y-6">
-                    <div className="bg-zinc-900/50 border border-zinc-800 rounded-xl p-6">
-                        <h3 className="font-bold mb-4 text-violet-400">Description</h3>
-                        <p className="text-gray-400 text-sm leading-relaxed">{tournament.description}</p>
+                    <div className="clay-card border border-[#181826]/10 rounded-xl p-6">
+                        <h3 className="font-bold mb-4 text-[#6D4AFF]">Description</h3>
+                        <p className="text-[#5E5E76] text-sm leading-relaxed">{tournament.description}</p>
                     </div>
 
-                    <div className="bg-zinc-900/50 border border-zinc-800 rounded-xl p-6">
-                        <h3 className="font-bold mb-4 text-violet-400">Rules</h3>
-                        <ul className="list-disc list-inside space-y-2 text-sm text-gray-400">
+                    <div className="clay-card border border-[#181826]/10 rounded-xl p-6">
+                        <h3 className="font-bold mb-4 text-[#6D4AFF]">Rules</h3>
+                        <ul className="list-disc list-inside space-y-2 text-sm text-[#5E5E76]">
                             {tournament.rules?.map((rule, i) => (
                                 <li key={i}>{rule}</li>
                             )) || <li>No specific rules listed.</li>}
@@ -241,32 +241,32 @@ export default function TournamentDetailsPage() {
 
             {/* Admin Match Edit Modal */}
             {editingMatch && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-                    <div className="bg-zinc-900 border border-zinc-700 rounded-xl p-6 w-full max-w-md">
+                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-white/95 backdrop-blur-sm">
+                    <div className="clay-card border border-[#181826]/10 rounded-xl p-6 w-full max-w-md">
                         <div className="flex justify-between items-center mb-4">
                             <h3 className="text-xl font-bold">Update Match Result</h3>
-                            <button onClick={() => setEditingMatch(null)} className="text-gray-400 hover:text-white"><X className="w-5 h-5" /></button>
+                            <button onClick={() => setEditingMatch(null)} className="text-[#5E5E76] hover:text-[#181826]"><X className="w-5 h-5" /></button>
                         </div>
 
                         <div className="space-y-4">
-                            <div className="bg-black p-4 rounded-lg flex justify-between items-center gap-4">
+                            <div className="bg-[#F4F3F8] p-4 rounded-lg flex justify-between items-center gap-4">
                                 <div className="text-center flex-1">
-                                    <div className="text-sm text-gray-400 mb-1">Team A</div>
+                                    <div className="text-sm text-[#5E5E76] mb-1">Team A</div>
                                     <div className="font-bold mb-2 truncate">{editingMatch.teamAName || 'TBD'}</div>
                                     <input
                                         type="number"
-                                        className="w-16 bg-zinc-800 border border-zinc-700 rounded p-1 text-center"
+                                        className="w-16 bg-[#ECEAF4] border border-[#181826]/10 rounded p-1 text-center"
                                         value={editingMatch.scoreA || 0}
                                         onChange={e => setEditingMatch({ ...editingMatch, scoreA: parseInt(e.target.value) })}
                                     />
                                 </div>
                                 <div className="text-xl font-bold text-gray-600">VS</div>
                                 <div className="text-center flex-1">
-                                    <div className="text-sm text-gray-400 mb-1">Team B</div>
+                                    <div className="text-sm text-[#5E5E76] mb-1">Team B</div>
                                     <div className="font-bold mb-2 truncate">{editingMatch.teamBName || 'TBD'}</div>
                                     <input
                                         type="number"
-                                        className="w-16 bg-zinc-800 border border-zinc-700 rounded p-1 text-center"
+                                        className="w-16 bg-[#ECEAF4] border border-[#181826]/10 rounded p-1 text-center"
                                         value={editingMatch.scoreB || 0}
                                         onChange={e => setEditingMatch({ ...editingMatch, scoreB: parseInt(e.target.value) })}
                                     />
@@ -274,9 +274,9 @@ export default function TournamentDetailsPage() {
                             </div>
 
                             <div>
-                                <label className="block text-sm text-gray-400 mb-2">Winner</label>
+                                <label className="block text-sm text-[#5E5E76] mb-2">Winner</label>
                                 <select
-                                    className="w-full bg-zinc-800 border border-zinc-700 rounded p-2"
+                                    className="w-full bg-[#ECEAF4] border border-[#181826]/10 rounded p-2"
                                     value={editingMatch.winnerId || ''}
                                     onChange={e => setEditingMatch({ ...editingMatch, winnerId: e.target.value || undefined })}
                                 >

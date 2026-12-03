@@ -70,10 +70,10 @@ export default function LatestUpdates() {
   }
 
   return (
-    <section className="py-12 bg-black">
+    <section className="py-12 bg-[#F4F3F8]">
       <div className="container mx-auto max-w-6xl px-4">
         <div className="flex justify-between items-center mb-8">
-          <h2 className="text-2xl font-bold text-white">Latest Updates</h2>
+          <h2 className="text-2xl font-bold text-[#181826]">Latest Updates</h2>
           <Link href="/community">
             <Button variant="outline" className="border-violet-500 text-violet-500 hover:bg-violet-500/20">
               See All Posts
@@ -92,7 +92,7 @@ export default function LatestUpdates() {
                 key={post.id}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="bg-black border border-violet-500/20 rounded-lg p-4 hover:border-violet-500/40 transition-colors"
+                className="bg-[#F4F3F8] border border-violet-500/20 rounded-lg p-4 hover:border-violet-500/40 transition-colors"
               >
                 <div className="flex items-center gap-3 mb-3">
                   <div className="relative w-8 h-8 rounded-full overflow-hidden">
@@ -106,7 +106,7 @@ export default function LatestUpdates() {
                   </div>
                   <div>
                     <p className="font-medium text-violet-200 text-sm">{post.userName}</p>
-                    <p className="text-xs text-gray-400">{formatDate(post.createdAt)}</p>
+                    <p className="text-xs text-[#5E5E76]">{formatDate(post.createdAt)}</p>
                   </div>
                 </div>
 
@@ -124,7 +124,7 @@ export default function LatestUpdates() {
 
                 <p className="text-gray-200 text-sm mb-3 line-clamp-3">{post.content}</p>
 
-                <div className="flex items-center gap-4 text-gray-400 text-sm">
+                <div className="flex items-center gap-4 text-[#5E5E76] text-sm">
                   <div className="flex items-center gap-1">
                     <Heart className="w-4 h-4" />
                     <span>{post.likes.length}</span>

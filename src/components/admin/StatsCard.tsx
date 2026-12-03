@@ -7,34 +7,60 @@ interface StatsCardProps {
     icon: LucideIcon
     color: 'violet' | 'yellow' | 'blue' | 'green' | 'emerald' | 'orange' | 'red'
     trend?: string
+    sparklinePath?: string
 }
 
 const colorClasses = {
-    violet: 'bg-violet-600/10 border-violet-600/20 text-violet-400',
-    yellow: 'bg-yellow-600/10 border-yellow-600/20 text-yellow-400',
-    blue: 'bg-blue-600/10 border-blue-600/20 text-blue-400',
-    green: 'bg-green-600/10 border-green-600/20 text-green-400',
-    emerald: 'bg-emerald-600/10 border-emerald-600/20 text-emerald-400',
-    orange: 'bg-orange-600/10 border-orange-600/20 text-orange-400',
-    red: 'bg-red-600/10 border-red-600/20 text-red-400',
+    violet: 'bg-[#EFEBFD] text-[#6D4AFF]',
+    yellow: 'bg-[#FEF9C3] text-[#CA8A04]',
+    blue: 'bg-[#EBF5FF] text-[#0284C7]',
+    green: 'bg-[#E9F9EF] text-[#16A34A]',
+    emerald: 'bg-[#E6FAF3] text-[#059669]',
+    orange: 'bg-[#FFF3E8] text-[#EA580C]',
+    red: 'bg-[#FEE2E2] text-[#DC2626]',
 }
 
-export default function StatsCard({ title, value, icon: Icon, color, trend }: StatsCardProps) {
+const strokeColors = {
+    violet: '#6D4AFF',
+    yellow: '#CA8A04',
+    blue: '#0284C7',
+    green: '#16A34A',
+    emerald: '#059669',
+    orange: '#EA580C',
+    red: '#DC2626',
+}
+
+export default function StatsCard({ title, value, icon: Icon, color, trend, sparklinePath }: StatsCardProps) {
     return (
-        <div className="bg-zinc-900/50 border border-zinc-800 rounded-xl p-6 hover:border-zinc-700 transition-colors">
-            <div className="flex items-center justify-between mb-4">
-                <div className={cn("p-3 rounded-lg", colorClasses[color])}>
-                    <Icon className="w-6 h-6" />
+        <div className="clay-card clay-card-interactive p-4 flex flex-col justify-between gap-2">
+            <div className="flex items-center justify-between">
+                <span className="text-xs font-medium text-[#5E5E76]">{title}</span>
+                <div className={cn("w-8 h-8 rounded-full flex items-center justify-center", colorClasses[color])}>
+                    <Icon className="w-3.5 h-3.5" strokeWidth={1.75} />
                 </div>
-                {trend && (
-                    <span className="text-xs font-medium text-green-400 bg-green-400/10 px-2 py-1 rounded-full">
-                        {trend}
-                    </span>
-                )}
             </div>
-            <div>
-                <h3 className="text-3xl font-bold text-white mb-1">{value}</h3>
-                <p className="text-sm text-gray-400">{title}</p>
+            <div className="flex items-end justify-between gap-2">
+                <div>
+                    <h3 className="font-display text-2xl font-semibold text-[#181826] tabular-nums tracking-tight leading-none">
+                        {value}
+                    </h3>
+                    {trend && (
+                        <span className="text-[11px] font-medium text-[#16A34A] tabular-nums mt-1 block">
+                            {trend} <span className="text-[#8C8CA1] font-normal">vs last mo</span>
+                        </span>
+                    )}
+                </div>
+                {sparklinePath && (
+                    <svg viewBox="0 0 100 28" className="w-16 h-6 shrink-0" aria-hidden="true">
+                        <path
+                            d={sparklinePath}
+                            fill="none"
+                            stroke={strokeColors[color]}
+                            strokeWidth="2.2"
+                            strokeLinecap="round"
+                        />
+                    </svg>
+                )}
             </div>
         </div>
     )

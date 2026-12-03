@@ -33,9 +33,9 @@ interface Post {
 }
 
 const SidebarRow = ({ Icon, title, href }: { Icon: any, title: string, href?: string }) => (
-  <Link href={href || "#"} className="flex items-center space-x-4 p-3 hover:bg-zinc-800 rounded-xl transition-all group cursor-pointer">
-    <Icon className="w-7 h-7 text-violet-500 group-hover:text-violet-400" />
-    <p className="font-medium text-gray-300 group-hover:text-white">{title}</p>
+  <Link href={href || "#"} className="flex items-center space-x-4 p-3 hover:bg-[#ECEAF4] rounded-xl transition-all group cursor-pointer">
+    <Icon className="w-7 h-7 text-violet-500 group-hover:text-[#6D4AFF]" />
+    <p className="font-medium text-[#2D2D42] group-hover:text-[#181826]">{title}</p>
   </Link>
 )
 
@@ -183,14 +183,14 @@ export default function CommunityPage() {
   }
 
   return (
-    <div className="fixed inset-0 top-16 bg-[#18191A] text-white flex overflow-hidden">
+    <div className="fixed inset-0 top-16 bg-[#18191A] text-[#181826] flex overflow-hidden">
 
       {/* Left Sidebar - Fixed */}
-      <div className="hidden lg:flex flex-col w-[300px] xl:w-[360px] h-full overflow-y-auto pb-4 scrollbar-hide flex-shrink-0 border-r border-zinc-800 bg-[#18191A]">
+      <div className="hidden lg:flex flex-col w-[300px] xl:w-[360px] h-full overflow-y-auto pb-4 scrollbar-hide flex-shrink-0 border-r border-[#181826]/10 bg-[#18191A]">
         <div className="p-4 space-y-2">
           {/* User Profile Link */}
           {user && (
-            <div className="flex items-center space-x-4 p-3 hover:bg-zinc-800 rounded-xl cursor-pointer transition-colors">
+            <div className="flex items-center space-x-4 p-3 hover:bg-[#ECEAF4] rounded-xl cursor-pointer transition-colors">
               <div className="relative w-9 h-9 rounded-full overflow-hidden">
                 <Image
                   src={getValidImageUrl(userProfile?.photoURL, 'avatar')}
@@ -207,13 +207,13 @@ export default function CommunityPage() {
           <SidebarRow Icon={Calendar} title="Tournaments" href="/tournaments" />
           <SidebarRow Icon={Newspaper} title="Game News" href="/news" />
           <SidebarRow Icon={Clock} title="Memories" />
-          <div className="border-b border-zinc-700 my-2" />
-          <h3 className="text-gray-400 font-semibold px-4 mb-2 mt-4 text-lg">Your Games</h3>
+          <div className="border-b border-[#181826]/10 my-2" />
+          <h3 className="text-[#5E5E76] font-semibold px-4 mb-2 mt-4 text-lg">Your Games</h3>
           <SidebarRow Icon={ExternalLink} title="PUBG Mobile" href="/games/pubg" />
           <SidebarRow Icon={ExternalLink} title="Valorant" href="/games/valorant" />
         </div>
 
-        <div className="mt-auto px-4 text-xs text-gray-500 pt-8 pb-4">
+        <div className="mt-auto px-4 text-xs text-[#8C8CA1] pt-8 pb-4">
           Privacy · Terms · Advertising · Cookies · DIU eSports © 2024
         </div>
       </div>
@@ -223,7 +223,7 @@ export default function CommunityPage() {
         <div className="max-w-[680px] mx-auto w-full py-8 px-4">
           {/* Create Post Widget */}
           {user && (
-            <div className="bg-[#242526] rounded-xl p-4 mb-6 shadow-md border border-zinc-700/50">
+            <div className="bg-[#242526] rounded-xl p-4 mb-6 shadow-md border border-[#181826]/10">
               <div className="flex gap-4 mb-4 items-center">
                 <div className="relative w-10 h-10 rounded-full overflow-hidden flex-shrink-0 bg-zinc-700">
                   <Image
@@ -236,7 +236,7 @@ export default function CommunityPage() {
                 <div className="flex-1 bg-[#3A3B3C] hover:bg-[#4E4F50] rounded-full px-4 py-2.5 transition-colors cursor-pointer group" onClick={() => (document.getElementById('post-input') as HTMLInputElement)?.focus()}>
                   <input
                     id="post-input"
-                    className="bg-transparent border-none outline-none text-white placeholder-gray-400 w-full cursor-pointer group-hover:bg-transparent"
+                    className="bg-transparent border-none outline-none text-[#181826] placeholder-gray-400 w-full cursor-pointer group-hover:bg-transparent"
                     placeholder={`What's on your mind, ${userProfile?.displayName?.split(' ')[0]}?`}
                     value={newPostContent}
                     onChange={e => setNewPostContent(e.target.value)}
@@ -256,18 +256,18 @@ export default function CommunityPage() {
                     placeholder="Image URL (optional)"
                     value={newPostImage}
                     onChange={e => setNewPostImage(e.target.value)}
-                    className="bg-[#3A3B3C] border-zinc-600 text-white"
+                    className="bg-[#3A3B3C] border-zinc-600 text-[#181826]"
                   />
                 </motion.div>
               )}
 
-              <div className="border-t border-zinc-700 pt-3 flex justify-between items-center">
+              <div className="border-t border-[#181826]/10 pt-3 flex justify-between items-center">
                 <div className="flex gap-2">
-                  <Button variant="ghost" size="sm" className="text-gray-400 hover:bg-[#3A3B3C] gap-2">
+                  <Button variant="ghost" size="sm" className="text-[#5E5E76] hover:bg-[#3A3B3C] gap-2">
                     <ImageIcon className="text-green-500 w-5 h-5" />
                     Photo/Video
                   </Button>
-                  <Button variant="ghost" size="sm" className="text-gray-400 hover:bg-[#3A3B3C] gap-2 hidden sm:flex">
+                  <Button variant="ghost" size="sm" className="text-[#5E5E76] hover:bg-[#3A3B3C] gap-2 hidden sm:flex">
                     <MessageCircle className="text-blue-500 w-5 h-5" />
                     Tag Friends
                   </Button>
@@ -288,7 +288,7 @@ export default function CommunityPage() {
                 key={post.id}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="bg-[#242526] rounded-xl shadow-md border border-zinc-700/50 overflow-hidden"
+                className="bg-[#242526] rounded-xl shadow-md border border-[#181826]/10 overflow-hidden"
               >
                 {/* Header */}
                 <div className="p-4 flex justify-between items-start">
@@ -302,8 +302,8 @@ export default function CommunityPage() {
                       />
                     </div>
                     <div>
-                      <h4 className="font-semibold text-white hover:underline cursor-pointer">{post.userName}</h4>
-                      <div className="flex items-center text-gray-400 text-xs gap-1">
+                      <h4 className="font-semibold text-[#181826] hover:underline cursor-pointer">{post.userName}</h4>
+                      <div className="flex items-center text-[#5E5E76] text-xs gap-1">
                         <span>{formatDate(post.createdAt)}</span>
                         <span>·</span>
                         <Globe className="w-3 h-3" />
@@ -311,10 +311,10 @@ export default function CommunityPage() {
                     </div>
                   </div>
                   <div className="relative group/menu">
-                    <Button variant="ghost" size="sm" className="text-gray-400 hover:bg-[#3A3B3C] rounded-full h-8 w-8 p-0">
+                    <Button variant="ghost" size="sm" className="text-[#5E5E76] hover:bg-[#3A3B3C] rounded-full h-8 w-8 p-0">
                       <MoreHorizontal />
                     </Button>
-                    <div className="absolute right-0 top-full mt-1 bg-[#242526] border border-zinc-700 rounded-lg shadow-xl overflow-hidden hidden group-hover/menu:block w-40 z-10 transition-all">
+                    <div className="absolute right-0 top-full mt-1 bg-[#242526] border border-[#181826]/10 rounded-lg shadow-xl overflow-hidden hidden group-hover/menu:block w-40 z-10 transition-all">
                       <button
                         onClick={async () => {
                           if (!user) return toast.error('Please login to report');
@@ -330,7 +330,7 @@ export default function CommunityPage() {
                             toast.success('Post reported to admins');
                           } catch (e) { console.error(e); toast.error('Failed to report'); }
                         }}
-                        className="w-full text-left px-4 py-2 text-sm text-red-400 hover:bg-zinc-800 flex items-center gap-2"
+                        className="w-full text-left px-4 py-2 text-sm text-red-400 hover:bg-[#ECEAF4] flex items-center gap-2"
                       >
                         <AlertCircle className="w-4 h-4" /> Report Post
                       </button>
@@ -340,11 +340,11 @@ export default function CommunityPage() {
 
                 {/* Content */}
                 <div className="px-4 pb-2">
-                  <p className="text-white whitespace-pre-wrap leading-relaxed text-[15px]">{post.content}</p>
+                  <p className="text-[#181826] whitespace-pre-wrap leading-relaxed text-[15px]">{post.content}</p>
                 </div>
 
                 {post.imageUrl && (
-                  <div className="relative w-full aspect-video mt-2 bg-black">
+                  <div className="relative w-full aspect-video mt-2 bg-[#F4F3F8]">
                     <Image
                       src={post.imageUrl}
                       alt="Post Content"
@@ -355,12 +355,12 @@ export default function CommunityPage() {
                 )}
 
                 {/* Stats */}
-                <div className="px-4 py-3 flex justify-between items-center text-gray-400 text-sm border-b border-zinc-700 mx-4">
+                <div className="px-4 py-3 flex justify-between items-center text-[#5E5E76] text-sm border-b border-[#181826]/10 mx-4">
                   <div className="flex items-center gap-1">
                     {post.likes.length > 0 && (
                       <>
                         <div className="w-4 h-4 bg-blue-500 rounded-full flex items-center justify-center">
-                          <ThumbsUp className="w-2.5 h-2.5 text-white" />
+                          <ThumbsUp className="w-2.5 h-2.5 text-[#181826]" />
                         </div>
                         <span className="ml-1 hover:underline cursor-pointer">{post.likes.length}</span>
                       </>
@@ -376,7 +376,7 @@ export default function CommunityPage() {
                 <div className="px-2 py-1 flex justify-between items-center mx-2 my-1">
                   <Button
                     variant="ghost"
-                    className={`flex-1 hover:bg-[#3A3B3C] gap-2 ${post.likes.includes(user?.uid || '') ? 'text-blue-500' : 'text-gray-400'}`}
+                    className={`flex-1 hover:bg-[#3A3B3C] gap-2 ${post.likes.includes(user?.uid || '') ? 'text-blue-500' : 'text-[#5E5E76]'}`}
                     onClick={() => handleLike(post.id)}
                   >
                     <ThumbsUp className={`w-5 h-5 ${post.likes.includes(user?.uid || '') ? 'fill-current' : ''}`} />
@@ -384,13 +384,13 @@ export default function CommunityPage() {
                   </Button>
                   <Button
                     variant="ghost"
-                    className="flex-1 hover:bg-[#3A3B3C] gap-2 text-gray-400"
+                    className="flex-1 hover:bg-[#3A3B3C] gap-2 text-[#5E5E76]"
                     onClick={() => setActiveCommentPost(activeCommentPost === post.id ? null : post.id)}
                   >
                     <MessageSquare className="w-5 h-5" />
                     <span className="hidden sm:inline">Comment</span>
                   </Button>
-                  <Button variant="ghost" className="flex-1 hover:bg-[#3A3B3C] gap-2 text-gray-400">
+                  <Button variant="ghost" className="flex-1 hover:bg-[#3A3B3C] gap-2 text-[#5E5E76]">
                     <Share2 className="w-5 h-5" />
                     <span className="hidden sm:inline">Share</span>
                   </Button>
@@ -413,10 +413,10 @@ export default function CommunityPage() {
                             </div>
                             <div>
                               <div className="bg-[#3A3B3C] rounded-2xl px-3 py-2">
-                                <h5 className="font-semibold text-sm text-white">{comment.userName}</h5>
+                                <h5 className="font-semibold text-sm text-[#181826]">{comment.userName}</h5>
                                 <p className="text-sm text-gray-200">{comment.text}</p>
                               </div>
-                              <div className="flex gap-3 text-xs text-gray-500 ml-3 mt-1">
+                              <div className="flex gap-3 text-xs text-[#8C8CA1] ml-3 mt-1">
                                 <button className="hover:underline font-semibold">Like</button>
                                 <button className="hover:underline font-semibold">Reply</button>
                                 <span>{formatDate(comment.createdAt)}</span>
@@ -434,7 +434,7 @@ export default function CommunityPage() {
                           </div>
                           <div className="flex-1 relative">
                             <input
-                              className="w-full bg-[#3A3B3C] rounded-full py-2 pl-3 pr-10 text-white placeholder-gray-400 text-sm focus:outline-none"
+                              className="w-full bg-[#3A3B3C] rounded-full py-2 pl-3 pr-10 text-[#181826] placeholder-gray-400 text-sm focus:outline-none"
                               placeholder="Write a comment..."
                               value={commentText[post.id] || ''}
                               onChange={e => setCommentText({ ...commentText, [post.id]: e.target.value })}
@@ -460,15 +460,15 @@ export default function CommunityPage() {
       </div>
 
       {/* Right Sidebar - Notifications */}
-      <div className="hidden xl:flex flex-col w-[360px] h-full overflow-hidden bg-[#18191A] border-l border-zinc-800 p-4">
+      <div className="hidden xl:flex flex-col w-[360px] h-full overflow-hidden bg-[#18191A] border-l border-[#181826]/10 p-4">
         <div className="mb-4 flex items-center justify-between">
-          <h3 className="text-gray-300 font-semibold text-lg">Notifications</h3>
-          <Bell className="w-5 h-5 text-gray-500" />
+          <h3 className="text-[#2D2D42] font-semibold text-lg">Notifications</h3>
+          <Bell className="w-5 h-5 text-[#8C8CA1]" />
         </div>
 
         <div className="space-y-4 overflow-y-auto pr-2 scrollbar-thin scrollbar-thumb-zinc-700">
           {notifications.map(post => (
-            <div key={post.id} className="flex gap-3 items-start p-2 hover:bg-zinc-800 rounded-lg cursor-pointer transition-colors">
+            <div key={post.id} className="flex gap-3 items-start p-2 hover:bg-[#ECEAF4] rounded-lg cursor-pointer transition-colors">
               <div className="relative w-10 h-10 rounded-full overflow-hidden flex-shrink-0 ring-2 ring-violet-500/20">
                 <Image
                   src={getValidImageUrl(post.userAvatar, 'avatar')}
@@ -479,15 +479,15 @@ export default function CommunityPage() {
                 <div className="absolute bottom-0 right-0 w-3 h-3 bg-blue-500 rounded-full border-2 border-[#18191A]"></div>
               </div>
               <div>
-                <p className="text-sm text-gray-300">
-                  <span className="font-semibold text-white">{post.userName}</span> posted a new update: "{post.content.substring(0, 30)}..."
+                <p className="text-sm text-[#2D2D42]">
+                  <span className="font-semibold text-[#181826]">{post.userName}</span> posted a new update: "{post.content.substring(0, 30)}..."
                 </p>
-                <span className="text-xs text-violet-400 mt-1 block">{formatDate(post.createdAt)}</span>
+                <span className="text-xs text-[#6D4AFF] mt-1 block">{formatDate(post.createdAt)}</span>
               </div>
             </div>
           ))}
           {notifications.length === 0 && (
-            <div className="text-center py-10 text-gray-500">
+            <div className="text-center py-10 text-[#8C8CA1]">
               No recent notifications
             </div>
           )}

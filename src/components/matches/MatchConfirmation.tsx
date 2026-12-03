@@ -25,8 +25,8 @@ export default function MatchConfirmation({ match, captainId, captainName, onSuc
 
     if (!match.result) {
         return (
-            <Card className="p-6 bg-zinc-900/50 border-zinc-500/20">
-                <p className="text-gray-400">No result submitted yet.</p>
+            <Card className="p-6 clay-card border-zinc-500/20">
+                <p className="text-[#5E5E76]">No result submitted yet.</p>
             </Card>
         )
     }
@@ -36,8 +36,8 @@ export default function MatchConfirmation({ match, captainId, captainName, onSuc
 
     if (!isOpponentCaptain) {
         return (
-            <Card className="p-6 bg-zinc-900/50 border-zinc-500/20">
-                <p className="text-gray-400">Only the opponent captain can confirm this result.</p>
+            <Card className="p-6 clay-card border-zinc-500/20">
+                <p className="text-[#5E5E76]">Only the opponent captain can confirm this result.</p>
             </Card>
         )
     }
@@ -80,18 +80,18 @@ export default function MatchConfirmation({ match, captainId, captainName, onSuc
             {/* Header */}
             <Card className="p-6 bg-gradient-to-r from-violet-900/20 to-purple-900/20 border-violet-500/30">
                 <h2 className="text-2xl font-bold mb-2">Confirm Match Result</h2>
-                <p className="text-gray-300">Review the submitted result and confirm or dispute</p>
+                <p className="text-[#2D2D42]">Review the submitted result and confirm or dispute</p>
             </Card>
 
             {/* Submitted By */}
-            <Card className="p-4 bg-zinc-900/50 border-zinc-700">
-                <p className="text-sm text-gray-400">Submitted by</p>
-                <p className="font-semibold text-violet-300">{result.submittedByName}</p>
-                <p className="text-xs text-gray-500">{new Date(result.submittedAt).toLocaleString()}</p>
+            <Card className="p-4 clay-card border-[#181826]/10">
+                <p className="text-sm text-[#5E5E76]">Submitted by</p>
+                <p className="font-semibold text-[#6D4AFF]">{result.submittedByName}</p>
+                <p className="text-xs text-[#8C8CA1]">{new Date(result.submittedAt).toLocaleString()}</p>
             </Card>
 
             {/* Winner */}
-            <Card className="p-6 bg-zinc-900/50 border-zinc-700">
+            <Card className="p-6 clay-card border-[#181826]/10">
                 <h3 className="text-lg font-semibold mb-3">Match Winner</h3>
                 <div className="flex items-center gap-3">
                     <Badge className="bg-yellow-500/20 text-yellow-300 border-yellow-500/30 px-4 py-2 text-lg">
@@ -102,20 +102,20 @@ export default function MatchConfirmation({ match, captainId, captainName, onSuc
             </Card>
 
             {/* Proof */}
-            <Card className="p-6 bg-zinc-900/50 border-zinc-700">
+            <Card className="p-6 clay-card border-[#181826]/10">
                 <h3 className="text-lg font-semibold mb-3">Proof</h3>
                 <div className="space-y-3">
                     <a
                         href={result.proofUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-2 text-violet-400 hover:text-violet-300 transition-colors"
+                        className="flex items-center gap-2 text-[#6D4AFF] hover:text-[#6D4AFF] transition-colors"
                     >
                         <ExternalLink className="w-4 h-4" />
                         View Proof Image/Video
                     </a>
                     {result.proofUrl.match(/\.(jpg|jpeg|png|gif|webp)$/i) && (
-                        <div className="relative w-full h-64 bg-black rounded-lg overflow-hidden">
+                        <div className="relative w-full h-64 bg-[#F4F3F8] rounded-lg overflow-hidden">
                             <Image
                                 src={result.proofUrl}
                                 alt="Match Proof"
@@ -128,19 +128,19 @@ export default function MatchConfirmation({ match, captainId, captainName, onSuc
             </Card>
 
             {/* Team A Stats */}
-            <Card className="p-6 bg-zinc-900/50 border-zinc-700">
+            <Card className="p-6 clay-card border-[#181826]/10">
                 <h3 className="text-lg font-semibold mb-4">{match.teamA.name} Stats</h3>
                 <div className="grid grid-cols-3 gap-4 mb-4">
                     <div>
-                        <p className="text-sm text-gray-400">Placement</p>
-                        <p className="text-2xl font-bold text-violet-300">#{result.teamAStats.placement}</p>
+                        <p className="text-sm text-[#5E5E76]">Placement</p>
+                        <p className="text-2xl font-bold text-[#6D4AFF]">#{result.teamAStats.placement}</p>
                     </div>
                     <div>
-                        <p className="text-sm text-gray-400">Total Points</p>
+                        <p className="text-sm text-[#5E5E76]">Total Points</p>
                         <p className="text-2xl font-bold text-green-400">{result.teamAStats.totalPoints}</p>
                     </div>
                     <div>
-                        <p className="text-sm text-gray-400">Total Kills</p>
+                        <p className="text-sm text-[#5E5E76]">Total Kills</p>
                         <p className="text-2xl font-bold text-red-400">
                             {result.teamAStats.players.reduce((sum, p) => sum + p.kills, 0)}
                         </p>
@@ -149,7 +149,7 @@ export default function MatchConfirmation({ match, captainId, captainName, onSuc
 
                 <div className="space-y-2">
                     {result.teamAStats.players.map((player, index) => (
-                        <div key={index} className="bg-black/50 p-3 rounded-lg flex justify-between items-center">
+                        <div key={index} className="bg-[#FAF9FD] p-3 rounded-lg flex justify-between items-center">
                             <span className="font-medium">{player.displayName}</span>
                             <div className="flex gap-4 text-sm">
                                 <span className="text-green-400">{player.kills} K</span>
@@ -163,19 +163,19 @@ export default function MatchConfirmation({ match, captainId, captainName, onSuc
             </Card>
 
             {/* Team B Stats */}
-            <Card className="p-6 bg-zinc-900/50 border-zinc-700">
+            <Card className="p-6 clay-card border-[#181826]/10">
                 <h3 className="text-lg font-semibold mb-4">{match.teamB.name} Stats</h3>
                 <div className="grid grid-cols-3 gap-4 mb-4">
                     <div>
-                        <p className="text-sm text-gray-400">Placement</p>
-                        <p className="text-2xl font-bold text-violet-300">#{result.teamBStats.placement}</p>
+                        <p className="text-sm text-[#5E5E76]">Placement</p>
+                        <p className="text-2xl font-bold text-[#6D4AFF]">#{result.teamBStats.placement}</p>
                     </div>
                     <div>
-                        <p className="text-sm text-gray-400">Total Points</p>
+                        <p className="text-sm text-[#5E5E76]">Total Points</p>
                         <p className="text-2xl font-bold text-green-400">{result.teamBStats.totalPoints}</p>
                     </div>
                     <div>
-                        <p className="text-sm text-gray-400">Total Kills</p>
+                        <p className="text-sm text-[#5E5E76]">Total Kills</p>
                         <p className="text-2xl font-bold text-red-400">
                             {result.teamBStats.players.reduce((sum, p) => sum + p.kills, 0)}
                         </p>
@@ -184,7 +184,7 @@ export default function MatchConfirmation({ match, captainId, captainName, onSuc
 
                 <div className="space-y-2">
                     {result.teamBStats.players.map((player, index) => (
-                        <div key={index} className="bg-black/50 p-3 rounded-lg flex justify-between items-center">
+                        <div key={index} className="bg-[#FAF9FD] p-3 rounded-lg flex justify-between items-center">
                             <span className="font-medium">{player.displayName}</span>
                             <div className="flex gap-4 text-sm">
                                 <span className="text-green-400">{player.kills} K</span>
@@ -227,7 +227,7 @@ export default function MatchConfirmation({ match, captainId, captainName, onSuc
                             placeholder="Explain why you're disputing this result..."
                             value={disputeReason}
                             onChange={(e) => setDisputeReason(e.target.value)}
-                            className="mb-4 bg-black border-red-500/30"
+                            className="mb-4 bg-[#F4F3F8] border-red-500/30"
                             rows={4}
                         />
                         <div className="flex gap-3">

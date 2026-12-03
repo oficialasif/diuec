@@ -104,7 +104,7 @@ export function ScrollingAnnouncement() {
   if (announcements.length === 0) return null
 
   return (
-    <div className="w-full bg-black/40 backdrop-blur-sm py-4 mb-8 overflow-hidden border-t border-b border-violet-500/20">
+    <div className="w-full bg-[#FAF9FD] backdrop-blur-sm py-4 mb-8 overflow-hidden border-t border-b border-violet-500/20">
       <div className="relative max-w-[100vw] mx-auto">
         <div className="flex items-center justify-center">
           <motion.div

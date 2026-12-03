@@ -50,12 +50,12 @@ export function ImageUpload({ value, onChange, disabled, label = "Upload Image" 
 
     return (
         <div className="space-y-2">
-            <label className="text-sm font-medium text-gray-300 block">
+            <label className="text-sm font-medium text-[#2D2D42] block">
                 {label}
             </label>
 
             {value ? (
-                <div className="relative w-full h-48 bg-zinc-900 rounded-xl overflow-hidden border border-zinc-700 group">
+                <div className="relative w-full h-48 clay-card rounded-xl overflow-hidden border border-[#181826]/10 group">
                     <Image
                         src={value}
                         alt="Uploaded"
@@ -65,7 +65,7 @@ export function ImageUpload({ value, onChange, disabled, label = "Upload Image" 
                     />
                     <button
                         onClick={() => onChange('')}
-                        className="absolute top-2 right-2 p-1 bg-black/50 text-white rounded-full hover:bg-red-500 transition-colors"
+                        className="absolute top-2 right-2 p-1 bg-[#FAF9FD] text-white rounded-full hover:bg-red-500 transition-colors"
                         type="button"
                     >
                         <X className="w-4 h-4" />
@@ -75,9 +75,9 @@ export function ImageUpload({ value, onChange, disabled, label = "Upload Image" 
                 <div
                     onClick={() => !disabled && fileInputRef.current?.click()}
                     className={`
-             border-2 border-dashed border-zinc-700 rounded-xl h-32 
+             border-2 border-dashed border-[#181826]/10 rounded-xl h-32 
              flex flex-col items-center justify-center cursor-pointer 
-             hover:border-violet-500/50 hover:bg-zinc-900/50 transition-all
+             hover:border-violet-500/50 hover:clay-card transition-all
              ${disabled ? 'opacity-50 cursor-not-allowed' : ''}
            `}
                 >
@@ -85,8 +85,8 @@ export function ImageUpload({ value, onChange, disabled, label = "Upload Image" 
                         <div className="animate-spin rounded-full h-6 w-6 border-t-2 border-violet-500"></div>
                     ) : (
                         <>
-                            <Upload className="w-8 h-8 text-zinc-500 mb-2" />
-                            <span className="text-sm text-zinc-500">Click to upload</span>
+                            <Upload className="w-8 h-8 text-[#8C8CA1] mb-2" />
+                            <span className="text-sm text-[#8C8CA1]">Click to upload</span>
                         </>
                     )}
                 </div>

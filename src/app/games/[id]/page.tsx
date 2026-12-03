@@ -166,16 +166,16 @@ export default function GameHubPage() {
 
     if (loading) {
         return (
-            <div className="min-h-screen bg-black text-white pt-20 flex justify-center items-center">
+            <div className="min-h-screen bg-[#F4F3F8] text-[#181826] pt-20 flex justify-center items-center">
                 <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-violet-500"></div>
             </div>
         )
     }
 
-    if (!gameInfo) return <div className="min-h-screen bg-black text-white pt-20 text-center">Game not found</div>
+    if (!gameInfo) return <div className="min-h-screen bg-[#F4F3F8] text-[#181826] pt-20 text-center">Game not found</div>
 
     return (
-        <div className="min-h-screen bg-black text-white pt-20 pb-12">
+        <div className="min-h-screen bg-[#F4F3F8] text-[#181826] pt-20 pb-12">
             {/* Hero */}
             <div className="relative h-64 w-full mb-12">
                 <div className="absolute inset-0 bg-gradient-to-r from-violet-900 via-black to-black opacity-80" />
@@ -184,7 +184,7 @@ export default function GameHubPage() {
                 )}
                 <div className="container mx-auto px-4 h-full flex items-center relative z-10">
                     <div className="flex items-center gap-6">
-                        <div className="w-24 h-24 bg-zinc-800 rounded-2xl flex items-center justify-center border-2 border-violet-500 shadow-xl overflow-hidden relative">
+                        <div className="w-24 h-24 bg-[#ECEAF4] rounded-2xl flex items-center justify-center border-2 border-violet-500 shadow-xl overflow-hidden relative">
                             {gameInfo.icon ? (
                                 <Image src={getValidImageUrl(gameInfo.icon, 'game')} alt={gameInfo.displayName} fill className="object-cover" />
                             ) : (
@@ -193,7 +193,7 @@ export default function GameHubPage() {
                         </div>
                         <div>
                             <h1 className="text-5xl font-bold mb-2">{gameInfo.displayName}</h1>
-                            <p className="text-gray-400">Official Game Hub • Active Tournaments: {tournaments.length}</p>
+                            <p className="text-[#5E5E76]">Official Game Hub • Active Tournaments: {tournaments.length}</p>
                         </div>
                     </div>
                 </div>
@@ -209,26 +209,26 @@ export default function GameHubPage() {
                         {tournaments.length > 0 ? (
                             <div className="grid gap-4">
                                 {tournaments.map(t => (
-                                    <div key={t.id} className="bg-zinc-900 border border-zinc-800 p-6 rounded-xl hover:border-violet-500 transition-all group">
+                                    <div key={t.id} className="clay-card border border-[#181826]/10 p-6 rounded-xl hover:border-violet-500 transition-all group">
                                         <div className="flex justify-between items-start mb-4">
                                             <div>
                                                 {/* Removed Link to avoid style issues/confusion. Title triggers nothing or could trigger details. */}
-                                                <h3 className="font-bold text-xl text-white mb-1">
-                                                    {t.title || <span className="text-gray-500 italic">Untitled Tournament</span>}
+                                                <h3 className="font-bold text-xl text-[#181826] mb-1">
+                                                    {t.title || <span className="text-[#8C8CA1] italic">Untitled Tournament</span>}
                                                 </h3>
-                                                <p className="text-gray-400 text-sm line-clamp-2">{t.description}</p>
+                                                <p className="text-[#5E5E76] text-sm line-clamp-2">{t.description}</p>
                                             </div>
-                                            <span className={`px-2 py-1 rounded text-xs font-bold uppercase ${t.status === 'upcoming' || t.status === 'ongoing' ? 'bg-green-900/50 text-green-400' : 'bg-zinc-800 text-gray-500'
+                                            <span className={`px-2 py-1 rounded text-xs font-bold uppercase ${t.status === 'upcoming' || t.status === 'ongoing' ? 'bg-green-900/50 text-green-400' : 'bg-[#ECEAF4] text-[#8C8CA1]'
                                                 }`}>
                                                 {t.status}
                                             </span>
                                         </div>
 
-                                        <div className="flex flex-wrap gap-4 text-sm text-gray-400 mb-6">
+                                        <div className="flex flex-wrap gap-4 text-sm text-[#5E5E76] mb-6">
                                             <span className="flex items-center gap-1"><Calendar className="w-4 h-4 text-violet-500" /> {new Date((t.startDate as any).seconds * 1000).toLocaleDateString()}</span>
                                             <span className="flex items-center gap-1"><Users className="w-4 h-4 text-violet-500" /> {t.registeredTeams}/{t.maxTeams} Teams</span>
                                             <span className="flex items-center gap-1"><Trophy className="w-4 h-4 text-violet-500" /> {t.prizePool}</span>
-                                            <span className="bg-zinc-800 px-2 rounded">{t.format}</span>
+                                            <span className="bg-[#ECEAF4] px-2 rounded">{t.format}</span>
                                         </div>
 
                                         <div className="flex gap-3">
@@ -247,9 +247,9 @@ export default function GameHubPage() {
                                 ))}
                             </div>
                         ) : (
-                            <div className="text-center py-12 bg-zinc-900/50 rounded-xl border border-zinc-800">
+                            <div className="text-center py-12 clay-card rounded-xl border border-[#181826]/10">
                                 <Trophy className="w-12 h-12 text-gray-600 mx-auto mb-4" />
-                                <p className="text-gray-400">No active tournaments for {gameInfo.displayName} at the moment.</p>
+                                <p className="text-[#5E5E76]">No active tournaments for {gameInfo.displayName} at the moment.</p>
                                 <Button className="mt-4" variant="outline">Browse All Games</Button>
                             </div>
                         )}
@@ -258,11 +258,11 @@ export default function GameHubPage() {
 
                 {/* Sidebar */}
                 <div className="space-y-6">
-                    <div className="bg-zinc-900 border border-zinc-800 p-6 rounded-xl">
+                    <div className="clay-card border border-[#181826]/10 p-6 rounded-xl">
                         <h3 className="font-bold mb-4 flex items-center gap-2">
                             <Users className="text-blue-500" /> Top Teams
                         </h3>
-                        <p className="text-sm text-gray-500 mb-4">Top rated teams in DIU for {gameInfo.displayName}</p>
+                        <p className="text-sm text-[#8C8CA1] mb-4">Top rated teams in DIU for {gameInfo.displayName}</p>
                         <div className="space-y-2">
                             <p className="text-xs text-gray-600 italic">Leaderboard coming soon...</p>
                         </div>
@@ -270,19 +270,19 @@ export default function GameHubPage() {
 
                     {/* Standard Rules Section */}
                     {gameInfo && GAME_RULES[gameInfo.name] && (
-                        <div className="bg-zinc-900 border border-zinc-800 p-6 rounded-xl">
+                        <div className="clay-card border border-[#181826]/10 p-6 rounded-xl">
                             <h3 className="font-bold mb-4 flex items-center gap-2">
                                 <Swords className="text-violet-500 w-5 h-5" /> Standard Rules
                             </h3>
-                            <div className="space-y-4 text-sm text-gray-400">
+                            <div className="space-y-4 text-sm text-[#5E5E76]">
                                 <div>
-                                    <p className="font-semibold text-gray-300 mb-1">Format</p>
+                                    <p className="font-semibold text-[#2D2D42] mb-1">Format</p>
                                     <p>{GAME_RULES[gameInfo.name].format}</p>
                                 </div>
 
                                 {GAME_RULES[gameInfo.name].matchRules.length > 0 && (
                                     <div>
-                                        <p className="font-semibold text-gray-300 mb-1">Match Settings</p>
+                                        <p className="font-semibold text-[#2D2D42] mb-1">Match Settings</p>
                                         <ul className="list-disc list-inside space-y-1">
                                             {GAME_RULES[gameInfo.name].matchRules.map((rule, i) => (
                                                 <li key={i}>{rule}</li>
@@ -293,7 +293,7 @@ export default function GameHubPage() {
 
                                 {GAME_RULES[gameInfo.name].pointSystem && (
                                     <div>
-                                        <p className="font-semibold text-gray-300 mb-1">Point System</p>
+                                        <p className="font-semibold text-[#2D2D42] mb-1">Point System</p>
                                         <ul className="list-disc list-inside space-y-1">
                                             {GAME_RULES[gameInfo.name].pointSystem!.map((point, i) => (
                                                 <li key={i}>{point}</li>

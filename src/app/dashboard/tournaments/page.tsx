@@ -170,17 +170,17 @@ export default function TournamentsManagement() {
         placeholder="Tournament Title"
         value={formData.title}
         onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-        className="bg-black border-violet-500/20"
+        className="bg-[#F4F3F8] border-violet-500/20"
       />
 
       <div className="grid grid-cols-2 gap-4">
         <div>
-          <label className="text-xs text-gray-400 mb-1 block">Game</label>
+          <label className="text-xs text-[#5E5E76] mb-1 block">Game</label>
           <Select
             value={formData.game}
             onValueChange={(val) => setFormData({ ...formData, game: val })}
           >
-            <SelectTrigger className="bg-black border-violet-500/20">
+            <SelectTrigger className="bg-[#F4F3F8] border-violet-500/20">
               <SelectValue placeholder="Select Game" />
             </SelectTrigger>
             <SelectContent>
@@ -194,12 +194,12 @@ export default function TournamentsManagement() {
           </Select>
         </div>
         <div>
-          <label className="text-xs text-gray-400 mb-1 block">Format</label>
+          <label className="text-xs text-[#5E5E76] mb-1 block">Format</label>
           <Select
             value={formData.format}
             onValueChange={(val: any) => setFormData({ ...formData, format: val, teamSize: val === 'SOLO' ? 1 : val === 'DUO' ? 2 : val === 'TRIO' ? 3 : 5 })}
           >
-            <SelectTrigger className="bg-black border-violet-500/20">
+            <SelectTrigger className="bg-[#F4F3F8] border-violet-500/20">
               <SelectValue placeholder="Format" />
             </SelectTrigger>
             <SelectContent>
@@ -213,12 +213,12 @@ export default function TournamentsManagement() {
 
       <div className="grid grid-cols-2 gap-4">
         <div>
-          <label className="text-xs text-gray-400 mb-1 block">Type</label>
+          <label className="text-xs text-[#5E5E76] mb-1 block">Type</label>
           <Select
             value={formData.type}
             onValueChange={(val: any) => setFormData({ ...formData, type: val })}
           >
-            <SelectTrigger className="bg-black border-violet-500/20">
+            <SelectTrigger className="bg-[#F4F3F8] border-violet-500/20">
               <SelectValue placeholder="Type" />
             </SelectTrigger>
             <SelectContent>
@@ -228,12 +228,12 @@ export default function TournamentsManagement() {
           </Select>
         </div>
         <div>
-          <label className="text-xs text-gray-400 mb-1 block">Team Size</label>
+          <label className="text-xs text-[#5E5E76] mb-1 block">Team Size</label>
           <Input
             type="number"
             value={formData.teamSize}
             onChange={(e) => setFormData({ ...formData, teamSize: parseInt(e.target.value) })}
-            className="bg-black border-violet-500/20"
+            className="bg-[#F4F3F8] border-violet-500/20"
           />
         </div>
       </div>
@@ -242,82 +242,82 @@ export default function TournamentsManagement() {
         placeholder="Banner Image URL"
         value={formData.image}
         onChange={(e) => setFormData({ ...formData, image: e.target.value })}
-        className="bg-black border-violet-500/20"
+        className="bg-[#F4F3F8] border-violet-500/20"
       />
 
       <Textarea
         placeholder="Description"
         value={formData.description}
         onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-        className="bg-black border-violet-500/20"
+        className="bg-[#F4F3F8] border-violet-500/20"
       />
 
       <div className="grid grid-cols-2 gap-4">
         <div>
-          <label className="text-xs text-gray-400 mb-1 block">Start Date</label>
+          <label className="text-xs text-[#5E5E76] mb-1 block">Start Date</label>
           <Input
             type="datetime-local"
             value={formData.startDate}
             onChange={(e) => setFormData({ ...formData, startDate: e.target.value })}
-            className="bg-black border-violet-500/20"
+            className="bg-[#F4F3F8] border-violet-500/20"
           />
         </div>
         <div>
-          <label className="text-xs text-gray-400 mb-1 block">End Date</label>
+          <label className="text-xs text-[#5E5E76] mb-1 block">End Date</label>
           <Input
             type="datetime-local"
             value={formData.endDate}
             onChange={(e) => setFormData({ ...formData, endDate: e.target.value })}
-            className="bg-black border-violet-500/20"
+            className="bg-[#F4F3F8] border-violet-500/20"
           />
         </div>
       </div>
 
       <div className="grid grid-cols-2 gap-4">
         <div>
-          <label className="text-xs text-gray-400 mb-1 block">Reg. Start</label>
+          <label className="text-xs text-[#5E5E76] mb-1 block">Reg. Start</label>
           <Input
             type="datetime-local"
             value={formData.registrationStart}
             onChange={(e) => setFormData({ ...formData, registrationStart: e.target.value })}
-            className="bg-black border-violet-500/20"
+            className="bg-[#F4F3F8] border-violet-500/20"
           />
         </div>
         <div>
-          <label className="text-xs text-gray-400 mb-1 block">Reg. End</label>
+          <label className="text-xs text-[#5E5E76] mb-1 block">Reg. End</label>
           <Input
             type="datetime-local"
             value={formData.registrationEnd}
             onChange={(e) => setFormData({ ...formData, registrationEnd: e.target.value })}
-            className="bg-black border-violet-500/20"
+            className="bg-[#F4F3F8] border-violet-500/20"
           />
         </div>
       </div>
 
       <div className="grid grid-cols-3 gap-4">
         <div>
-          <label className="text-xs text-gray-400 mb-1 block">Max Teams</label>
+          <label className="text-xs text-[#5E5E76] mb-1 block">Max Teams</label>
           <Input
             type="number"
             value={formData.maxTeams}
             onChange={(e) => setFormData({ ...formData, maxTeams: parseInt(e.target.value) })}
-            className="bg-black border-violet-500/20"
+            className="bg-[#F4F3F8] border-violet-500/20"
           />
         </div>
         <div>
-          <label className="text-xs text-gray-400 mb-1 block">Prize Pool</label>
+          <label className="text-xs text-[#5E5E76] mb-1 block">Prize Pool</label>
           <Input
             value={formData.prizePool}
             onChange={(e) => setFormData({ ...formData, prizePool: e.target.value })}
-            className="bg-black border-violet-500/20"
+            className="bg-[#F4F3F8] border-violet-500/20"
           />
         </div>
         <div>
-          <label className="text-xs text-gray-400 mb-1 block">Entry Fee</label>
+          <label className="text-xs text-[#5E5E76] mb-1 block">Entry Fee</label>
           <Input
             value={formData.entryFee}
             onChange={(e) => setFormData({ ...formData, entryFee: e.target.value })}
-            className="bg-black border-violet-500/20"
+            className="bg-[#F4F3F8] border-violet-500/20"
           />
         </div>
       </div>
@@ -334,7 +334,7 @@ export default function TournamentsManagement() {
                 updatedRules[index] = e.target.value
                 setFormData({ ...formData, rules: updatedRules })
               }}
-              className="bg-black border-violet-500/20"
+              className="bg-[#F4F3F8] border-violet-500/20"
             />
             {index === formData.rules.length - 1 && (
               <Button
@@ -354,16 +354,16 @@ export default function TournamentsManagement() {
     <AdminRouteGuard>
       <div className="p-6">
         <div className="flex justify-between items-center mb-6">
-          <h1 className="text-2xl font-bold text-white">Tournaments Management</h1>
+          <h1 className="text-2xl font-bold text-[#181826]">Tournaments Management</h1>
           <div className="flex items-center gap-4">
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-[#5E5E76] w-4 h-4" />
               <Input
                 type="text"
                 placeholder="Search tournaments..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="pl-10 bg-black border-violet-500/20 text-white w-64"
+                className="pl-10 bg-[#F4F3F8] border-violet-500/20 text-[#181826] w-64"
               />
             </div>
             <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
@@ -373,7 +373,7 @@ export default function TournamentsManagement() {
                   Add Tournament
                 </Button>
               </DialogTrigger>
-              <DialogContent className="bg-black/95 border border-violet-500/20 text-white max-w-2xl">
+              <DialogContent className="bg-white/95 border border-violet-500/20 text-[#181826] max-w-2xl">
                 <DialogHeader>
                   <DialogTitle>Add New Tournament</DialogTitle>
                 </DialogHeader>
@@ -391,13 +391,13 @@ export default function TournamentsManagement() {
 
         <div className="space-y-6">
           {loading ? (
-            <div className="text-center py-12 text-gray-400">Loading...</div>
+            <div className="text-center py-12 text-[#5E5E76]">Loading...</div>
           ) : (
             <>
               {filteredTournaments.map((tournament) => (
                 <div
                   key={tournament.id}
-                  className="bg-black/50 rounded-lg border border-violet-500/20 p-6"
+                  className="bg-[#FAF9FD] rounded-lg border border-violet-500/20 p-6"
                 >
                   <div className="flex gap-6">
                     {tournament.image && (
@@ -414,16 +414,16 @@ export default function TournamentsManagement() {
                       <div className="flex items-start justify-between mb-4">
                         <div>
                           <div className="flex items-center gap-2 mb-1">
-                            <h3 className="text-xl font-semibold text-white">{tournament.title}</h3>
-                            <span className="text-xs bg-violet-500/20 text-violet-300 px-2 py-0.5 rounded">{tournament.game} / {tournament.format}</span>
+                            <h3 className="text-xl font-semibold text-[#181826]">{tournament.title}</h3>
+                            <span className="text-xs bg-violet-500/20 text-[#6D4AFF] px-2 py-0.5 rounded">{tournament.game} / {tournament.format}</span>
                           </div>
-                          <p className="text-gray-400 mt-1 line-clamp-2">{tournament.description}</p>
+                          <p className="text-[#5E5E76] mt-1 line-clamp-2">{tournament.description}</p>
                         </div>
                         <div className="flex items-center gap-2">
                           <Button
                             variant="ghost"
                             size="sm"
-                            className="text-violet-400 hover:text-violet-500 hover:bg-violet-500/10"
+                            className="text-[#6D4AFF] hover:text-violet-500 hover:bg-violet-500/10"
                             onClick={() => handleEditClick(tournament)}
                           >
                             <Edit2 className="w-4 h-4" />
@@ -432,7 +432,7 @@ export default function TournamentsManagement() {
                             <Button
                               variant="ghost"
                               size="sm"
-                              className="text-white hover:text-violet-400 hover:bg-violet-500/10"
+                              className="text-white hover:text-[#6D4AFF] hover:bg-violet-500/10"
                               title="View Brackets"
                             >
                               <Swords className="w-4 h-4" />
@@ -450,19 +450,19 @@ export default function TournamentsManagement() {
                       </div>
 
                       <div className="grid grid-cols-2 gap-4 mb-4 text-sm">
-                        <div className="flex items-center gap-2 text-gray-400">
+                        <div className="flex items-center gap-2 text-[#5E5E76]">
                           <Calendar className="w-4 h-4" />
                           <span>{formatDate(tournament.startDate)} - {formatDate(tournament.endDate)}</span>
                         </div>
-                        <div className="flex items-center gap-2 text-gray-400">
+                        <div className="flex items-center gap-2 text-[#5E5E76]">
                           <Users className="w-4 h-4" />
                           <span>{tournament.registeredTeams} / {tournament.maxTeams} Teams</span>
                         </div>
-                        <div className="flex items-center gap-2 text-gray-400">
+                        <div className="flex items-center gap-2 text-[#5E5E76]">
                           <Trophy className="w-4 h-4" />
                           <span>Pool: {tournament.prizePool}</span>
                         </div>
-                        <div className="flex items-center gap-2 text-gray-400">
+                        <div className="flex items-center gap-2 text-[#5E5E76]">
                           <DollarSign className="w-4 h-4" />
                           <span>Fee: {tournament.entryFee}</span>
                         </div>
@@ -472,7 +472,7 @@ export default function TournamentsManagement() {
 
                   {editingId === tournament.id && (
                     <div className="space-y-4 mt-6 border-t border-violet-500/20 pt-6">
-                      <h4 className="text-lg font-semibold text-white mb-4">Edit Tournament</h4>
+                      <h4 className="text-lg font-semibold text-[#181826] mb-4">Edit Tournament</h4>
                       <TournamentFormFields />
                       <div className="flex gap-2 justify-end mt-4">
                         <Button
@@ -494,7 +494,7 @@ export default function TournamentsManagement() {
               ))}
 
               {filteredTournaments.length === 0 && (
-                <div className="text-center py-12 text-gray-400">
+                <div className="text-center py-12 text-[#5E5E76]">
                   No tournaments found
                 </div>
               )}

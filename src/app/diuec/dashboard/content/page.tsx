@@ -26,20 +26,15 @@ export default function ContentPage() {
 
     return (
         <div className="space-y-6">
-            <div>
-                <h1 className="text-3xl font-bold text-white mb-2">Content Management</h1>
-                <p className="text-gray-400">Manage home page content</p>
-            </div>
-
             {/* Tabs */}
-            <div className="flex gap-4 border-b border-zinc-800 pb-2 overflow-x-auto">
+            <div className="flex gap-4 border-b border-[#181826]/10 pb-2 overflow-x-auto">
                 {['committee', 'gallery', 'sponsors'].map((tab) => (
                     <button
                         key={tab}
                         onClick={() => setActiveTab(tab as any)}
                         className={`px-4 py-2 text-sm font-medium rounded-lg transition-colors capitalize ${activeTab === tab
                             ? 'bg-violet-600 text-white'
-                            : 'text-gray-400 hover:text-white hover:bg-zinc-800'
+                            : 'text-[#5E5E76] hover:text-[#181826] hover:bg-[#ECEAF4]'
                             }`}
                     >
                         {tab}
@@ -47,7 +42,7 @@ export default function ContentPage() {
                 ))}
             </div>
 
-            <div className="bg-zinc-900/50 border border-zinc-800 rounded-xl p-6 min-h-[500px]">
+            <div className="clay-card border border-[#181826]/10 rounded-xl p-6 min-h-[500px]">
                 {activeTab === 'committee' && <CommitteeManager />}
                 {activeTab === 'gallery' && <GalleryManager />}
                 {activeTab === 'sponsors' && <SponsorsManager />}
@@ -135,45 +130,45 @@ function CommitteeManager() {
     return (
         <div className="space-y-8">
             <div className="flex justify-between items-center">
-                <h2 className="text-xl font-bold text-white">Committee Members</h2>
+                <h2 className="text-xl font-bold text-[#181826]">Committee Members</h2>
                 <Button onClick={() => { resetForm(); setIsEditing(true) }}>
                     <Plus className="w-4 h-4 mr-2" /> Add Member
                 </Button>
             </div>
 
             {isEditing && (
-                <form onSubmit={handleSubmit} className="bg-black/40 p-6 rounded-lg border border-zinc-800 space-y-4">
+                <form onSubmit={handleSubmit} className="bg-[#FAF9FD] p-6 rounded-lg border border-[#181826]/10 space-y-4">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
-                            <label className="block text-sm text-gray-400 mb-1">Name</label>
+                            <label className="block text-sm text-[#5E5E76] mb-1">Name</label>
                             <input
-                                className="w-full bg-zinc-800 border-zinc-700 rounded-md p-2 text-white"
+                                className="w-full bg-[#ECEAF4] border-[#181826]/10 rounded-md p-2 text-[#181826]"
                                 value={formData.name}
                                 onChange={e => setFormData({ ...formData, name: e.target.value })}
                                 required
                             />
                         </div>
                         <div>
-                            <label className="block text-sm text-gray-400 mb-1">Role</label>
+                            <label className="block text-sm text-[#5E5E76] mb-1">Role</label>
                             <input
-                                className="w-full bg-zinc-800 border-zinc-700 rounded-md p-2 text-white"
+                                className="w-full bg-[#ECEAF4] border-[#181826]/10 rounded-md p-2 text-[#181826]"
                                 value={formData.role}
                                 onChange={e => setFormData({ ...formData, role: e.target.value })}
                                 required
                             />
                         </div>
                         <div>
-                            <label className="block text-sm text-gray-400 mb-1">Order</label>
+                            <label className="block text-sm text-[#5E5E76] mb-1">Order</label>
                             <input
                                 type="number"
-                                className="w-full bg-zinc-800 border-zinc-700 rounded-md p-2 text-white"
+                                className="w-full bg-[#ECEAF4] border-[#181826]/10 rounded-md p-2 text-[#181826]"
                                 value={formData.order}
                                 onChange={e => setFormData({ ...formData, order: parseInt(e.target.value) })}
                                 required
                             />
                         </div>
                         <div>
-                            <label className="block text-sm text-gray-400 mb-1">Image (Optional - Upload or URL)</label>
+                            <label className="block text-sm text-[#5E5E76] mb-1">Image (Optional - Upload or URL)</label>
                             <div className="flex flex-col gap-2">
                                 <div className="flex gap-2">
                                     <input
@@ -184,7 +179,7 @@ function CommitteeManager() {
                                     />
                                     <label
                                         htmlFor="committee-upload"
-                                        className="flex-1 bg-zinc-800 border border-zinc-700 rounded-md p-2 text-gray-400 cursor-pointer hover:bg-zinc-700 flex items-center justify-center gap-2"
+                                        className="flex-1 bg-[#ECEAF4] border border-[#181826]/10 rounded-md p-2 text-[#5E5E76] cursor-pointer hover:bg-[#E4E1F0] flex items-center justify-center gap-2"
                                     >
                                         <Upload className="w-4 h-4" />
                                         {uploading ? 'Uploading...' : 'Upload File'}
@@ -192,12 +187,12 @@ function CommitteeManager() {
                                 </div>
                                 <input
                                     placeholder="Or paste image URL"
-                                    className="w-full bg-zinc-800 border-zinc-700 rounded-md p-2 text-white text-sm"
+                                    className="w-full bg-[#ECEAF4] border-[#181826]/10 rounded-md p-2 text-[#181826] text-sm"
                                     value={formData.image}
                                     onChange={e => setFormData({ ...formData, image: e.target.value })}
                                 />
                                 {formData.image && (
-                                    <div className="relative w-full h-32 rounded overflow-hidden border border-zinc-700 bg-black/20">
+                                    <div className="relative w-full h-32 rounded overflow-hidden border border-[#181826]/10 bg-[#F4F3F8]/20">
                                         <Image src={formData.image} alt="preview" fill className="object-contain" />
                                     </div>
                                 )}
@@ -216,18 +211,18 @@ function CommitteeManager() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {members.map(member => (
-                    <div key={member.id} className="bg-zinc-800/50 p-4 rounded-lg flex items-center gap-4 group">
+                    <div key={member.id} className="bg-[#ECEAF4] p-4 rounded-lg flex items-center gap-4 group">
                         <div className="relative w-16 h-16 rounded-full overflow-hidden border-2 border-violet-500/30">
                             {member.image ? (
                                 <Image src={member.image} alt={member.name} fill className="object-cover" />
                             ) : (
-                                <div className="w-full h-full bg-zinc-700 flex items-center justify-center text-xs text-gray-400">No Img</div>
+                                <div className="w-full h-full bg-zinc-700 flex items-center justify-center text-xs text-[#5E5E76]">No Img</div>
                             )}
                         </div>
                         <div className="flex-1">
-                            <h3 className="font-bold text-white">{member.name}</h3>
-                            <p className="text-sm text-violet-400">{member.role}</p>
-                            <p className="text-xs text-gray-500">Order: {member.order}</p>
+                            <h3 className="font-bold text-[#181826]">{member.name}</h3>
+                            <p className="text-sm text-[#6D4AFF]">{member.role}</p>
+                            <p className="text-xs text-[#8C8CA1]">Order: {member.order}</p>
                         </div>
                         <div className="opacity-0 group-hover:opacity-100 transition-opacity flex gap-2">
                             <button
@@ -318,32 +313,32 @@ function GalleryManager() {
 
     return (
         <div className="space-y-8">
-            <h2 className="text-xl font-bold text-white">Gallery</h2>
+            <h2 className="text-xl font-bold text-[#181826]">Gallery</h2>
 
-            <form onSubmit={handleSubmit} className="bg-black/40 p-6 rounded-lg border border-zinc-800 flex gap-4 items-end">
+            <form onSubmit={handleSubmit} className="bg-[#FAF9FD] p-6 rounded-lg border border-[#181826]/10 flex gap-4 items-end">
                 <div className="flex-1">
-                    <label className="block text-sm text-gray-400 mb-1">Title (Optional)</label>
+                    <label className="block text-sm text-[#5E5E76] mb-1">Title (Optional)</label>
                     <input
-                        className="w-full bg-zinc-800 border-zinc-700 rounded-md p-2 text-white"
+                        className="w-full bg-[#ECEAF4] border-[#181826]/10 rounded-md p-2 text-[#181826]"
                         value={formData.title}
                         onChange={e => setFormData({ ...formData, title: e.target.value })}
                     />
                 </div>
                 <div className="flex-1">
-                    <label className="block text-sm text-gray-400 mb-1">Image (Optional - Upload or URL)</label>
+                    <label className="block text-sm text-[#5E5E76] mb-1">Image (Optional - Upload or URL)</label>
                     <div className="flex flex-col gap-2">
                         <div className="flex gap-2">
                             <input type="file" onChange={handleImageUpload} className="hidden" id="gallery-upload" />
                             <label
                                 htmlFor="gallery-upload"
-                                className="flex-1 bg-zinc-800 border border-zinc-700 rounded-md p-2 text-gray-400 cursor-pointer hover:bg-zinc-700 flex items-center justify-center gap-2"
+                                className="flex-1 bg-[#ECEAF4] border border-[#181826]/10 rounded-md p-2 text-[#5E5E76] cursor-pointer hover:bg-[#E4E1F0] flex items-center justify-center gap-2"
                             >
                                 <Upload className="w-4 h-4" /> {uploading ? '...' : 'Upload File'}
                             </label>
                         </div>
                         <input
                             placeholder="Or paste image URL"
-                            className="w-full bg-zinc-800 border-zinc-700 rounded-md p-2 text-white text-sm"
+                            className="w-full bg-[#ECEAF4] border-[#181826]/10 rounded-md p-2 text-[#181826] text-sm"
                             value={formData.imageUrl}
                             onChange={e => setFormData({ ...formData, imageUrl: e.target.value })}
                         />
@@ -355,20 +350,20 @@ function GalleryManager() {
             </form>
 
             {formData.imageUrl && (
-                <div className="w-full h-32 relative rounded-lg overflow-hidden border border-zinc-700">
+                <div className="w-full h-32 relative rounded-lg overflow-hidden border border-[#181826]/10">
                     <Image src={formData.imageUrl} alt="Preview" fill className="object-cover" />
                 </div>
             )}
 
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 {images.map(img => (
-                    <div key={img.id} className="group relative aspect-[3/4] rounded-lg overflow-hidden bg-zinc-800">
+                    <div key={img.id} className="group relative aspect-[3/4] rounded-lg overflow-hidden bg-[#ECEAF4]">
                         {img.imageUrl ? (
                             <Image src={img.imageUrl} alt={img.title} fill className="object-cover transition-transform group-hover:scale-110" />
                         ) : (
-                            <div className="w-full h-full bg-zinc-700 flex items-center justify-center text-gray-500">No Img</div>
+                            <div className="w-full h-full bg-zinc-700 flex items-center justify-center text-[#8C8CA1]">No Img</div>
                         )}
-                        <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <div className="absolute inset-0 bg-[#FAF9FD] opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                             <button
                                 onClick={() => handleDelete(img.id)}
                                 className="p-2 bg-red-500 rounded-full text-white hover:bg-red-600"
@@ -377,7 +372,7 @@ function GalleryManager() {
                             </button>
                         </div>
                         {img.title && (
-                            <div className="absolute bottom-0 left-0 right-0 p-2 bg-black/60 text-white text-xs truncate">
+                            <div className="absolute bottom-0 left-0 right-0 p-2 bg-[#FAF9FD] text-[#181826] text-xs truncate">
                                 {img.title}
                             </div>
                         )}
@@ -452,41 +447,41 @@ function SponsorsManager() {
 
     return (
         <div className="space-y-8">
-            <h2 className="text-xl font-bold text-white">Sponsors</h2>
+            <h2 className="text-xl font-bold text-[#181826]">Sponsors</h2>
 
-            <form onSubmit={handleSubmit} className="bg-black/40 p-6 rounded-lg border border-zinc-800 gap-4 grid grid-cols-1 md:grid-cols-4">
+            <form onSubmit={handleSubmit} className="bg-[#FAF9FD] p-6 rounded-lg border border-[#181826]/10 gap-4 grid grid-cols-1 md:grid-cols-4">
                 <div>
-                    <label className="block text-sm text-gray-400 mb-1">Name</label>
+                    <label className="block text-sm text-[#5E5E76] mb-1">Name</label>
                     <input
-                        className="w-full bg-zinc-800 border-zinc-700 rounded-md p-2 text-white"
+                        className="w-full bg-[#ECEAF4] border-[#181826]/10 rounded-md p-2 text-[#181826]"
                         value={formData.name}
                         onChange={e => setFormData({ ...formData, name: e.target.value })}
                         required
                     />
                 </div>
                 <div>
-                    <label className="block text-sm text-gray-400 mb-1">Website (Optional)</label>
+                    <label className="block text-sm text-[#5E5E76] mb-1">Website (Optional)</label>
                     <input
-                        className="w-full bg-zinc-800 border-zinc-700 rounded-md p-2 text-white"
+                        className="w-full bg-[#ECEAF4] border-[#181826]/10 rounded-md p-2 text-[#181826]"
                         value={formData.website}
                         onChange={e => setFormData({ ...formData, website: e.target.value })}
                     />
                 </div>
                 <div>
-                    <label className="block text-sm text-gray-400 mb-1">Logo (Optional - Upload or URL)</label>
+                    <label className="block text-sm text-[#5E5E76] mb-1">Logo (Optional - Upload or URL)</label>
                     <div className="flex flex-col gap-2">
                         <div className="flex gap-2">
                             <input type="file" onChange={handleImageUpload} className="hidden" id="sponsor-upload" />
                             <label
                                 htmlFor="sponsor-upload"
-                                className="flex-1 bg-zinc-800 border border-zinc-700 rounded-md p-2 text-gray-400 cursor-pointer hover:bg-zinc-700 flex items-center justify-center gap-2"
+                                className="flex-1 bg-[#ECEAF4] border border-[#181826]/10 rounded-md p-2 text-[#5E5E76] cursor-pointer hover:bg-[#E4E1F0] flex items-center justify-center gap-2"
                             >
                                 <Upload className="w-4 h-4" /> {uploading ? '...' : 'Upload File'}
                             </label>
                         </div>
                         <input
                             placeholder="Or paste URL"
-                            className="w-full bg-zinc-800 border-zinc-700 rounded-md p-2 text-white text-sm"
+                            className="w-full bg-[#ECEAF4] border-[#181826]/10 rounded-md p-2 text-[#181826] text-sm"
                             value={formData.logo}
                             onChange={e => setFormData({ ...formData, logo: e.target.value })}
                         />
@@ -506,7 +501,7 @@ function SponsorsManager() {
                             {sponsor.logo ? (
                                 <Image src={sponsor.logo} alt={sponsor.name} fill className="object-contain" />
                             ) : (
-                                <span className="text-xs text-gray-500">{sponsor.name}</span>
+                                <span className="text-xs text-[#8C8CA1]">{sponsor.name}</span>
                             )}
                         </div>
                         <button

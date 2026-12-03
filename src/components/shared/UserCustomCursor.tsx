@@ -95,15 +95,6 @@ export default function UserCustomCursor() {
                     </svg>
                 )}
             </div>
-
-            {/* Cursor Trail Effect - Yellow */}
-            <div
-                className="user-cursor-trail"
-                style={{
-                    left: `${position.x}px`,
-                    top: `${position.y}px`,
-                }}
-            />
         </>
     )
 }

@@ -79,7 +79,6 @@ export default function CreateTournamentPage() {
         try {
             let bannerUrl = ''
 
-            // Upload banner if provided
             if (bannerFile) {
                 setUploading(true)
                 bannerUrl = await uploadImage(bannerFile, 'tournaments')
@@ -90,7 +89,7 @@ export default function CreateTournamentPage() {
 
             await setDoc(tournamentRef, {
                 id: tournamentRef.id,
-                title: formData.name, // Mapping name to title
+                title: formData.name,
                 game: formData.game,
                 format: formData.format,
                 type: formData.type,
@@ -98,14 +97,11 @@ export default function CreateTournamentPage() {
                 rules: formData.rules ? formData.rules.split('\n').filter(r => r.trim()) : [],
                 prizePool: formData.prizePool,
                 entryFee: formData.entryFee,
-                image: bannerUrl, // Saving banner as image
-
-                // Links
+                image: bannerUrl,
                 facebookLink: formData.facebookLink,
                 discordLink: formData.discordLink,
                 chatGroupLink: formData.chatGroupLink,
                 rulebookLink: formData.rulebookLink,
-
                 maxTeams: Number(formData.maxTeams),
                 teamSize: formData.format === 'SOLO' ? 1 : formData.format === 'DUO' ? 2 : formData.format === 'TRIO' ? 3 : 4,
                 registeredTeams: 0,
@@ -127,124 +123,129 @@ export default function CreateTournamentPage() {
     }
 
     return (
-        <div className="space-y-6">
-            <div className="flex items-center gap-4">
-                <Link href="/diuec/dashboard/tournaments">
-                    <Button variant="ghost" size="sm">
-                        <ArrowLeft className="w-4 h-4 mr-2" />
-                        Back
-                    </Button>
-                </Link>
-                <div>
-                    <h1 className="text-3xl font-bold text-white">Create Tournament</h1>
-                    <p className="text-gray-400">Set up a new tournament</p>
+        <div className="max-w-5xl mx-auto space-y-6">
+            {/* Page Header */}
+            <div className="flex items-center justify-between gap-4">
+                <div className="flex items-center gap-3">
+                    <Link href="/diuec/dashboard/tournaments">
+                        <Button variant="outline" size="sm" className="gap-1.5">
+                            <ArrowLeft className="w-4 h-4" />
+                            Back
+                        </Button>
+                    </Link>
+                    <div>
+                        <h1 className="font-display text-2xl sm:text-3xl font-semibold text-[#181826]">Create Tournament</h1>
+                        <p className="text-sm text-[#5E5E76]">Configure tournament rules, schedule, and registration details</p>
+                    </div>
                 </div>
             </div>
 
-            <form onSubmit={handleSubmit} className="bg-zinc-900/50 border border-zinc-800 rounded-xl p-6 space-y-6">
-                {/* Basic Info */}
-                <div className="space-y-4">
-                    <h2 className="text-xl font-semibold text-white">Basic Information</h2>
-
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div>
-                            <label className="block text-sm font-medium text-gray-400 mb-2">Tournament Name *</label>
-                            <Input
-                                required
-                                value={formData.name}
-                                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                                placeholder="e.g. DIU Championship 2024"
-                                className="bg-zinc-900 border-zinc-800 text-white"
-                            />
-                        </div>
-
-                        <div>
-                            <label className="block text-sm font-medium text-gray-400 mb-2">Game *</label>
-                            <select
-                                required
-                                value={formData.game}
-                                onChange={(e) => {
-                                    const selectedGame = e.target.value;
-                                    setFormData({
-                                        ...formData,
-                                        game: selectedGame,
-                                        type: selectedGame === 'EFOOTBALL' ? 'GROUP_KNOCKOUT' : formData.type,
-                                        format: selectedGame === 'EFOOTBALL' ? 'SOLO' : formData.format
-                                    })
-                                }}
-                                disabled={loadingGames}
-                                className="w-full px-3 py-2 bg-zinc-900 border border-zinc-800 rounded-lg text-white focus:border-violet-500 focus:ring-1 focus:ring-violet-500"
-                            >
-                                {loadingGames ? (
-                                    <option value="">Loading games...</option>
-                                ) : games.length === 0 ? (
-                                    <option value="">No games available</option>
-                                ) : (
-                                    <>
-                                        <option value="">Select a game</option>
-                                        {games.map(game => (
-                                            <option key={game.id} value={game.name}>
-                                                {game.displayName}
-                                            </option>
-                                        ))}
-                                    </>
-                                )}
-                            </select>
-                        </div>
+            {/* Clean Desktop Form Layout */}
+            <form onSubmit={handleSubmit} className="clay-card p-6 sm:p-8 divide-y divide-[#181826]/8">
+                {/* Section 1: Basic Information */}
+                <div className="pb-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <div className="lg:col-span-4">
+                        <h2 className="font-display text-base font-semibold text-[#181826]">Basic Information</h2>
+                        <p className="text-xs text-[#5E5E76] mt-1">Title, game title, bracket format, and team capacity.</p>
                     </div>
-
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        <div>
-                            <label className="block text-sm font-medium text-gray-400 mb-2">Tournament Type *</label>
-                            <select
-                                required
-                                value={formData.type}
-                                onChange={(e) => setFormData({ ...formData, type: e.target.value as any })}
-                                className="w-full px-3 py-2 bg-zinc-900 border border-zinc-800 rounded-lg text-white focus:border-violet-500 focus:ring-1 focus:ring-violet-500"
-                            >
-                                <option value="ELIMINATION">Elimination</option>
-                                <option value="BATTLE_ROYALE">Battle Royale</option>
-                                <option value="GROUP_KNOCKOUT">Group Stage + Knockout</option>
-                            </select>
+                    <div className="lg:col-span-8 space-y-4">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label className="block text-sm font-medium text-[#2D2D42] mb-1.5">Tournament Name *</label>
+                                <Input
+                                    required
+                                    value={formData.name}
+                                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                                    placeholder="e.g. DIU Championship 2026"
+                                />
+                            </div>
+                            <div>
+                                <label className="block text-sm font-medium text-[#2D2D42] mb-1.5">Game *</label>
+                                <select
+                                    required
+                                    value={formData.game}
+                                    onChange={(e) => {
+                                        const selectedGame = e.target.value
+                                        setFormData({
+                                            ...formData,
+                                            game: selectedGame,
+                                            type: selectedGame === 'EFOOTBALL' ? 'GROUP_KNOCKOUT' : formData.type,
+                                            format: selectedGame === 'EFOOTBALL' ? 'SOLO' : formData.format
+                                        })
+                                    }}
+                                    disabled={loadingGames}
+                                    className="clay-input h-10 w-full px-3.5 text-sm"
+                                >
+                                    {loadingGames ? (
+                                        <option value="">Loading games...</option>
+                                    ) : games.length === 0 ? (
+                                        <option value="">No games available</option>
+                                    ) : (
+                                        <>
+                                            <option value="">Select a game</option>
+                                            {games.map(game => (
+                                                <option key={game.id} value={game.name}>
+                                                    {game.displayName}
+                                                </option>
+                                            ))}
+                                        </>
+                                    )}
+                                </select>
+                            </div>
                         </div>
 
-                        <div>
-                            <label className="block text-sm font-medium text-gray-400 mb-2">Format *</label>
-                            <select
-                                required
-                                value={formData.format}
-                                onChange={(e) => setFormData({ ...formData, format: e.target.value as any })}
-                                className="w-full px-3 py-2 bg-zinc-900 border border-zinc-800 rounded-lg text-white focus:border-violet-500 focus:ring-1 focus:ring-violet-500"
-                            >
-                                <option value="SOLO">Solo</option>
-                                <option value="DUO">Duo</option>
-                                <option value="TRIO">Trio</option>
-                                <option value="SQUAD">Squad</option>
-                            </select>
-                        </div>
-
-                        <div>
-                            <label className="block text-sm font-medium text-gray-400 mb-2">Max Teams *</label>
-                            <Input
-                                type="number"
-                                required
-                                min="2"
-                                max="128"
-                                value={formData.maxTeams}
-                                onChange={(e) => setFormData({ ...formData, maxTeams: Number(e.target.value) })}
-                                className="bg-zinc-900 border-zinc-800 text-white"
-                            />
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div>
+                                <label className="block text-sm font-medium text-[#2D2D42] mb-1.5">Tournament Type *</label>
+                                <select
+                                    required
+                                    value={formData.type}
+                                    onChange={(e) => setFormData({ ...formData, type: e.target.value as any })}
+                                    className="clay-input h-10 w-full px-3.5 text-sm"
+                                >
+                                    <option value="ELIMINATION">Elimination</option>
+                                    <option value="BATTLE_ROYALE">Battle Royale</option>
+                                    <option value="GROUP_KNOCKOUT">Group Stage + Knockout</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label className="block text-sm font-medium text-[#2D2D42] mb-1.5">Format *</label>
+                                <select
+                                    required
+                                    value={formData.format}
+                                    onChange={(e) => setFormData({ ...formData, format: e.target.value as any })}
+                                    className="clay-input h-10 w-full px-3.5 text-sm"
+                                >
+                                    <option value="SOLO">Solo</option>
+                                    <option value="DUO">Duo</option>
+                                    <option value="TRIO">Trio</option>
+                                    <option value="SQUAD">Squad</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label className="block text-sm font-medium text-[#2D2D42] mb-1.5">Max Teams *</label>
+                                <Input
+                                    type="number"
+                                    required
+                                    min="2"
+                                    max="128"
+                                    value={formData.maxTeams}
+                                    onChange={(e) => setFormData({ ...formData, maxTeams: Number(e.target.value) })}
+                                />
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                {/* Banner Upload */}
-                <div className="space-y-4">
-                    <h2 className="text-xl font-semibold text-white">Tournament Banner</h2>
-
-                    <div className="space-y-4">
+                {/* Section 2: Banner */}
+                <div className="py-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <div className="lg:col-span-4">
+                        <h2 className="font-display text-base font-semibold text-[#181826]">Tournament Banner</h2>
+                        <p className="text-xs text-[#5E5E76] mt-1">1920x1080 recommended. PNG, JPG, or WEBP up to 5MB.</p>
+                    </div>
+                    <div className="lg:col-span-8">
                         {bannerPreview ? (
-                            <div className="relative w-full h-64 rounded-lg overflow-hidden bg-zinc-800">
+                            <div className="relative w-full h-56 rounded-[16px] overflow-hidden bg-[#ECEAF4]">
                                 <Image
                                     src={bannerPreview}
                                     alt="Banner preview"
@@ -254,21 +255,17 @@ export default function CreateTournamentPage() {
                                 <button
                                     type="button"
                                     onClick={handleRemoveBanner}
-                                    className="absolute top-2 right-2 p-2 bg-red-500 hover:bg-red-600 rounded-full transition-colors"
+                                    className="absolute top-3 right-3 p-2 bg-[#DC2626] text-white rounded-full shadow-md hover:brightness-110 transition-all"
+                                    aria-label="Remove banner"
                                 >
-                                    <X className="w-4 h-4 text-white" />
+                                    <X className="w-4 h-4" />
                                 </button>
                             </div>
                         ) : (
-                            <label className="flex flex-col items-center justify-center w-full h-64 border-2 border-dashed border-zinc-700 rounded-lg cursor-pointer hover:border-violet-500 transition-colors">
-                                <div className="flex flex-col items-center justify-center pt-5 pb-6">
-                                    <Upload className="w-12 h-12 text-gray-400 mb-3" />
-                                    <p className="mb-2 text-sm text-gray-400">
-                                        <span className="font-semibold">Click to upload</span> tournament banner
-                                    </p>
-                                    <p className="text-xs text-gray-500">PNG, JPG, WEBP (MAX. 5MB)</p>
-                                    <p className="text-xs text-gray-500 mt-1">Recommended: 1920x1080px</p>
-                                </div>
+                            <label className="clay-inset flex flex-col items-center justify-center w-full h-48 border-2 border-dashed border-[#181826]/15 rounded-[16px] cursor-pointer hover:border-[#6D4AFF] transition-colors">
+                                <Upload className="w-8 h-8 text-[#6D4AFF] mb-2" />
+                                <p className="text-sm text-[#2D2D42] font-medium">Click to upload tournament banner</p>
+                                <p className="text-xs text-[#8C8CA1] mt-1">PNG, JPG, WEBP (Max 5MB)</p>
                                 <input
                                     type="file"
                                     className="hidden"
@@ -280,150 +277,137 @@ export default function CreateTournamentPage() {
                     </div>
                 </div>
 
-                {/* Prize & Entry */}
-                <div className="space-y-4">
-                    <h2 className="text-xl font-semibold text-white">Prize & Entry</h2>
-
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div>
-                            <label className="block text-sm font-medium text-gray-400 mb-2">Prize Pool</label>
-                            <Input
-                                value={formData.prizePool}
-                                onChange={(e) => setFormData({ ...formData, prizePool: e.target.value })}
-                                placeholder="e.g. ৳10,000"
-                                className="bg-zinc-900 border-zinc-800 text-white"
-                            />
+                {/* Section 3: Schedule, Prize & Entry */}
+                <div className="py-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <div className="lg:col-span-4">
+                        <h2 className="font-display text-base font-semibold text-[#181826]">Schedule &amp; Prizes</h2>
+                        <p className="text-xs text-[#5E5E76] mt-1">Start/end dates, prize pool, and entry fee.</p>
+                    </div>
+                    <div className="lg:col-span-8 space-y-4">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label className="block text-sm font-medium text-[#2D2D42] mb-1.5">Start Date &amp; Time *</label>
+                                <Input
+                                    type="datetime-local"
+                                    required
+                                    value={formData.startDate}
+                                    onChange={(e) => setFormData({ ...formData, startDate: e.target.value })}
+                                />
+                            </div>
+                            <div>
+                                <label className="block text-sm font-medium text-[#2D2D42] mb-1.5">End Date &amp; Time *</label>
+                                <Input
+                                    type="datetime-local"
+                                    required
+                                    value={formData.endDate}
+                                    onChange={(e) => setFormData({ ...formData, endDate: e.target.value })}
+                                />
+                            </div>
                         </div>
 
-                        <div>
-                            <label className="block text-sm font-medium text-gray-400 mb-2">Entry Fee</label>
-                            <Input
-                                value={formData.entryFee}
-                                onChange={(e) => setFormData({ ...formData, entryFee: e.target.value })}
-                                placeholder="e.g. Free or ৳100"
-                                className="bg-zinc-900 border-zinc-800 text-white"
-                            />
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label className="block text-sm font-medium text-[#2D2D42] mb-1.5">Prize Pool</label>
+                                <Input
+                                    value={formData.prizePool}
+                                    onChange={(e) => setFormData({ ...formData, prizePool: e.target.value })}
+                                    placeholder="e.g. ৳10,000"
+                                />
+                            </div>
+                            <div>
+                                <label className="block text-sm font-medium text-[#2D2D42] mb-1.5">Entry Fee</label>
+                                <Input
+                                    value={formData.entryFee}
+                                    onChange={(e) => setFormData({ ...formData, entryFee: e.target.value })}
+                                    placeholder="e.g. Free or ৳100"
+                                />
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                {/* Social & Links */}
-                <div className="space-y-4">
-                    <h2 className="text-xl font-semibold text-white">Social & Links</h2>
-
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {/* Section 4: Social & Links */}
+                <div className="py-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <div className="lg:col-span-4">
+                        <h2 className="font-display text-base font-semibold text-[#181826]">Community Links</h2>
+                        <p className="text-xs text-[#5E5E76] mt-1">Optional rulebook, Discord, Facebook, and chat links.</p>
+                    </div>
+                    <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                            <label className="block text-sm font-medium text-gray-400 mb-2">Rulebook Link (PDF/Doc)</label>
+                            <label className="block text-sm font-medium text-[#2D2D42] mb-1.5">Rulebook Link</label>
                             <Input
                                 value={formData.rulebookLink}
                                 onChange={(e) => setFormData({ ...formData, rulebookLink: e.target.value })}
                                 placeholder="https://..."
-                                className="bg-zinc-900 border-zinc-800 text-white"
                             />
                         </div>
-
                         <div>
-                            <label className="block text-sm font-medium text-gray-400 mb-2">Discord Server Link</label>
+                            <label className="block text-sm font-medium text-[#2D2D42] mb-1.5">Discord Server</label>
                             <Input
                                 value={formData.discordLink}
                                 onChange={(e) => setFormData({ ...formData, discordLink: e.target.value })}
                                 placeholder="https://discord.gg/..."
-                                className="bg-zinc-900 border-zinc-800 text-white"
                             />
                         </div>
-
                         <div>
-                            <label className="block text-sm font-medium text-gray-400 mb-2">Facebook Page/Event</label>
+                            <label className="block text-sm font-medium text-[#2D2D42] mb-1.5">Facebook Event</label>
                             <Input
                                 value={formData.facebookLink}
                                 onChange={(e) => setFormData({ ...formData, facebookLink: e.target.value })}
                                 placeholder="https://facebook.com/..."
-                                className="bg-zinc-900 border-zinc-800 text-white"
                             />
                         </div>
-
                         <div>
-                            <label className="block text-sm font-medium text-gray-400 mb-2">Chat Group Link</label>
+                            <label className="block text-sm font-medium text-[#2D2D42] mb-1.5">Chat Group Link</label>
                             <Input
                                 value={formData.chatGroupLink}
                                 onChange={(e) => setFormData({ ...formData, chatGroupLink: e.target.value })}
                                 placeholder="https://m.me/..."
-                                className="bg-zinc-900 border-zinc-800 text-white"
                             />
                         </div>
                     </div>
                 </div>
 
-                {/* Schedule */}
-                <div className="space-y-4">
-                    <h2 className="text-xl font-semibold text-white">Schedule</h2>
-
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {/* Section 5: Description & Rules */}
+                <div className="py-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <div className="lg:col-span-4">
+                        <h2 className="font-display text-base font-semibold text-[#181826]">Description &amp; Rules</h2>
+                        <p className="text-xs text-[#5E5E76] mt-1">Overview and line-by-line tournament rules.</p>
+                    </div>
+                    <div className="lg:col-span-8 space-y-4">
                         <div>
-                            <label className="block text-sm font-medium text-gray-400 mb-2">Start Date & Time *</label>
-                            <Input
-                                type="datetime-local"
-                                required
-                                value={formData.startDate}
-                                onChange={(e) => setFormData({ ...formData, startDate: e.target.value })}
-                                className="bg-zinc-900 border-zinc-800 text-white"
+                            <label className="block text-sm font-medium text-[#2D2D42] mb-1.5">Description</label>
+                            <textarea
+                                value={formData.description}
+                                onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+                                placeholder="Tournament overview and format details..."
+                                rows={3}
+                                className="clay-input w-full p-3.5 text-sm"
                             />
                         </div>
-
                         <div>
-                            <label className="block text-sm font-medium text-gray-400 mb-2">End Date & Time *</label>
-                            <Input
-                                type="datetime-local"
-                                required
-                                value={formData.endDate}
-                                onChange={(e) => setFormData({ ...formData, endDate: e.target.value })}
-                                className="bg-zinc-900 border-zinc-800 text-white"
+                            <label className="block text-sm font-medium text-[#2D2D42] mb-1.5">Rules (one per line)</label>
+                            <textarea
+                                value={formData.rules}
+                                onChange={(e) => setFormData({ ...formData, rules: e.target.value })}
+                                placeholder="Enter tournament rules..."
+                                rows={5}
+                                className="clay-input w-full p-3.5 text-sm"
                             />
                         </div>
-                    </div>
-                </div>
-
-                {/* Description & Rules */}
-                <div className="space-y-4">
-                    <h2 className="text-xl font-semibold text-white">Details</h2>
-
-                    <div>
-                        <label className="block text-sm font-medium text-gray-400 mb-2">Description</label>
-                        <textarea
-                            value={formData.description}
-                            onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                            placeholder="Tournament description..."
-                            rows={4}
-                            className="w-full px-3 py-2 bg-zinc-900 border border-zinc-800 rounded-lg text-white placeholder-gray-500 focus:border-violet-500 focus:ring-1 focus:ring-violet-500"
-                        />
-                    </div>
-
-                    <div>
-                        <label className="block text-sm font-medium text-gray-400 mb-2">Rules</label>
-                        <textarea
-                            value={formData.rules}
-                            onChange={(e) => setFormData({ ...formData, rules: e.target.value })}
-                            placeholder="Tournament rules and regulations..."
-                            rows={6}
-                            className="w-full px-3 py-2 bg-zinc-900 border border-zinc-800 rounded-lg text-white placeholder-gray-500 focus:border-violet-500 focus:ring-1 focus:ring-violet-500"
-                        />
                     </div>
                 </div>
 
                 {/* Actions */}
-                <div className="flex gap-4 pt-4">
-                    <Button
-                        type="submit"
-                        disabled={loading}
-                        className="bg-violet-600 hover:bg-violet-700"
-                    >
-                        {loading ? 'Creating...' : 'Create Tournament'}
-                    </Button>
+                <div className="pt-6 flex items-center justify-end gap-3">
                     <Link href="/diuec/dashboard/tournaments">
                         <Button type="button" variant="outline">
                             Cancel
                         </Button>
                     </Link>
+                    <Button type="submit" disabled={loading || uploading}>
+                        {uploading ? 'Uploading banner...' : loading ? 'Creating...' : 'Create Tournament'}
+                    </Button>
                 </div>
             </form>
         </div>

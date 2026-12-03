@@ -171,7 +171,7 @@ export default function TeamManagement() {
             {team.map((member) => (
               <div
                 key={member.id}
-                className="border border-gray-800 rounded-lg overflow-hidden"
+                className="border border-[#181826]/10 rounded-lg overflow-hidden"
               >
                 <div className="relative h-48">
                   <img
@@ -200,7 +200,7 @@ export default function TeamManagement() {
                 </div>
                 <div className="p-4">
                   <h3 className="text-lg font-semibold">{member.name}</h3>
-                  <p className="text-gray-400">{member.role}</p>
+                  <p className="text-[#5E5E76]">{member.role}</p>
                 </div>
               </div>
             ))}

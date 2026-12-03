@@ -117,22 +117,18 @@ export default function PaymentClearancePage() {
     )
 
     if (isLoading) {
-        return <div className="p-8 text-center text-gray-500">Loading payment requests...</div>
+        return <div className="p-8 text-center text-[#8C8CA1]">Loading payment requests...</div>
     }
 
     return (
         <div className="space-y-6">
-            <div className="flex justify-between items-center">
-                <div>
-                    <h1 className="text-3xl font-bold text-white">Payment Clearance</h1>
-                    <p className="text-gray-400">Verify and approve tournament registration payments</p>
-                </div>
+            <div className="flex justify-end items-center">
                 <div className="relative w-64">
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
+                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8C8CA1]" />
                     <input
                         type="text"
                         placeholder="Search TrxID, Team..."
-                        className="w-full bg-zinc-900 border border-zinc-800 rounded-lg pl-10 pr-4 py-2 text-sm text-white focus:ring-2 focus:ring-violet-500 focus:outline-none"
+                        className="w-full clay-card border border-[#181826]/10 rounded-lg pl-10 pr-4 py-2 text-sm text-[#181826] focus:ring-2 focus:ring-violet-500 focus:outline-none"
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
                     />
@@ -141,17 +137,17 @@ export default function PaymentClearancePage() {
 
             <div className="grid grid-cols-1 gap-4">
                 {filteredRequests.length === 0 ? (
-                    <div className="text-center py-12 bg-zinc-900/30 rounded-xl border border-zinc-800 border-dashed">
+                    <div className="text-center py-12 clay-card rounded-xl border border-[#181826]/10 border-dashed">
                         <DollarSign className="w-12 h-12 text-zinc-700 mx-auto mb-4" />
-                        <h3 className="text-lg font-medium text-gray-400">No Pending Payments</h3>
+                        <h3 className="text-lg font-medium text-[#5E5E76]">No Pending Payments</h3>
                         <p className="text-sm text-gray-600">All set! No new payments to verify.</p>
                     </div>
                 ) : (
                     filteredRequests.map(req => (
-                        <Card key={req.id} className="bg-zinc-900 border-zinc-800 p-6 flex flex-col lg:flex-row items-start lg:items-center gap-6">
+                        <Card key={req.id} className="clay-card border-[#181826]/10 p-6 flex flex-col lg:flex-row items-start lg:items-center gap-6">
                             {/* Team / User Info */}
                             <div className="flex items-center gap-4 min-w-[200px]">
-                                <div className="w-12 h-12 bg-zinc-800 rounded-full flex items-center justify-center overflow-hidden shrink-0">
+                                <div className="w-12 h-12 bg-[#ECEAF4] rounded-full flex items-center justify-center overflow-hidden shrink-0">
                                     {req.team ? (
                                         <Image src={getValidImageUrl(req.team.logo)} alt={req.team.name} width={48} height={48} className="object-cover w-full h-full" />
                                     ) : (
@@ -159,38 +155,38 @@ export default function PaymentClearancePage() {
                                     )}
                                 </div>
                                 <div>
-                                    <h3 className="font-bold text-white">{req.team ? req.team.name : req.ingameName}</h3>
-                                    <p className="text-xs text-gray-500">{req.team ? 'Team' : 'Solo Player'}</p>
+                                    <h3 className="font-bold text-[#181826]">{req.team ? req.team.name : req.ingameName}</h3>
+                                    <p className="text-xs text-[#8C8CA1]">{req.team ? 'Team' : 'Solo Player'}</p>
                                 </div>
                             </div>
 
                             {/* Tournament Info */}
                             <div className="flex-1 min-w-[200px]">
-                                <h4 className="text-sm font-medium text-gray-300">Tournament</h4>
-                                <p className="text-white font-bold">{req.tournament?.title}</p>
-                                <p className="text-xs text-violet-400">{req.tournament?.entryFee || 'Paid'}</p>
+                                <h4 className="text-sm font-medium text-[#2D2D42]">Tournament</h4>
+                                <p className="text-[#181826] font-bold">{req.tournament?.title}</p>
+                                <p className="text-xs text-[#6D4AFF]">{req.tournament?.entryFee || 'Paid'}</p>
                             </div>
 
                             {/* Payment Info */}
-                            <div className="flex-1 min-w-[200px] bg-zinc-950/50 p-3 rounded-lg border border-zinc-800/50">
+                            <div className="flex-1 min-w-[200px] bg-[#F4F3F8] p-3 rounded-lg border border-[#181826]/10">
                                 <div className="grid grid-cols-2 gap-2 text-sm">
                                     <div>
-                                        <p className="text-gray-500 text-xs">Payment Number</p>
-                                        <p className="font-mono text-white">{req.paymentDetails?.paymentNumber}</p>
+                                        <p className="text-[#8C8CA1] text-xs">Payment Number</p>
+                                        <p className="font-mono text-[#181826]">{req.paymentDetails?.paymentNumber}</p>
                                     </div>
                                     <div>
-                                        <p className="text-gray-500 text-xs">TrxID</p>
+                                        <p className="text-[#8C8CA1] text-xs">TrxID</p>
                                         <p className="font-mono text-green-400 font-bold">{req.paymentDetails?.transactionId}</p>
                                     </div>
                                     <div className="col-span-2">
-                                        <p className="text-gray-500 text-xs flex items-center gap-1"><Mail className="w-3 h-3" /> Captain Email</p>
-                                        <p className="text-white truncate" title={req.paymentDetails?.captainEmail}>{req.paymentDetails?.captainEmail}</p>
+                                        <p className="text-[#8C8CA1] text-xs flex items-center gap-1"><Mail className="w-3 h-3" /> Captain Email</p>
+                                        <p className="text-[#181826] truncate" title={req.paymentDetails?.captainEmail}>{req.paymentDetails?.captainEmail}</p>
                                     </div>
                                 </div>
                             </div>
 
                             {/* Date */}
-                            <div className="text-right text-xs text-gray-500 min-w-[100px]">
+                            <div className="text-right text-xs text-[#8C8CA1] min-w-[100px]">
                                 <div className="flex items-center justify-end gap-1">
                                     <Calendar className="w-3 h-3" />
                                     {req.paymentDetails?.submissionDate ? new Date(req.paymentDetails.submissionDate as any).toLocaleDateString() : 'N/A'}
@@ -200,7 +196,7 @@ export default function PaymentClearancePage() {
 
                             {/* Actions */}
                             <div className="flex gap-2">
-                                <Button size="sm" variant="outline" className="border-gray-500/50 text-gray-400 hover:bg-gray-500/10 hover:text-gray-300" onClick={() => toast('History feature coming soon')}>
+                                <Button size="sm" variant="outline" className="border-gray-500/50 text-[#5E5E76] hover:bg-gray-500/10 hover:text-[#2D2D42]" onClick={() => toast('History feature coming soon')}>
                                     <Clock className="w-4 h-4 mr-1" /> History
                                 </Button>
                                 <Button size="sm" variant="outline" className="border-red-500/50 text-red-400 hover:bg-red-500/10 hover:text-red-300" onClick={() => handleAction(req.id, 'reject')}>

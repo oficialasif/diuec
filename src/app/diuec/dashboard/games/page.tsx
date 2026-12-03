@@ -108,11 +108,7 @@ export default function GamesManagementPage() {
 
     return (
         <div className="space-y-6">
-            <div className="flex items-center justify-between">
-                <div>
-                    <h1 className="text-3xl font-bold text-white mb-2">Game Management</h1>
-                    <p className="text-gray-400">Manage game categories for tournaments and teams</p>
-                </div>
+            <div className="flex items-center justify-end">
                 <div className="flex gap-2">
                     {games.length === 0 && (
                         <Button onClick={handleSeedGames} variant="outline">
@@ -131,15 +127,15 @@ export default function GamesManagementPage() {
 
             {/* Create/Edit Form */}
             {showCreateForm && (
-                <div className="bg-zinc-900/50 border border-zinc-800 rounded-xl p-6">
-                    <h2 className="text-xl font-semibold text-white mb-4">
+                <div className="clay-card border border-[#181826]/10 rounded-xl p-6">
+                    <h2 className="text-xl font-semibold text-[#181826] mb-4">
                         {editingGame ? 'Edit Game' : 'Create New Game'}
                     </h2>
 
                     <form onSubmit={handleSubmit} className="space-y-4">
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div>
-                                <label className="block text-sm font-medium text-gray-400 mb-2">
+                                <label className="block text-sm font-medium text-[#5E5E76] mb-2">
                                     Game Name (ID) *
                                 </label>
                                 <Input
@@ -147,13 +143,13 @@ export default function GamesManagementPage() {
                                     placeholder="e.g., VALORANT"
                                     value={formData.name}
                                     onChange={(e) => setFormData({ ...formData, name: e.target.value.toUpperCase() })}
-                                    className="bg-zinc-900 border-zinc-800 text-white uppercase"
+                                    className="clay-card border-[#181826]/10 text-[#181826] uppercase"
                                 />
-                                <p className="text-xs text-gray-500 mt-1">Unique identifier (uppercase)</p>
+                                <p className="text-xs text-[#8C8CA1] mt-1">Unique identifier (uppercase)</p>
                             </div>
 
                             <div>
-                                <label className="block text-sm font-medium text-gray-400 mb-2">
+                                <label className="block text-sm font-medium text-[#5E5E76] mb-2">
                                     Display Name *
                                 </label>
                                 <Input
@@ -161,28 +157,28 @@ export default function GamesManagementPage() {
                                     placeholder="e.g., Valorant"
                                     value={formData.displayName}
                                     onChange={(e) => setFormData({ ...formData, displayName: e.target.value })}
-                                    className="bg-zinc-900 border-zinc-800 text-white"
+                                    className="clay-card border-[#181826]/10 text-[#181826]"
                                 />
                             </div>
 
                             <div>
-                                <label className="block text-sm font-medium text-gray-400 mb-2">
+                                <label className="block text-sm font-medium text-[#5E5E76] mb-2">
                                     Icon URL (optional)
                                 </label>
                                 <Input
                                     placeholder="https://example.com/icon.png"
                                     value={formData.icon}
                                     onChange={(e) => setFormData({ ...formData, icon: e.target.value })}
-                                    className="bg-zinc-900 border-zinc-800 text-white"
+                                    className="clay-card border-[#181826]/10 text-[#181826]"
                                 />
                             </div>
 
                             <div>
-                                <label className="block text-sm font-medium text-gray-400 mb-2">Status</label>
+                                <label className="block text-sm font-medium text-[#5E5E76] mb-2">Status</label>
                                 <select
                                     value={formData.isActive ? 'active' : 'inactive'}
                                     onChange={(e) => setFormData({ ...formData, isActive: e.target.value === 'active' })}
-                                    className="w-full px-3 py-2 bg-zinc-900 border border-zinc-800 rounded-lg text-white"
+                                    className="w-full px-3 py-2 clay-card border border-[#181826]/10 rounded-lg text-[#181826]"
                                 >
                                     <option value="active">Active</option>
                                     <option value="inactive">Inactive</option>
@@ -191,7 +187,7 @@ export default function GamesManagementPage() {
                         </div>
 
                         <div>
-                            <label className="block text-sm font-medium text-gray-400 mb-2">
+                            <label className="block text-sm font-medium text-[#5E5E76] mb-2">
                                 Description (optional)
                             </label>
                             <textarea
@@ -199,7 +195,7 @@ export default function GamesManagementPage() {
                                 value={formData.description}
                                 onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                                 rows={3}
-                                className="w-full px-3 py-2 bg-zinc-900 border border-zinc-800 rounded-lg text-white"
+                                className="w-full px-3 py-2 clay-card border border-[#181826]/10 rounded-lg text-[#181826]"
                             />
                         </div>
 
@@ -220,23 +216,23 @@ export default function GamesManagementPage() {
                 {games.map((game) => (
                     <div
                         key={game.id}
-                        className="bg-zinc-900/50 border border-zinc-800 rounded-xl p-6 hover:border-zinc-700 transition-colors"
+                        className="clay-card border border-[#181826]/10 rounded-xl p-6 hover:border-[#181826]/10 transition-colors"
                     >
                         <div className="flex items-start justify-between mb-3">
                             <div>
-                                <h3 className="font-bold text-white text-lg">{game.displayName}</h3>
-                                <p className="text-sm text-gray-400 font-mono">{game.name}</p>
+                                <h3 className="font-bold text-[#181826] text-lg">{game.displayName}</h3>
+                                <p className="text-sm text-[#5E5E76] font-mono">{game.name}</p>
                             </div>
                             <span className={`px-2 py-1 rounded-full text-xs font-medium ${game.isActive
                                     ? 'bg-green-600/20 text-green-300'
-                                    : 'bg-gray-600/20 text-gray-400'
+                                    : 'bg-gray-600/20 text-[#5E5E76]'
                                 }`}>
                                 {game.isActive ? 'Active' : 'Inactive'}
                             </span>
                         </div>
 
                         {game.description && (
-                            <p className="text-sm text-gray-400 mb-4">{game.description}</p>
+                            <p className="text-sm text-[#5E5E76] mb-4">{game.description}</p>
                         )}
 
                         <div className="flex items-center gap-2">
@@ -262,8 +258,8 @@ export default function GamesManagementPage() {
                 ))}
 
                 {games.length === 0 && (
-                    <div className="col-span-full text-center py-12 bg-zinc-900/50 border border-zinc-800 rounded-xl">
-                        <p className="text-gray-400 mb-4">No games created yet</p>
+                    <div className="col-span-full text-center py-12 clay-card border border-[#181826]/10 rounded-xl">
+                        <p className="text-[#5E5E76] mb-4">No games created yet</p>
                         <Button onClick={handleSeedGames} className="bg-violet-600 hover:bg-violet-700">
                             Seed Initial Games
                         </Button>

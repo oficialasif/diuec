@@ -28,7 +28,7 @@ export function Navbar() {
   const pathname = usePathname()
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-black/50 backdrop-blur-sm border-b border-white/10">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-[#FAF9FD] backdrop-blur-sm border-b border-white/10">
       <nav className="container mx-auto px-4 h-16 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2">
           <Image
@@ -38,7 +38,7 @@ export function Navbar() {
             height={40}
             className="rounded-full"
           />
-          <span className="text-xl font-bold text-white">DIU eSports</span>
+          <span className="text-xl font-bold text-[#181826]">DIU eSports</span>
         </Link>
 
         <div className="hidden md:flex items-center gap-6">
@@ -48,8 +48,8 @@ export function Navbar() {
               key={item.href}
               href={item.href}
               className={cn(
-                "text-sm font-medium transition-colors hover:text-violet-400",
-                pathname === item.href ? "text-violet-500" : "text-gray-300"
+                "text-sm font-medium transition-colors hover:text-[#6D4AFF]",
+                pathname === item.href ? "text-violet-500" : "text-[#2D2D42]"
               )}
             >
               {item.label}
@@ -62,8 +62,8 @@ export function Navbar() {
               key={item.href}
               href={item.href}
               className={cn(
-                "text-sm font-medium transition-colors hover:text-violet-400",
-                pathname === item.href ? "text-violet-500" : "text-gray-300"
+                "text-sm font-medium transition-colors hover:text-[#6D4AFF]",
+                pathname === item.href ? "text-violet-500" : "text-[#2D2D42]"
               )}
             >
               {item.label}

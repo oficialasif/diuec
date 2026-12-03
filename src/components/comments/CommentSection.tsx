@@ -46,7 +46,7 @@ export default function CommentSection({
   return (
     <div className="space-y-6">
       <div className="space-y-4">
-        <h3 className="text-lg font-medium text-white">
+        <h3 className="text-lg font-medium text-[#181826]">
           Comments ({comments.length})
         </h3>
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -59,7 +59,7 @@ export default function CommentSection({
               rows={3}
               value={content}
               onChange={(e) => setContent(e.target.value)}
-              className="block w-full rounded-md border-0 bg-white/5 py-1.5 text-white shadow-sm ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-inset focus:ring-violet-500 sm:text-sm sm:leading-6"
+              className="block w-full rounded-md border-0 bg-white/5 py-1.5 text-[#181826] shadow-sm ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-inset focus:ring-violet-500 sm:text-sm sm:leading-6"
               placeholder="Add a comment..."
             />
           </div>
@@ -88,11 +88,11 @@ export default function CommentSection({
                   className="h-8 w-8 rounded-full"
                 />
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-medium text-white">
+                  <p className="text-sm font-medium text-[#181826]">
                     {comment.userDisplayName}
                   </p>
-                  <p className="mt-1 text-sm text-gray-300">{comment.content}</p>
-                  <p className="mt-2 text-xs text-gray-400">
+                  <p className="mt-1 text-sm text-[#2D2D42]">{comment.content}</p>
+                  <p className="mt-2 text-xs text-[#5E5E76]">
                     {new Date(comment.createdAt).toLocaleDateString()}
                   </p>
                 </div>

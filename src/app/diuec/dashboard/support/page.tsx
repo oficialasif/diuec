@@ -132,8 +132,8 @@ export default function AdminSupportPage() {
 
     if (!isAdmin) {
         return (
-            <div className="min-h-screen bg-black flex items-center justify-center p-4">
-                <div className="text-center text-gray-400">
+            <div className="min-h-screen bg-[#F4F3F8] flex items-center justify-center p-4">
+                <div className="text-center text-[#5E5E76]">
                     <AlertCircle className="w-16 h-16 mx-auto mb-4 text-red-500" />
                     <h2 className="text-xl font-bold mb-2">Access Denied</h2>
                     <p>Only administrators can access this page.</p>
@@ -144,33 +144,28 @@ export default function AdminSupportPage() {
 
     if (loading) {
         return (
-            <div className="min-h-screen bg-black flex items-center justify-center">
+            <div className="min-h-screen bg-[#F4F3F8] flex items-center justify-center">
                 <div className="w-8 h-8 border-t-2 border-violet-500 rounded-full animate-spin"></div>
             </div>
         )
     }
 
     return (
-        <div className="min-h-screen bg-black text-white p-8">
-            <div className="max-w-7xl mx-auto">
-                <div className="mb-8">
-                    <h1 className="text-3xl font-bold mb-2">Support Management</h1>
-                    <p className="text-gray-400">Manage user support requests and conversations</p>
-                </div>
-
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 h-[calc(100vh-200px)]">
+        <div className="h-full bg-[#F4F3F8] text-[#181826]">
+            <div className="max-w-7xl mx-auto h-full">
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 h-full">
                     {/* Conversations List */}
-                    <div className="lg:col-span-1 bg-zinc-900/50 border border-white/5 rounded-xl overflow-hidden flex flex-col">
+                    <div className="lg:col-span-1 clay-card border border-white/5 rounded-xl overflow-hidden flex flex-col">
                         <div className="p-4 border-b border-white/5">
                             <h2 className="font-bold flex items-center gap-2">
-                                <MessageCircle className="w-5 h-5 text-violet-400" />
+                                <MessageCircle className="w-5 h-5 text-[#6D4AFF]" />
                                 Support Conversations ({conversations.length})
                             </h2>
                         </div>
 
                         <div className="flex-1 overflow-y-auto">
                             {conversations.length === 0 ? (
-                                <div className="p-8 text-center text-gray-500">
+                                <div className="p-8 text-center text-[#8C8CA1]">
                                     <MessageCircle className="w-12 h-12 mx-auto mb-2 opacity-20" />
                                     <p className="text-sm">No support conversations yet</p>
                                 </div>
@@ -207,8 +202,8 @@ export default function AdminSupportPage() {
                                                         <CheckCircle className="w-4 h-4 text-green-500" />
                                                     )}
                                                 </div>
-                                                <p className="text-xs text-gray-400 truncate">{conv.lastMessage || 'No messages yet'}</p>
-                                                <div className="flex items-center gap-1 mt-1 text-[10px] text-gray-500">
+                                                <p className="text-xs text-[#5E5E76] truncate">{conv.lastMessage || 'No messages yet'}</p>
+                                                <div className="flex items-center gap-1 mt-1 text-[10px] text-[#8C8CA1]">
                                                     <Clock className="w-3 h-3" />
                                                     {conv.lastMessageAt.toLocaleString()}
                                                 </div>
@@ -221,11 +216,11 @@ export default function AdminSupportPage() {
                     </div>
 
                     {/* Conversation View */}
-                    <div className="lg:col-span-2 bg-zinc-900/50 border border-white/5 rounded-xl overflow-hidden flex flex-col">
+                    <div className="lg:col-span-2 clay-card border border-white/5 rounded-xl overflow-hidden flex flex-col">
                         {selectedConversation ? (
                             <>
                                 {/* Chat Header */}
-                                <div className="p-4 border-b border-white/5 bg-zinc-900/30">
+                                <div className="p-4 border-b border-white/5 clay-card">
                                     <div className="flex items-center justify-between">
                                         <div className="flex items-center gap-3">
                                             {selectedConversation.metadata?.userAvatar ? (
@@ -246,7 +241,7 @@ export default function AdminSupportPage() {
                                                 <h3 className="font-bold">
                                                     {selectedConversation.metadata?.userName || 'Support Conversation'}
                                                 </h3>
-                                                <p className="text-xs text-gray-500">
+                                                <p className="text-xs text-[#8C8CA1]">
                                                     User ID: {selectedConversation.metadata?.supportUserId}
                                                 </p>
                                             </div>
@@ -267,7 +262,7 @@ export default function AdminSupportPage() {
                                                 {soundEnabled ? (
                                                     <Volume2 className="w-5 h-5 text-emerald-400" />
                                                 ) : (
-                                                    <VolumeX className="w-5 h-5 text-gray-500" />
+                                                    <VolumeX className="w-5 h-5 text-[#8C8CA1]" />
                                                 )}
                                             </button>
                                         </div>
@@ -276,7 +271,7 @@ export default function AdminSupportPage() {
                                 {/* Messages */}
                                 <div className="flex-1 overflow-y-auto p-4 space-y-4">
                                     {messages.length === 0 ? (
-                                        <div className="text-center text-gray-500 mt-8">
+                                        <div className="text-center text-[#8C8CA1] mt-8">
                                             <MessageCircle className="w-12 h-12 mx-auto mb-2 opacity-20" />
                                             <p>No messages yet</p>
                                         </div>
@@ -294,14 +289,14 @@ export default function AdminSupportPage() {
                                                         <span className="text-xs font-semibold">
                                                             {msg.isAdmin ? 'Admin' : 'User'}
                                                         </span>
-                                                        <span className="text-[10px] text-gray-500">
+                                                        <span className="text-[10px] text-[#8C8CA1]">
                                                             {msg.createdAt.toLocaleTimeString()}
                                                         </span>
                                                     </div>
                                                     <div
                                                         className={`px-4 py-2 rounded-lg ${msg.isAdmin
                                                             ? 'bg-emerald-600 text-white'
-                                                            : 'bg-zinc-800 text-gray-200'
+                                                            : 'bg-[#ECEAF4] text-gray-200'
                                                             }`}
                                                     >
                                                         {msg.text}
@@ -314,14 +309,14 @@ export default function AdminSupportPage() {
                                 </div>
 
                                 {/* Reply Input */}
-                                <div className="p-4 border-t border-white/5 bg-zinc-900/30">
+                                <div className="p-4 border-t border-white/5 clay-card">
                                     <form onSubmit={handleSendReply} className="flex gap-2">
                                         <input
                                             type="text"
                                             value={replyMessage}
                                             onChange={(e) => setReplyMessage(e.target.value)}
                                             placeholder="Type your reply..."
-                                            className="flex-1 bg-zinc-800 border border-white/5 rounded-lg px-4 py-2 text-sm focus:outline-none focus:border-violet-500"
+                                            className="flex-1 bg-[#ECEAF4] border border-white/5 rounded-lg px-4 py-2 text-sm focus:outline-none focus:border-violet-500"
                                         />
                                         <Button
                                             type="submit"
@@ -334,7 +329,7 @@ export default function AdminSupportPage() {
                                 </div>
                             </>
                         ) : (
-                            <div className="flex-1 flex items-center justify-center text-gray-500">
+                            <div className="flex-1 flex items-center justify-center text-[#8C8CA1]">
                                 <div className="text-center">
                                     <User className="w-16 h-16 mx-auto mb-4 opacity-20" />
                                     <p>Select a conversation to view messages</p>

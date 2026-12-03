@@ -83,13 +83,13 @@ export default function PhotoGallery() {
   }
 
   return (
-    <section className="py-16 bg-black">
+    <section className="py-16 bg-[#F4F3F8]">
       <div className="container mx-auto px-4">
         <div className="flex flex-col items-center mb-12">
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-3">
-              <ImageIcon className="w-6 h-6 text-violet-400" />
-              <h2 className="text-xl font-semibold text-white">Photo Gallery</h2>
+              <ImageIcon className="w-6 h-6 text-[#6D4AFF]" />
+              <h2 className="text-xl font-semibold text-[#181826]">Photo Gallery</h2>
             </div>
             {isAdmin && (
               <form onSubmit={handleAddPhoto} className="flex gap-4">
@@ -98,14 +98,14 @@ export default function PhotoGallery() {
                   placeholder="Photo URL"
                   value={newPhotoUrl}
                   onChange={(e) => setNewPhotoUrl(e.target.value)}
-                  className="w-64 bg-black border-violet-500/20 focus:border-violet-500 text-white"
+                  className="w-64 bg-[#F4F3F8] border-violet-500/20 focus:border-violet-500 text-[#181826]"
                 />
                 <Input
                   type="text"
                   placeholder="Caption (optional)"
                   value={newPhotoCaption}
                   onChange={(e) => setNewPhotoCaption(e.target.value)}
-                  className="w-48 bg-black border-violet-500/20 focus:border-violet-500 text-white"
+                  className="w-48 bg-[#F4F3F8] border-violet-500/20 focus:border-violet-500 text-[#181826]"
                 />
                 <Button
                   type="submit"
@@ -136,7 +136,7 @@ export default function PhotoGallery() {
             </div>
           ))}
           {photos.length === 0 && (
-            <div className="col-span-full text-center py-8 text-gray-400">
+            <div className="col-span-full text-center py-8 text-[#5E5E76]">
               No photos in the gallery yet
             </div>
           )}

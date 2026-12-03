@@ -58,28 +58,28 @@ function GroupRow({ reg, index, stats, isFootball }: { reg: TournamentRegistrati
 
     return (
         <TableRow className="border-b border-white/5 hover:bg-white/5 transition-colors">
-            <TableCell className="font-medium text-gray-400 w-12 text-center">{index + 1}</TableCell>
+            <TableCell className="font-medium text-[#5E5E76] w-12 text-center">{index + 1}</TableCell>
             <TableCell>
                 <div className="flex items-center gap-3">
-                    <Avatar className="w-8 h-8 rounded bg-zinc-800 border border-white/10">
+                    <Avatar className="w-8 h-8 rounded bg-[#ECEAF4] border border-white/10">
                         <AvatarImage src={img || undefined} />
-                        <AvatarFallback className="bg-zinc-800 text-xs">{name.substring(0, 2).toUpperCase()}</AvatarFallback>
+                        <AvatarFallback className="bg-[#ECEAF4] text-xs">{name.substring(0, 2).toUpperCase()}</AvatarFallback>
                     </Avatar>
                     <span className="font-semibold text-gray-200">{name}</span>
                 </div>
             </TableCell>
-            <TableCell className="text-center text-gray-400">{stats?.mp || 0}</TableCell>
-            <TableCell className="text-center text-gray-400">{stats?.w || 0}</TableCell>
-            {isFootball && <TableCell className="text-center text-gray-400">{stats?.d || 0}</TableCell>}
-            <TableCell className="text-center text-gray-400">{stats?.l || 0}</TableCell>
+            <TableCell className="text-center text-[#5E5E76]">{stats?.mp || 0}</TableCell>
+            <TableCell className="text-center text-[#5E5E76]">{stats?.w || 0}</TableCell>
+            {isFootball && <TableCell className="text-center text-[#5E5E76]">{stats?.d || 0}</TableCell>}
+            <TableCell className="text-center text-[#5E5E76]">{stats?.l || 0}</TableCell>
             {isFootball && (
                 <>
-                    <TableCell className="text-center text-gray-400 hidden md:table-cell">{stats?.gf || 0}</TableCell>
-                    <TableCell className="text-center text-gray-400 hidden md:table-cell">{stats?.ga || 0}</TableCell>
-                    <TableCell className="text-center text-gray-400 font-medium">{stats?.gd || 0}</TableCell>
+                    <TableCell className="text-center text-[#5E5E76] hidden md:table-cell">{stats?.gf || 0}</TableCell>
+                    <TableCell className="text-center text-[#5E5E76] hidden md:table-cell">{stats?.ga || 0}</TableCell>
+                    <TableCell className="text-center text-[#5E5E76] font-medium">{stats?.gd || 0}</TableCell>
                 </>
             )}
-            <TableCell className="text-center font-bold text-violet-400">{stats?.pts || 0}</TableCell>
+            <TableCell className="text-center font-bold text-[#6D4AFF]">{stats?.pts || 0}</TableCell>
         </TableRow>
     )
 }
@@ -187,11 +187,11 @@ export function GroupsDisplay({ tournamentId, refreshTrigger }: GroupsDisplayPro
         fetch()
     }, [tournamentId, refreshTrigger])
 
-    if (loading) return <div className="text-gray-500 animate-pulse">Loading groups...</div>
+    if (loading) return <div className="text-[#8C8CA1] animate-pulse">Loading groups...</div>
 
     const groupKeys = Object.keys(groups).sort()
 
-    if (groupKeys.length === 0) return <div className="text-gray-500 italic">No groups generated yet.</div>
+    if (groupKeys.length === 0) return <div className="text-[#8C8CA1] italic">No groups generated yet.</div>
 
     return (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -225,26 +225,26 @@ export function GroupsDisplay({ tournamentId, refreshTrigger }: GroupsDisplayPro
                             <div className={`w-8 h-8 rounded-full ${groupName === 'Unassigned' ? 'bg-zinc-700' : 'bg-violet-600'} flex items-center justify-center font-bold text-white shadow-lg`}>
                                 {groupName === 'Unassigned' ? '?' : groupName}
                             </div>
-                            <h3 className="text-lg font-bold text-white uppercase tracking-wider">
+                            <h3 className="text-lg font-bold text-[#181826] uppercase tracking-wider">
                                 {groupName === 'Unassigned' ? 'Unassigned Participants' : `Group ${groupName}`}
                             </h3>
                         </div>
 
-                        <div className="bg-black/40 border border-white/10 rounded-xl overflow-hidden shadow-xl backdrop-blur-sm">
+                        <div className="bg-[#FAF9FD] border border-white/10 rounded-xl overflow-hidden shadow-xl backdrop-blur-sm">
                             <Table>
                                 <TableHeader className="bg-white/5">
                                     <TableRow className="border-white/10 hover:bg-transparent">
-                                        <TableHead className="w-12 text-center text-gray-500 font-bold">Pos</TableHead>
-                                        <TableHead className="text-gray-500 font-bold">Team</TableHead>
-                                        <TableHead className="text-center text-gray-500 font-bold w-12" title="Matches Played">MP</TableHead>
-                                        <TableHead className="text-center text-gray-500 font-bold w-12" title="Won">W</TableHead>
-                                        {isFootball && <TableHead className="text-center text-gray-500 font-bold w-12" title="Draw">D</TableHead>}
-                                        <TableHead className="text-center text-gray-500 font-bold w-12" title="Lost">L</TableHead>
+                                        <TableHead className="w-12 text-center text-[#8C8CA1] font-bold">Pos</TableHead>
+                                        <TableHead className="text-[#8C8CA1] font-bold">Team</TableHead>
+                                        <TableHead className="text-center text-[#8C8CA1] font-bold w-12" title="Matches Played">MP</TableHead>
+                                        <TableHead className="text-center text-[#8C8CA1] font-bold w-12" title="Won">W</TableHead>
+                                        {isFootball && <TableHead className="text-center text-[#8C8CA1] font-bold w-12" title="Draw">D</TableHead>}
+                                        <TableHead className="text-center text-[#8C8CA1] font-bold w-12" title="Lost">L</TableHead>
                                         {isFootball && (
                                             <>
-                                                <TableHead className="text-center text-gray-500 font-bold w-12 hidden md:table-cell" title="Goals For">GF</TableHead>
-                                                <TableHead className="text-center text-gray-500 font-bold w-12 hidden md:table-cell" title="Goals Against">GA</TableHead>
-                                                <TableHead className="text-center text-gray-500 font-bold w-12" title="Goal Diff">GD</TableHead>
+                                                <TableHead className="text-center text-[#8C8CA1] font-bold w-12 hidden md:table-cell" title="Goals For">GF</TableHead>
+                                                <TableHead className="text-center text-[#8C8CA1] font-bold w-12 hidden md:table-cell" title="Goals Against">GA</TableHead>
+                                                <TableHead className="text-center text-[#8C8CA1] font-bold w-12" title="Goal Diff">GD</TableHead>
                                             </>
                                         )}
                                         <TableHead className="text-center text-violet-500 font-bold w-12" title="Points">Pts</TableHead>

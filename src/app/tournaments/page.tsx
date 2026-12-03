@@ -250,7 +250,7 @@ export default function TournamentsPage() {
   // We will keep that for the "My Tournaments" sidebar clicks or "Go to Dashboard".
 
   return (
-    <div className="min-h-screen bg-black text-white pt-20 pb-8 px-4 md:px-0">
+    <div className="min-h-screen bg-[#F4F3F8] text-[#181826] pt-20 pb-8 px-4 md:px-0">
       <div className="container mx-auto max-w-7xl">
         <h1 className="text-3xl font-bold mb-8 pl-1">Tournaments</h1>
 
@@ -259,19 +259,19 @@ export default function TournamentsPage() {
           <div className="lg:col-span-3 space-y-6">
             <div
               onClick={() => { setSelectedTournament(null); setViewMode('browse'); }}
-              className={`p-4 rounded-xl border cursor-pointer transition-all flex items-center justify-between ${viewMode === 'browse' ? 'bg-violet-900/20 border-violet-500 text-white' : 'bg-zinc-900 border-zinc-800 text-gray-400 hover:border-violet-500/50'}`}
+              className={`p-4 rounded-xl border cursor-pointer transition-all flex items-center justify-between ${viewMode === 'browse' ? 'bg-violet-900/20 border-violet-500 text-[#181826]' : 'clay-card border-[#181826]/10 text-[#5E5E76] hover:border-violet-500/50'}`}
             >
               <span className="font-medium flex items-center gap-2"><Trophy className="w-5 h-5" /> Browse All</span>
               <ChevronRight className="w-4 h-4" />
             </div>
 
-            <div className="bg-zinc-900/50 border border-zinc-800 rounded-xl overflow-hidden">
-              <div className="p-4 border-b border-zinc-800">
+            <div className="clay-card border border-[#181826]/10 rounded-xl overflow-hidden">
+              <div className="p-4 border-b border-[#181826]/10">
                 <h3 className="font-semibold text-gray-200">My Tournaments</h3>
               </div>
               <div className="max-h-[60vh] overflow-y-auto">
                 {registeredList.length === 0 ? (
-                  <div className="p-6 text-center text-gray-500 text-sm">
+                  <div className="p-6 text-center text-[#8C8CA1] text-sm">
                     No active tournaments.
                   </div>
                 ) : (
@@ -279,10 +279,10 @@ export default function TournamentsPage() {
                     <div
                       key={t.id}
                       onClick={() => { setSelectedTournament(t); setViewMode('details'); }}
-                      className={`p-4 border-b border-zinc-800 cursor-pointer transition-colors hover:bg-zinc-800 ${selectedTournament?.id === t.id && viewMode === 'details' ? 'bg-zinc-800 border-l-4 border-l-violet-500' : 'border-l-4 border-l-transparent'}`}
+                      className={`p-4 border-b border-[#181826]/10 cursor-pointer transition-colors hover:bg-[#ECEAF4] ${selectedTournament?.id === t.id && viewMode === 'details' ? 'bg-[#ECEAF4] border-l-4 border-l-violet-500' : 'border-l-4 border-l-transparent'}`}
                     >
                       <p className="font-medium text-sm text-gray-200 line-clamp-1">{t.title}</p>
-                      <p className="text-xs text-gray-500 mt-1">{t.game}</p>
+                      <p className="text-xs text-[#8C8CA1] mt-1">{t.game}</p>
                     </div>
                   ))
                 )}
@@ -302,7 +302,7 @@ export default function TournamentsPage() {
                 <div className="flex flex-wrap gap-2">
                   <button
                     onClick={() => setSelectedGame('ALL')}
-                    className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${selectedGame === 'ALL' ? 'bg-violet-600 text-white' : 'bg-zinc-900 text-gray-400 hover:bg-zinc-800'}`}
+                    className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${selectedGame === 'ALL' ? 'bg-violet-600 text-white' : 'clay-card text-[#5E5E76] hover:bg-[#ECEAF4]'}`}
                   >
                     ALL
                   </button>
@@ -310,7 +310,7 @@ export default function TournamentsPage() {
                     <button
                       key={game.id}
                       onClick={() => setSelectedGame(game.name)}
-                      className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${selectedGame === game.name ? 'bg-violet-600 text-white' : 'bg-zinc-900 text-gray-400 hover:bg-zinc-800'}`}
+                      className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${selectedGame === game.name ? 'bg-violet-600 text-white' : 'clay-card text-[#5E5E76] hover:bg-[#ECEAF4]'}`}
                     >
                       {game.displayName}
                     </button>
@@ -324,7 +324,7 @@ export default function TournamentsPage() {
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       onClick={() => handleCardClick(tournament)}
-                      className="bg-black border border-violet-500/20 rounded-lg overflow-hidden hover:border-violet-500/40 transition-all duration-300 flex flex-col group cursor-pointer"
+                      className="bg-[#F4F3F8] border border-violet-500/20 rounded-lg overflow-hidden hover:border-violet-500/40 transition-all duration-300 flex flex-col group cursor-pointer"
                     >
                       <div className="relative h-40 shrink-0">
                         <Image
@@ -335,26 +335,26 @@ export default function TournamentsPage() {
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent" />
                         <div className="absolute top-2 right-2">
-                          <span className="bg-black/60 backdrop-blur-md px-2 py-0.5 rounded text-[10px] font-bold border border-white/10 uppercase">
+                          <span className="bg-[#FAF9FD] backdrop-blur-md px-2 py-0.5 rounded text-[10px] font-bold border border-white/10 uppercase">
                             {tournament.game}
                           </span>
                         </div>
                       </div>
 
                       <div className="p-4 flex flex-col flex-1">
-                        <h3 className="text-lg font-bold mb-2 line-clamp-1 group-hover:text-violet-400 transition-colors">{tournament.title}</h3>
+                        <h3 className="text-lg font-bold mb-2 line-clamp-1 group-hover:text-[#6D4AFF] transition-colors">{tournament.title}</h3>
                         <div className="space-y-2 mb-4">
-                          <div className="flex items-center gap-2 text-xs text-gray-300">
-                            <Trophy className="w-3.5 h-3.5 text-violet-400" />
+                          <div className="flex items-center gap-2 text-xs text-[#2D2D42]">
+                            <Trophy className="w-3.5 h-3.5 text-[#6D4AFF]" />
                             Prize: {tournament.prizePool}
                           </div>
-                          <div className="flex items-center gap-2 text-xs text-gray-300">
-                            <Calendar className="w-3.5 h-3.5 text-violet-400" />
+                          <div className="flex items-center gap-2 text-xs text-[#2D2D42]">
+                            <Calendar className="w-3.5 h-3.5 text-[#6D4AFF]" />
                             {formatDate(tournament.startDate)}
                           </div>
                         </div>
                         <div className="mt-auto">
-                          <Button variant="outline" className="w-full border-zinc-700 hover:bg-zinc-800 text-gray-300">
+                          <Button variant="outline" className="w-full border-[#181826]/10 hover:bg-[#ECEAF4] text-[#2D2D42]">
                             View Details
                           </Button>
                         </div>
@@ -365,7 +365,7 @@ export default function TournamentsPage() {
               </div>
             ) : selectedTournament ? (
               // DASHBOARD DETAILS VIEW (Existing)
-              <div className="h-[calc(100vh-140px)] flex flex-col bg-zinc-900/30 rounded-2xl border border-zinc-800/50 overflow-hidden">
+              <div className="h-[calc(100vh-140px)] flex flex-col clay-card rounded-2xl border border-[#181826]/10 overflow-hidden">
                 {/* Fixed Header Part */}
                 <div className="flex-none">
                   <div className="relative h-48 md:h-56 w-full">
@@ -395,23 +395,23 @@ export default function TournamentsPage() {
                         <h3 className="text-3xl md:text-4xl font-black">{selectedTournament.winner.name}</h3>
                       </div>
                       {selectedTournament.winner.logo && (
-                        <div className="w-20 h-20 rounded-full bg-black/30 relative overflow-hidden ring-4 ring-yellow-500/40">
+                        <div className="w-20 h-20 rounded-full bg-[#FAF9FD] relative overflow-hidden ring-4 ring-yellow-500/40">
                           <Image src={getValidImageUrl(selectedTournament.winner.logo, 'avatar')} alt={selectedTournament.winner.name} fill className="object-cover" />
                         </div>
                       )}
                     </div>
                   )}
 
-                  <div className="flex border-b border-zinc-800 bg-zinc-900/50 backdrop-blur sticky top-0 z-10">
+                  <div className="flex border-b border-[#181826]/10 clay-card backdrop-blur sticky top-0 z-10">
                     <button
                       onClick={() => setActiveTab('overview')}
-                      className={`px-6 py-4 font-medium text-sm transition-colors border-b-2 ${activeTab === 'overview' ? 'border-violet-500 text-white' : 'border-transparent text-gray-500 hover:text-gray-300'}`}
+                      className={`px-6 py-4 font-medium text-sm transition-colors border-b-2 ${activeTab === 'overview' ? 'border-violet-500 text-[#181826]' : 'border-transparent text-[#8C8CA1] hover:text-[#2D2D42]'}`}
                     >
                       Overview
                     </button>
                     <button
                       onClick={() => setActiveTab('groups')}
-                      className={`px-6 py-4 font-medium text-sm transition-colors border-b-2 ${activeTab === 'groups' ? 'border-violet-500 text-white' : 'border-transparent text-gray-500 hover:text-gray-300'}`}
+                      className={`px-6 py-4 font-medium text-sm transition-colors border-b-2 ${activeTab === 'groups' ? 'border-violet-500 text-[#181826]' : 'border-transparent text-[#8C8CA1] hover:text-[#2D2D42]'}`}
                     >
                       Groups
                     </button>
@@ -420,19 +420,19 @@ export default function TournamentsPage() {
                       <>
                         <button
                           onClick={() => setActiveTab('schedule')}
-                          className={`px-6 py-4 font-medium text-sm transition-colors border-b-2 ${activeTab === 'schedule' ? 'border-violet-500 text-white' : 'border-transparent text-gray-500 hover:text-gray-300'}`}
+                          className={`px-6 py-4 font-medium text-sm transition-colors border-b-2 ${activeTab === 'schedule' ? 'border-violet-500 text-[#181826]' : 'border-transparent text-[#8C8CA1] hover:text-[#2D2D42]'}`}
                         >
                           Schedule
                         </button>
                         <button
                           onClick={() => setActiveTab('rules')}
-                          className={`px-6 py-4 font-medium text-sm transition-colors border-b-2 ${activeTab === 'rules' ? 'border-violet-500 text-white' : 'border-transparent text-gray-500 hover:text-gray-300'}`}
+                          className={`px-6 py-4 font-medium text-sm transition-colors border-b-2 ${activeTab === 'rules' ? 'border-violet-500 text-[#181826]' : 'border-transparent text-[#8C8CA1] hover:text-[#2D2D42]'}`}
                         >
                           Rules
                         </button>
                         <button
                           onClick={() => setActiveTab('rank')}
-                          className={`px-6 py-4 font-medium text-sm transition-colors border-b-2 ${activeTab === 'rank' ? 'border-violet-500 text-white' : 'border-transparent text-gray-500 hover:text-gray-300'}`}
+                          className={`px-6 py-4 font-medium text-sm transition-colors border-b-2 ${activeTab === 'rank' ? 'border-violet-500 text-[#181826]' : 'border-transparent text-[#8C8CA1] hover:text-[#2D2D42]'}`}
                         >
                           Rank
                         </button>
@@ -441,19 +441,19 @@ export default function TournamentsPage() {
                       <>
                         <button
                           onClick={() => setActiveTab('leaderboard')}
-                          className={`px-6 py-4 font-medium text-sm transition-colors border-b-2 ${activeTab === 'leaderboard' ? 'border-violet-500 text-white' : 'border-transparent text-gray-500 hover:text-gray-300'}`}
+                          className={`px-6 py-4 font-medium text-sm transition-colors border-b-2 ${activeTab === 'leaderboard' ? 'border-violet-500 text-[#181826]' : 'border-transparent text-[#8C8CA1] hover:text-[#2D2D42]'}`}
                         >
                           Leaderboard
                         </button>
                         <button
                           onClick={() => setActiveTab('matches')}
-                          className={`px-6 py-4 font-medium text-sm transition-colors border-b-2 ${activeTab === 'matches' ? 'border-violet-500 text-white' : 'border-transparent text-gray-500 hover:text-gray-300'}`}
+                          className={`px-6 py-4 font-medium text-sm transition-colors border-b-2 ${activeTab === 'matches' ? 'border-violet-500 text-[#181826]' : 'border-transparent text-[#8C8CA1] hover:text-[#2D2D42]'}`}
                         >
                           Matches
                         </button>
                         <button
                           onClick={() => setActiveTab('bracket')}
-                          className={`px-6 py-4 font-medium text-sm transition-colors border-b-2 ${activeTab === 'bracket' ? 'border-violet-500 text-white' : 'border-transparent text-gray-500 hover:text-gray-300'}`}
+                          className={`px-6 py-4 font-medium text-sm transition-colors border-b-2 ${activeTab === 'bracket' ? 'border-violet-500 text-[#181826]' : 'border-transparent text-[#8C8CA1] hover:text-[#2D2D42]'}`}
                         >
                           Bracket
                         </button>
@@ -479,31 +479,31 @@ export default function TournamentsPage() {
 
                     {activeTab === 'overview' && (
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <Card className="bg-zinc-900 border-zinc-800 transition-all hover:border-zinc-700">
+                        <Card className="clay-card border-[#181826]/10 transition-all hover:border-[#181826]/10">
                           <div className="p-6 space-y-4">
-                            <h3 className="font-bold flex items-center gap-2 mb-4 text-violet-400"><Info className="w-5 h-5" /> Info</h3>
-                            <div className="flex justify-between py-2 border-b border-zinc-800/50">
-                              <span className="text-gray-400">Game</span>
+                            <h3 className="font-bold flex items-center gap-2 mb-4 text-[#6D4AFF]"><Info className="w-5 h-5" /> Info</h3>
+                            <div className="flex justify-between py-2 border-b border-[#181826]/10">
+                              <span className="text-[#5E5E76]">Game</span>
                               <span>{selectedTournament.game}</span>
                             </div>
-                            <div className="flex justify-between py-2 border-b border-zinc-800/50">
-                              <span className="text-gray-400">Format</span>
+                            <div className="flex justify-between py-2 border-b border-[#181826]/10">
+                              <span className="text-[#5E5E76]">Format</span>
                               <span>{selectedTournament.format}</span>
                             </div>
-                            <div className="flex justify-between py-2 border-b border-zinc-800/50">
-                              <span className="text-gray-400">Teams</span>
+                            <div className="flex justify-between py-2 border-b border-[#181826]/10">
+                              <span className="text-[#5E5E76]">Teams</span>
                               <span>{selectedTournament.registeredTeams} / {selectedTournament.maxTeams}</span>
                             </div>
                             <div className="flex justify-between py-2">
-                              <span className="text-gray-400">Prize Pool</span>
+                              <span className="text-[#5E5E76]">Prize Pool</span>
                               <span className="text-yellow-400 font-bold">{selectedTournament.prizePool}</span>
                             </div>
                           </div>
                         </Card>
-                        <Card className="bg-zinc-900 border-zinc-800 transition-all hover:border-zinc-700">
+                        <Card className="clay-card border-[#181826]/10 transition-all hover:border-[#181826]/10">
                           <div className="p-6">
-                            <h3 className="font-bold mb-4 text-violet-400">Description</h3>
-                            <p className="text-gray-400 leading-relaxed text-sm whitespace-pre-wrap">
+                            <h3 className="font-bold mb-4 text-[#6D4AFF]">Description</h3>
+                            <p className="text-[#5E5E76] leading-relaxed text-sm whitespace-pre-wrap">
                               {selectedTournament.description}
                             </p>
                           </div>
@@ -608,9 +608,9 @@ function MatchesList({ tournamentId, userTeams }: { tournamentId: string, userTe
 
   if (matches.length === 0) {
     return (
-      <div className="text-center py-12 bg-zinc-900/50 rounded-xl border border-zinc-800 border-dashed">
+      <div className="text-center py-12 clay-card rounded-xl border border-[#181826]/10 border-dashed">
         <Sword className="w-12 h-12 text-zinc-700 mx-auto mb-4" />
-        <h3 className="text-lg font-medium text-gray-400">No Matches Scheduled</h3>
+        <h3 className="text-lg font-medium text-[#5E5E76]">No Matches Scheduled</h3>
         <p className="text-sm text-gray-600">Matches will appear here once the bracket is generated.</p>
       </div>
     )
@@ -642,25 +642,25 @@ function MatchesList({ tournamentId, userTeams }: { tournamentId: string, userTe
         canSubmit = canSubmit && (match.status === 'scheduled' || match.status === 'disputed')
 
         return (
-          <div key={match.id} className="bg-zinc-900/50 border border-zinc-800 rounded-lg p-4 flex flex-col md:flex-row items-center justify-between gap-4">
-            <div className="text-xs font-bold text-gray-500 uppercase tracking-widest w-full md:w-auto text-center md:text-left">
+          <div key={match.id} className="clay-card border border-[#181826]/10 rounded-lg p-4 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div className="text-xs font-bold text-[#8C8CA1] uppercase tracking-widest w-full md:w-auto text-center md:text-left">
               Match #{match.matchNumber} <span className={`ml-2 px-2 py-0.5 rounded ${match.status === 'completed' || match.status === 'approved' ? 'bg-green-900/30 text-green-400' :
                 match.status === 'scheduled' ? 'bg-blue-900/30 text-blue-400' :
-                  match.status === 'submitted' ? 'bg-yellow-900/30 text-yellow-400' : 'bg-zinc-800 text-gray-400'
+                  match.status === 'submitted' ? 'bg-yellow-900/30 text-yellow-400' : 'bg-[#ECEAF4] text-[#5E5E76]'
                 }`}>{match.status}</span>
             </div>
 
             {match.type === 'BATTLE_ROYALE' ? (
               <div className="flex flex-col items-center gap-2 flex-1 justify-center py-4">
-                <span className="px-3 py-1 rounded-full bg-purple-500/10 text-purple-400 border border-purple-500/20 text-xs font-bold tracking-wider">
+                <span className="px-3 py-1 rounded-full bg-purple-500/10 text-[#6D4AFF] border border-purple-500/20 text-xs font-bold tracking-wider">
                   BATTLE ROYALE
                 </span>
                 <div className="text-center">
-                  <h3 className="text-xl font-bold text-white">Group {match.group} Match</h3>
-                  <p className="text-sm text-gray-500 mt-1">{match.participants?.length || 0} Squads Participating</p>
+                  <h3 className="text-xl font-bold text-[#181826]">Group {match.group} Match</h3>
+                  <p className="text-sm text-[#8C8CA1] mt-1">{match.participants?.length || 0} Squads Participating</p>
                 </div>
                 {match.scheduledAt && (
-                  <p className="text-xs text-violet-400 mt-2">
+                  <p className="text-xs text-[#6D4AFF] mt-2">
                     {new Date(match.scheduledAt.toDate ? match.scheduledAt.toDate() : match.scheduledAt).toLocaleString()}
                   </p>
                 )}
@@ -669,17 +669,17 @@ function MatchesList({ tournamentId, userTeams }: { tournamentId: string, userTe
               <div className="flex items-center gap-8 flex-1 justify-center">
                 {/* Team A */}
                 <div className="flex flex-col items-center gap-2 w-32">
-                  <div className="w-12 h-12 rounded-full bg-zinc-800 relative overflow-hidden ring-2 ring-transparent hover:ring-violet-500 transition-all">
+                  <div className="w-12 h-12 rounded-full bg-[#ECEAF4] relative overflow-hidden ring-2 ring-transparent hover:ring-violet-500 transition-all">
                     <Image src={getValidImageUrl(match.teamA?.logo, 'avatar')} alt={match.teamA?.name || 'TBD'} fill className="object-cover" />
                   </div>
                   <span className="font-bold text-sm text-center line-clamp-1">{match.teamA?.name || 'TBD'}</span>
-                  {match.result && <span className="text-2xl font-bold font-mono text-white">{match.result.scoreA !== undefined ? match.result.scoreA : (match.result.teamAStats?.totalPoints || 0)}</span>}
+                  {match.result && <span className="text-2xl font-bold font-mono text-[#181826]">{match.result.scoreA !== undefined ? match.result.scoreA : (match.result.teamAStats?.totalPoints || 0)}</span>}
                 </div>
 
                 <div className="text-center px-4">
                   <span className="text-gray-600 font-bold text-xl">VS</span>
                   {match.scheduledAt && (
-                    <p className="text-xs text-violet-400 mt-1">
+                    <p className="text-xs text-[#6D4AFF] mt-1">
                       {new Date(match.scheduledAt.toDate ? match.scheduledAt.toDate() : match.scheduledAt).toLocaleString()}
                     </p>
                   )}
@@ -687,11 +687,11 @@ function MatchesList({ tournamentId, userTeams }: { tournamentId: string, userTe
 
                 {/* Team B */}
                 <div className="flex flex-col items-center gap-2 w-32">
-                  <div className="w-12 h-12 rounded-full bg-zinc-800 relative overflow-hidden ring-2 ring-transparent hover:ring-violet-500 transition-all">
+                  <div className="w-12 h-12 rounded-full bg-[#ECEAF4] relative overflow-hidden ring-2 ring-transparent hover:ring-violet-500 transition-all">
                     <Image src={getValidImageUrl(match.teamB?.logo, 'avatar')} alt={match.teamB?.name || 'TBD'} fill className="object-cover" />
                   </div>
                   <span className="font-bold text-sm text-center line-clamp-1">{match.teamB?.name || 'TBD'}</span>
-                  {match.result && <span className="text-2xl font-bold font-mono text-white">{match.result.scoreB !== undefined ? match.result.scoreB : (match.result.teamBStats?.totalPoints || 0)}</span>}
+                  {match.result && <span className="text-2xl font-bold font-mono text-[#181826]">{match.result.scoreB !== undefined ? match.result.scoreB : (match.result.teamBStats?.totalPoints || 0)}</span>}
                 </div>
               </div>
             )}
@@ -746,9 +746,9 @@ function BracketView({ tournamentId }: { tournamentId: string }) {
   if (loading) return <div className="text-center py-12"><div className="animate-spin rounded-full h-8 w-8 border-t-2 border-violet-500 mx-auto"></div></div>
 
   if (matches.length === 0) return (
-    <div className="text-center py-12 bg-zinc-900/50 rounded-xl border border-zinc-800 border-dashed">
+    <div className="text-center py-12 clay-card rounded-xl border border-[#181826]/10 border-dashed">
       <Trophy className="w-12 h-12 text-zinc-700 mx-auto mb-4" />
-      <h3 className="text-lg font-medium text-gray-400">Bracket Coming Soon</h3>
+      <h3 className="text-lg font-medium text-[#5E5E76]">Bracket Coming Soon</h3>
       <p className="text-sm text-gray-600">The knockout bracket has not been generated yet.</p>
     </div>
   )
@@ -756,12 +756,12 @@ function BracketView({ tournamentId }: { tournamentId: string }) {
   const isBattleRoyale = matches.some(m => m.type === 'BATTLE_ROYALE')
 
   if (isBattleRoyale) return (
-    <div className="text-center py-12 bg-zinc-900/50 rounded-xl border border-zinc-800 border-dashed">
+    <div className="text-center py-12 clay-card rounded-xl border border-[#181826]/10 border-dashed">
       <Trophy className="w-12 h-12 text-zinc-700 mx-auto mb-4" />
-      <h3 className="text-lg font-medium text-gray-400">Battle Royale Format</h3>
+      <h3 className="text-lg font-medium text-[#5E5E76]">Battle Royale Format</h3>
       <p className="text-sm text-gray-600 mt-2">
         This tournament uses a Battle Royale format.<br />
-        Please check the <span className="text-violet-400 font-bold">Matches</span> tab for schedule and <span className="text-violet-400 font-bold">Groups</span> tab for standings.
+        Please check the <span className="text-[#6D4AFF] font-bold">Matches</span> tab for schedule and <span className="text-[#6D4AFF] font-bold">Groups</span> tab for standings.
       </p>
     </div>
   )
